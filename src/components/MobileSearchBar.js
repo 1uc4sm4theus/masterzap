@@ -5,7 +5,7 @@
  *
  * Security note: innerHTML used only for static SVG icon literals.
  */
-import { search, loadSearchIndex, isIndexLoaded } from '../lib/search.js';
+import { loadSearchIndex, searchIndexAsync } from '../lib/search.js';
 import { buildCalendar } from './ChatSearchDrawer.js';
 
 const DEBOUNCE_MS = 300;
@@ -47,6 +47,11 @@ export function showMobileSearchBar(chatView, conversationId, { dateIndex, onNav
   input.placeholder = 'Pesquisar...';
   input.setAttribute('aria-label', 'Pesquisar mensagens');
   bar.appendChild(input);
+  const searchStatus = document.createElement('span');
+  searchStatus.className = 'sr-only';
+  searchStatus.setAttribute('role', 'status');
+  searchStatus.setAttribute('aria-live', 'polite');
+  bar.appendChild(searchStatus);
 
   // Calendar button stays available alongside text-search navigation.
   const calendarBtn = document.createElement('button');
@@ -76,6 +81,9 @@ export function showMobileSearchBar(chatView, conversationId, { dateIndex, onNav
   let results = [];
   let currentIndex = -1;
   let debounceTimer = null;
+  let searchVersion = 0;
+  let activeController = null;
+  let completedQuery = '';
   let calendarEl = null;
   let selectedDate = null;
 
@@ -103,41 +111,87 @@ export function showMobileSearchBar(chatView, conversationId, { dateIndex, onNav
   });
   document.addEventListener('pointerdown', onOutsidePointer);
 
-  async function doSearch() {
-    const query = input.value.trim();
-    if (query.length < 2) {
-      results = [];
-      currentIndex = -1;
-      upBtn.style.display = 'none';
-      downBtn.style.display = 'none';
-      return;
+  async function doSearch(query, version, controller) {
+    const isCurrent = () => version === searchVersion
+      && input.value.trim() === query
+      && !controller.signal.aborted
+      && bar.isConnected;
+    try {
+      const index = await loadSearchIndex(conversationId, '/data', { activate: false });
+      if (!isCurrent()) return;
+      const match = await searchIndexAsync(index, query, {
+        limit: Infinity,
+        newestFirst: true,
+        chunkSize: 1200,
+        signal: controller.signal,
+      });
+      if (!isCurrent()) return;
+      results = match.results;
+      completedQuery = query;
+      searchStatus.textContent = `${match.count} resultado${match.count === 1 ? '' : 's'} encontrado${match.count === 1 ? '' : 's'}.`;
+      if (results.length === 0) {
+        showToast('Nenhum resultado encontrado.');
+        upBtn.style.display = 'none';
+        downBtn.style.display = 'none';
+        currentIndex = -1;
+        return;
+      }
+
+      upBtn.style.display = '';
+      downBtn.style.display = '';
+      currentIndex = 0;
+      navigateTo(0);
+    } catch (error) {
+      if (error?.name === 'AbortError' || !isCurrent()) return;
+      completedQuery = '';
+      searchStatus.textContent = 'Não foi possível carregar a pesquisa.';
+      showToast('Não foi possível pesquisar. Tente novamente.');
+      console.error(`Não foi possível pesquisar a conversa ${conversationId}.`, error);
+    } finally {
+      if (activeController === controller) activeController = null;
+      if (isCurrent()) input.setAttribute('aria-busy', 'false');
     }
-
-    if (!isIndexLoaded(conversationId)) {
-      try { await loadSearchIndex(conversationId); } catch { return; }
-    }
-
-    results = search(query, { limit: 100 });
-
-    if (results.length === 0) {
-      showToast();
-      upBtn.style.display = 'none';
-      downBtn.style.display = 'none';
-      currentIndex = -1;
-      return;
-    }
-
-    upBtn.style.display = '';
-    downBtn.style.display = '';
-    currentIndex = 0;
-    navigateTo(0);
   }
 
   function navigateTo(index) {
     if (results.length === 0) return;
     currentIndex = index;
     const r = results[currentIndex];
+    upBtn.setAttribute('aria-label', `Resultado anterior (${currentIndex + 1} de ${results.length})`);
+    downBtn.setAttribute('aria-label', `Próximo resultado (${currentIndex + 1} de ${results.length})`);
     if (onNavigate) onNavigate(r.id, r.date);
+  }
+
+  function scheduleSearch() {
+    clearTimeout(debounceTimer);
+    const query = input.value.trim();
+    if (query === completedQuery) return;
+
+    chatView.querySelector('.search-toast')?.remove();
+    searchVersion++;
+    activeController?.abort();
+    activeController = null;
+    results = [];
+    currentIndex = -1;
+    upBtn.style.display = 'none';
+    downBtn.style.display = 'none';
+    if (query.length < 2) {
+      completedQuery = '';
+      input.setAttribute('aria-busy', 'false');
+      searchStatus.textContent = '';
+      return;
+    }
+
+    completedQuery = '';
+    const version = searchVersion;
+    input.setAttribute('aria-busy', 'true');
+    searchStatus.textContent = 'Pesquisando mensagens…';
+    debounceTimer = setTimeout(() => {
+      if (version !== searchVersion) return;
+      const controller = new AbortController();
+      activeController = controller;
+      doSearch(query, version, controller);
+    }, DEBOUNCE_MS);
   }
 
   upBtn.addEventListener('click', () => {
@@ -152,10 +206,7 @@ export function showMobileSearchBar(chatView, conversationId, { dateIndex, onNav
     navigateTo(currentIndex);
   });
 
-  input.addEventListener('input', () => {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(doSearch, DEBOUNCE_MS);
-  });
+  input.addEventListener('input', scheduleSearch);
 
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -182,7 +233,7 @@ export function showMobileSearchBar(chatView, conversationId, { dateIndex, onNav
 
   requestAnimationFrame(() => input.focus());
 
-  function showToast() {
+  function showToast(message = 'Nenhum resultado encontrado') {
     const existing = chatView.querySelector('.search-toast');
     if (existing) existing.remove();
 
@@ -195,7 +246,7 @@ export function showMobileSearchBar(chatView, conversationId, { dateIndex, onNav
     toast.appendChild(logo);
 
     const text = document.createElement('span');
-    text.textContent = 'Nenhum resultado encontrado';
+    text.textContent = message;
     toast.appendChild(text);
 
     chatView.appendChild(toast);
@@ -208,6 +259,8 @@ export function showMobileSearchBar(chatView, conversationId, { dateIndex, onNav
 
   function destroy() {
     clearTimeout(debounceTimer);
+    searchVersion++;
+    activeController?.abort();
     closeCalendar();
     document.removeEventListener('pointerdown', onOutsidePointer);
     window.removeEventListener('popstate', onPopState);

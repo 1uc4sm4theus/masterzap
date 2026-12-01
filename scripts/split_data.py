@@ -92,18 +92,8 @@ def group_messages_by_date(messages):
     return by_date
 
 
-# Martha's 65k messages need the 80-char cap to keep the index at ~5 MB, and her
-# messages are short enough that it costs nothing. The IPJ conversations are the
-# opposite: a few hundred messages, but each note runs several hundred characters,
-# so truncating would make most of their text unsearchable. Index those in full —
-# 615 messages of full text is a rounding error next to Martha's index.
-FULL_TEXT_INDEX_MAX_MESSAGES = 5000
-
-
-def build_search_index(messages, max_content_len=80):
-    """Build lightweight search index, truncating content only when it pays off."""
-    if len(messages) <= FULL_TEXT_INDEX_MAX_MESSAGES:
-        max_content_len = None
+def build_search_index(messages, max_content_len=None):
+    """Build the search index with complete message text by default."""
     entries = []
     for msg in messages:
         if msg["type"] == "system":

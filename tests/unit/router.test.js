@@ -19,8 +19,8 @@ describe('HashRouter', () => {
       expect(HashRouter.parseHash('#/chatgpt')).toEqual({ route: 'chatgpt', param: null, messageId: null });
     });
 
-    it('#/livestream → public live broadcasts', () => {
-      expect(HashRouter.parseHash('#/livestream')).toEqual({ route: 'livestream', param: null, messageId: null });
+    it('removed livestream route → home', () => {
+      expect(HashRouter.parseHash('#/livestream')).toEqual({ route: 'home', param: null, messageId: null });
     });
 
     it('#/soundtrack → soundtrack', () => {
@@ -114,11 +114,6 @@ describe('HashRouter', () => {
     it('navigate("chatgpt") opens cited ChatGPT searches', () => {
       router.navigate('chatgpt');
       expect(window.location.hash).toBe('#/chatgpt');
-    });
-
-    it('navigate("livestream") opens public live broadcasts', () => {
-      router.navigate('livestream');
-      expect(window.location.hash).toBe('#/livestream');
     });
 
     it('navigate("soundtrack") sets hash to #/soundtrack', () => {

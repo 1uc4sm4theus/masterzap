@@ -5,15 +5,61 @@ import { copyText } from '../lib/utils.js';
 const EMPTY_HINT = 'Respostas baseadas nas mensagens do acervo. A atribuição não é comprovação. A pergunta e trechos encontrados podem ser enviados para análise externa.';
 const SESSION_STORAGE_KEY = 'masterwhats:master-ia-sessions';
 const MAX_SAVED_SESSIONS = 20;
+const STREAM_RENDER_INTERVAL_MS = 100;
 const SUGGESTIONS = [
   { category: 'PESSOA', question: 'Quais conversas mencionam Alexandre de Moraes?' },
   { category: 'LINHA DO TEMPO', question: 'Quando começam e terminam as conversas com Martha Graeff?' },
   { category: 'REDE', question: 'Quem participa da conversa com Alexandre de Moraes?' },
   { category: 'CONVERSA', question: 'O que foi dito sobre o Banco Master?' },
-  { category: 'ACERVO', question: 'Quantas vezes Martha Graeff é mencionada?' },
+  { category: 'PAGAMENTOS', question: 'Liste os pagamentos registrados e cite os principais valores por período.' },
+  { category: 'EVENTOS', question: 'Gere a cronologia dos eventos com pessoas, datas e localização.' },
+  { category: 'VOOS', question: 'Quais voos citam Alexandre de Moraes e quais são os registros confirmados?' },
+  { category: 'RELATÓRIO', question: 'Gere um relatório em Markdown sobre os pagamentos ao escritório Barci e à equipe ligada a Moraes.' },
 ];
 
 const services = new WeakMap();
+
+export function createBatchedStreamWriter(write, {
+  interval = STREAM_RENDER_INTERVAL_MS,
+  schedule = setTimeout,
+  cancel = clearTimeout,
+} = {}) {
+  let timer = null;
+  let latestText = '';
+  let renderedText = '';
+  let closed = false;
+
+  const commit = () => {
+    timer = null;
+    if (closed || latestText === renderedText) return;
+    const appendOnly = latestText.startsWith(renderedText);
+    write(appendOnly ? latestText.slice(renderedText.length) : latestText, appendOnly);
+    renderedText = latestText;
+  };
+
+  return {
+    push(text) {
+      if (closed) return;
+      latestText = String(text || '');
+      if (timer === null) timer = schedule(commit, interval);
+    },
+    flush(text = latestText) {
+      if (closed) return;
+      if (timer !== null) cancel(timer);
+      timer = null;
+      latestText = String(text || '');
+      commit();
+      closed = true;
+    },
+    cancel() {
+      if (closed) return;
+      if (timer !== null) cancel(timer);
+      timer = null;
+      latestText = '';
+      closed = true;
+    },
+  };
+}
 
 function createSessionId() {
   return globalThis.crypto?.randomUUID?.()
@@ -101,8 +147,8 @@ function makeElement(tag, className, text) {
   return element;
 }
 
-function appendInline(parent, text) {
-  const pattern = /(`[^`]+`|~~[^~]+~~|\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*|_[^_]+_|\[([^\]]+)\]\(([^)]+)\))/g;
+function appendInline(parent, text, citationTargets) {
+  const pattern = /(`[^`]+`|~~[^~]+~~|\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*|_[^_]+_|\[(?:E|J)\d+\]|\[([^\]]+)\]\(([^)]+)\))/g;
   let cursor = 0;
   for (const match of text.matchAll(pattern)) {
     if (match.index > cursor) parent.appendChild(document.createTextNode(text.slice(cursor, match.index)));
@@ -120,6 +166,25 @@ function appendInline(parent, text) {
     } else if (token.startsWith('*') || token.startsWith('_')) {
       node = document.createElement('em');
       node.textContent = token.slice(1, -1);
+    } else if (/^\[(?:E|J)\d+\]$/.test(token)) {
+      const citationId = token.slice(1, -1);
+      const target = citationTargets?.get(citationId);
+      if (target) {
+        node = document.createElement('a');
+        node.href = `#${target.elementId}`;
+        node.className = 'master-ia-inline-citation';
+        node.title = `Ver ${target.label}`;
+        node.textContent = token;
+        node.addEventListener('click', event => {
+          event.preventDefault();
+          document.getElementById(target.elementId)?.scrollIntoView?.({
+            behavior: 'smooth',
+            block: 'center',
+          });
+        });
+      } else {
+        node = document.createTextNode(token);
+      }
     } else {
       let url;
       try {
@@ -184,7 +249,7 @@ function renderCodeBlock(lines, language) {
   return pre;
 }
 
-export function renderMarkdown(text) {
+export function renderMarkdown(text, citationTargets) {
   const content = document.createElement('div');
   content.className = 'master-ia-markdown';
   const lines = String(text || '').replace(/\r\n/g, '\n').split('\n');
@@ -212,7 +277,7 @@ export function renderMarkdown(text) {
     const heading = line.match(/^(#{1,6})\s+(.+)$/);
     if (heading) {
       const element = document.createElement(`h${heading[1].length}`);
-      appendInline(element, heading[2]);
+      appendInline(element, heading[2], citationTargets);
       content.appendChild(element);
       index++;
       continue;
@@ -236,7 +301,7 @@ export function renderMarkdown(text) {
         cell.style.textAlign = divider.startsWith(':') && divider.endsWith(':')
           ? 'center'
           : divider.endsWith(':') ? 'right' : 'left';
-        appendInline(cell, header);
+        appendInline(cell, header, citationTargets);
         headerRow.appendChild(cell);
       });
       thead.appendChild(headerRow);
@@ -251,7 +316,7 @@ export function renderMarkdown(text) {
           cell.style.textAlign = divider.startsWith(':') && divider.endsWith(':')
             ? 'center'
             : divider.endsWith(':') ? 'right' : 'left';
-          appendInline(cell, value);
+          appendInline(cell, value, citationTargets);
           row.appendChild(cell);
         });
         tbody.appendChild(row);
@@ -269,7 +334,7 @@ export function renderMarkdown(text) {
         quoteLines.push(lines[index++].replace(/^\s*>\s?/, ''));
       }
       const quote = document.createElement('blockquote');
-      quote.append(...renderMarkdown(quoteLines.join('\n')).childNodes);
+      quote.append(...renderMarkdown(quoteLines.join('\n'), citationTargets).childNodes);
       content.appendChild(quote);
       continue;
     }
@@ -282,7 +347,7 @@ export function renderMarkdown(text) {
         const itemMatch = lines[index].match(/^\s*([-*+]|\d+[.)])\s+(.+)$/);
         if (!itemMatch || /^\d/.test(itemMatch[1]) !== ordered) break;
         const item = document.createElement('li');
-        appendInline(item, itemMatch[2]);
+        appendInline(item, itemMatch[2], citationTargets);
         list.appendChild(item);
         index++;
       }
@@ -300,7 +365,7 @@ export function renderMarkdown(text) {
     const element = document.createElement('p');
     paragraph.forEach((paragraphLine, lineIndex) => {
       if (lineIndex) element.appendChild(document.createElement('br'));
-      appendInline(element, paragraphLine);
+      appendInline(element, paragraphLine, citationTargets);
     });
     content.appendChild(element);
   }
@@ -318,13 +383,70 @@ function renderDatasetChip(sources) {
   return makeElement('span', 'master-ia-dataset', `Conjunto: Acervo MasterWhats${period}`);
 }
 
-function renderSources(sources, onNavigate) {
+function safeExternalUrl(value) {
+  if (typeof value !== 'string') return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function citationElementId(messageId, citationId) {
+  const safeMessageId = String(messageId || 'answer').replace(/[^a-zA-Z0-9_-]/g, '');
+  return `master-ia-citation-${safeMessageId}-${citationId}`;
+}
+
+function createCitationTargets(sources, journalisticSources, messageId) {
+  const targets = new Map();
+  for (const source of sources) {
+    if (/^E\d+$/.test(source.citationId || '')) {
+      targets.set(source.citationId, {
+        elementId: citationElementId(messageId, source.citationId),
+        label: `evidência ${source.citationId}`,
+      });
+    }
+  }
+  for (const source of journalisticSources) {
+    if (/^J\d+$/.test(source.id || '') && safeExternalUrl(source.url)) {
+      targets.set(source.id, {
+        elementId: citationElementId(messageId, source.id),
+        label: `fonte ${source.id}`,
+      });
+    }
+  }
+  return targets;
+}
+
+function renderSources(sources, journalisticSources, messageId, onNavigate) {
   const section = makeElement('section', 'master-ia-sources');
   section.appendChild(makeElement('h3', 'master-ia-eyebrow', 'EVIDÊNCIAS'));
   section.appendChild(renderDatasetChip(sources));
   for (const source of sources) {
     const isMessage = Boolean(source.messageId);
+    if (source.evidenceType && !isMessage) {
+      const card = makeElement('article', 'master-ia-source master-ia-structured-source');
+      if (/^E\d+$/.test(source.citationId || '')) {
+        card.id = citationElementId(messageId, source.citationId);
+      }
+      card.appendChild(makeElement(
+        'span',
+        'master-ia-source-heading master-ia-eyebrow',
+        source.evidenceType === 'payment' ? 'PAGAMENTO'
+          : source.evidenceType === 'event' ? 'EVENTO'
+            : 'VOO',
+      ));
+      card.appendChild(makeElement('strong', 'master-ia-dossier-name', source.title || source.conversationName));
+      card.appendChild(makeElement('q', 'master-ia-source-quote', source.content || 'Registro estruturado no acervo.'));
+      if (source.date) card.appendChild(makeElement('span', 'master-ia-source-meta', `Data ou período: ${source.date}`));
+      section.appendChild(card);
+      continue;
+    }
     const link = makeElement('a', `master-ia-source${isMessage ? '' : ' master-ia-dossier'}`);
+    if (/^E\d+$/.test(source.citationId || '')) {
+      link.id = citationElementId(messageId, source.citationId);
+    }
     link.href = source.messageId
       ? `#/chat/${encodeURIComponent(source.conversationId)}/msg/${encodeURIComponent(source.messageId)}`
       : `#/chat/${encodeURIComponent(source.conversationId)}`;
@@ -350,6 +472,24 @@ function renderSources(sources, onNavigate) {
       link.appendChild(makeElement('span', 'master-ia-dossier-action', 'Ver conversa'));
     }
     section.appendChild(link);
+  }
+  for (const source of journalisticSources) {
+    const url = safeExternalUrl(source.url);
+    if (!url || !/^J\d+$/.test(source.id || '')) continue;
+    const card = makeElement('article', 'master-ia-source master-ia-journalistic-source');
+    card.id = citationElementId(messageId, source.id);
+    card.appendChild(makeElement('span', 'master-ia-source-heading master-ia-eyebrow', `${source.id} · FONTE JORNALÍSTICA`));
+    const link = makeElement('a', 'master-ia-journalistic-link', source.title);
+    link.href = url.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    card.appendChild(link);
+    card.appendChild(makeElement(
+      'span',
+      'master-ia-source-meta',
+      `Relacionada às evidências ${(source.evidenceIds || []).join(', ') || 'do contexto da conversa'}. A associação não confirma cada mensagem.`,
+    ));
+    section.appendChild(card);
   }
   return section;
 }
@@ -551,6 +691,59 @@ function renderShareAction(message) {
   return [button, status];
 }
 
+export function createMasterIAMarkdown(message) {
+  const question = message.question || 'Pergunta não registrada';
+  const evidence = (message.sources || []).map((source, index) => {
+    const citationId = /^E\d+$/.test(source.citationId || '') ? source.citationId : `E${index + 1}`;
+    if (source.messageId) {
+      return `### Evidência [${citationId}] — mensagem\n\n`
+        + `- Conversa: ${source.conversationName || source.conversationId}\n`
+        + `- Data: ${source.date || 'não informada'}${source.time ? ` ${source.time}` : ''}\n`
+        + `- Remetente: ${source.sender || 'não informado'}\n`
+        + `- Link: #/chat/${encodeURIComponent(source.conversationId)}/msg/${encodeURIComponent(source.messageId)}\n\n`
+        + `> ${String(source.content || '').replace(/\n/g, '\n> ')}`;
+    }
+    return `### Evidência [${citationId}] — ${source.evidenceType === 'payment' ? 'pagamento' : source.evidenceType === 'event' ? 'evento' : 'voo'}\n\n`
+      + `- Registro: ${source.title || 'Sem título'}\n`
+      + `- Data ou período: ${source.date || 'não informado'}\n\n`
+      + `> ${String(source.content || '').replace(/\n/g, '\n> ')}`;
+  });
+  const journalisticSources = (message.journalisticSources || [])
+    .filter(source => /^J\d+$/.test(source.id || '') && safeExternalUrl(source.url))
+    .map(source => {
+      const evidenceIds = (source.evidenceIds || []).filter(id => /^E\d+$/.test(id));
+      const title = String(source.title || source.id)
+        .replace(/\\/g, '\\\\')
+        .replace(/\[/g, '\\[')
+        .replace(/\]/g, '\\]');
+      return `- **[${source.id}]** [${title}](${safeExternalUrl(source.url).href})\n`
+        + `  - Relacionada às evidências ${evidenceIds.join(', ') || 'do contexto da conversa'}; não confirma cada mensagem.`;
+    });
+  return `# Relatório da Master IA\n\n`
+    + `## Pergunta\n\n${question}\n\n`
+    + `## Resposta\n\n${message.text || ''}\n\n`
+    + (journalisticSources.length
+      ? `## Fontes jornalísticas e de cobertura\n\n${journalisticSources.join('\n')}\n\n`
+      : '')
+    + `## Evidências\n\n${evidence.join('\n\n') || '_Nenhuma evidência registrada._'}\n\n`
+    + `## Limitações\n\nEste relatório foi gerado a partir do acervo disponibilizado no MasterWhats. A menção de pessoas em relatos, pagamentos, eventos ou voos não comprova por si só a ocorrência, participação ou validade dos fatos. Consulte as fontes originais antes de concluir.\n`;
+}
+
+function downloadMasterIAMarkdown(message) {
+  const markdown = createMasterIAMarkdown(message);
+  const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  const slug = (message.question || 'relatorio-master-ia')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+    .slice(0, 48);
+  link.href = url;
+  link.download = `${slug || 'relatorio-master-ia'}.md`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function renderActivity(status) {
   const processing = makeElement('span', 'master-ia-processing');
   processing.setAttribute('role', 'status');
@@ -575,6 +768,24 @@ function renderAnswerActions(message, onRegenerate, canRegenerate) {
   });
   tools.append(copy, status);
 
+  const copyMarkdown = makeElement('button', 'master-ia-copy-markdown', 'Copiar Markdown');
+  copyMarkdown.type = 'button';
+  copyMarkdown.addEventListener('click', async () => {
+    copyMarkdown.disabled = true;
+    const copied = await copyText(createMasterIAMarkdown(message));
+    status.textContent = copied ? 'Relatório Markdown copiado.' : 'Não foi possível copiar o relatório.';
+    copyMarkdown.disabled = false;
+  });
+  tools.appendChild(copyMarkdown);
+
+  const downloadMarkdown = makeElement('button', 'master-ia-download-markdown', 'Baixar .md');
+  downloadMarkdown.type = 'button';
+  downloadMarkdown.addEventListener('click', () => {
+    downloadMasterIAMarkdown(message);
+    status.textContent = 'Relatório Markdown baixado.';
+  });
+  tools.appendChild(downloadMarkdown);
+
   if (canRegenerate) {
     const regenerate = makeElement('button', 'master-ia-regenerate', 'Regenerar');
     regenerate.type = 'button';
@@ -595,7 +806,12 @@ function renderMessage(message, onNavigate, { onRegenerate, canRegenerate = fals
   if (message.pending) {
     bubble.appendChild(renderActivity(message.status || 'Consultando o acervo…'));
   } else {
-    bubble.appendChild(renderMarkdown(message.text));
+    const citationTargets = createCitationTargets(
+      message.sources || [],
+      message.journalisticSources || [],
+      message.id,
+    );
+    bubble.appendChild(renderMarkdown(message.text, citationTargets));
     if (message.state === 'streaming') {
       bubble.appendChild(renderActivity(message.status));
     } else if (message.cancelled) {
@@ -604,7 +820,12 @@ function renderMessage(message, onNavigate, { onRegenerate, canRegenerate = fals
       bubble.appendChild(cancelled);
     }
     if (message.sources?.length) {
-      bubble.appendChild(renderSources(message.sources, onNavigate));
+      bubble.appendChild(renderSources(
+        message.sources,
+        message.journalisticSources || [],
+        message.id,
+        onNavigate,
+      ));
       const graph = renderConnectionGraph(message.sources);
       if (graph) bubble.appendChild(graph);
     }
@@ -713,6 +934,14 @@ export function renderMasterIAPanel({
 
   const messages = makeElement('div', 'master-ia-messages');
   messages.setAttribute('aria-live', 'polite');
+  const jumpToBottom = makeElement('button', 'master-ia-jump-bottom', 'Ir para a resposta mais recente');
+  jumpToBottom.type = 'button';
+  jumpToBottom.appendChild(makeIcon('M12 5v14m-7-7 7 7 7-7'));
+  jumpToBottom.hidden = true;
+  jumpToBottom.addEventListener('click', () => {
+    autoFollow = true;
+    scrollToBottom();
+  });
   const welcome = makeElement('section', 'master-ia-welcome');
   const welcomeLogo = makeElement('img', 'master-ia-welcome-logo');
   welcomeLogo.src = '/assets/masterzap-logo.png';
@@ -720,7 +949,7 @@ export function renderMasterIAPanel({
   welcomeLogo.width = 54;
   welcomeLogo.height = 54;
   welcome.appendChild(welcomeLogo);
-  welcome.appendChild(makeElement('span', 'master-ia-eyebrow master-ia-welcome-eyebrow', 'ACERVO · 97 MIL MENSAGENS'));
+  welcome.appendChild(makeElement('span', 'master-ia-eyebrow master-ia-welcome-eyebrow', 'ACERVO · 94 MIL MENSAGENS'));
   welcome.appendChild(makeElement('h2', '', 'Boa noite. O que você quer encontrar no acervo?'));
   welcome.appendChild(makeElement('p', '', 'Consulte pessoas, conversas e datas com fontes verificáveis.'));
   const suggestions = makeElement('div', 'master-ia-suggestions');
@@ -754,7 +983,7 @@ export function renderMasterIAPanel({
   send.disabled = true;
   form.append(textarea, send);
   footer.append(notice, form);
-  panel.append(messages, footer);
+  panel.append(messages, jumpToBottom, footer);
 
   const resizeInput = () => {
     textarea.style.height = '0';
@@ -797,6 +1026,7 @@ export function renderMasterIAPanel({
   };
   messages.addEventListener('scroll', () => {
     const currentScrollTop = messages.scrollTop;
+    jumpToBottom.hidden = isNearBottom();
     if (isGenerating || followFrame !== null) {
       if (currentScrollTop < lastScrollTop - 1) {
         autoFollow = false;
@@ -935,6 +1165,7 @@ export function renderMasterIAPanel({
       id: createSessionId(),
       role: 'assistant',
       text: '',
+      question: text,
       sources: [],
       pending: true,
       status: 'Pesquisando nas conversas…',
@@ -946,6 +1177,17 @@ export function renderMasterIAPanel({
     const assistantRow = renderMessage(assistantMessage, () => {}, {
       canRegenerate: true,
       onRegenerate: () => regenerateLastResponse(assistantMessage),
+    });
+    const streamingPreview = makeElement('div', 'master-ia-markdown master-ia-streaming-preview');
+    const streamingText = document.createTextNode('');
+    streamingPreview.appendChild(streamingText);
+    const streamWriter = createBatchedStreamWriter((text, appendOnly) => {
+      if (!streamingPreview.isConnected || !assistantRow.row.isConnected) return;
+      if (appendOnly) streamingText.appendData(text);
+      else streamingText.data = text;
+      const shouldFollow = autoFollow || isNearBottom();
+      autoFollow = shouldFollow;
+      if (shouldFollow) followToBottom();
     });
     userRow.row.dataset.historyIndex = String(userHistoryIndex);
     assistantRow.row.dataset.historyIndex = String(userHistoryIndex + 1);
@@ -959,6 +1201,7 @@ export function renderMasterIAPanel({
     try {
       const result = await service.answer(text, conversations, {
         signal: controller.signal,
+        history: sessionHistory.slice(0, userHistoryIndex),
         onState: state => {
           const labels = {
             thinking: 'Analisando as evidências…',
@@ -977,24 +1220,25 @@ export function renderMasterIAPanel({
           }
         },
         onToken: partial => {
-          if (partial && assistantRow.row.isConnected) {
-            const shouldFollow = autoFollow || isNearBottom();
-            autoFollow = shouldFollow;
-            assistantMessage.pending = false;
-            assistantMessage.text = partial;
-            assistantMessage.state = 'streaming';
-            assistantRow.row.dataset.state = 'streaming';
+          if (!partial || !assistantRow.row.isConnected) return;
+          assistantMessage.pending = false;
+          assistantMessage.text = partial;
+          assistantMessage.state = 'streaming';
+          assistantRow.row.dataset.state = 'streaming';
+          if (!streamingPreview.isConnected) {
             assistantRow.bubble.replaceChildren(
-              renderMarkdown(partial),
+              streamingPreview,
               renderActivity(assistantMessage.status),
             );
-            if (shouldFollow) followToBottom();
           }
+          streamWriter.push(partial);
         },
       });
+      streamWriter.flush(result.text);
       const shouldFollow = autoFollow || isNearBottom();
       assistantMessage.text = result.text;
       assistantMessage.sources = result.sources;
+      assistantMessage.journalisticSources = result.journalisticSources || [];
       assistantMessage.pending = false;
       assistantMessage.local = result.local;
       assistantMessage.error = result.synthesisAvailable === false;
@@ -1009,6 +1253,7 @@ export function renderMasterIAPanel({
       }
       persistSession();
     } catch (error) {
+      streamWriter.cancel();
       assistantMessage.pending = false;
       if (controller.signal.aborted) {
         assistantMessage.cancelled = true;

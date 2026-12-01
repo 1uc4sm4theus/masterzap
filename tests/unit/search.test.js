@@ -3,6 +3,7 @@ import {
   countSearchIndex,
   search,
   searchIndex,
+  searchIndexAsync,
   normalize,
   resetSearchIndex,
 } from '../../src/lib/search.js';
@@ -80,6 +81,42 @@ describe('searchIndex()', () => {
     ], 'diogo');
 
     expect(results[0].content.slice(results[0].matchStart, results[0].matchEnd)).toBe('Diôgo');
+  });
+
+  it('finds and highlights matches after the former 80-character index limit', async () => {
+    const content = `${'mensagem longa '.repeat(8)}Café confirmado no final`;
+    const result = await searchIndexAsync([{
+      id: 2,
+      date: '2025-02-11',
+      sender: 'Martha',
+      content,
+    }], 'cafe confirmado', { limit: Infinity });
+
+    expect(result.count).toBe(1);
+    expect(result.results[0].content).toContain('Café confirmado');
+    expect(result.results[0].content.slice(
+      result.results[0].matchStart,
+      result.results[0].matchEnd,
+    )).toBe('Café confirmado');
+  });
+
+  it('cancels a large batched search when the query becomes obsolete', async () => {
+    const controller = new AbortController();
+    const index = Array.from({ length: 300 }, (_, id) => ({
+      id,
+      date: '2025-02-11',
+      sender: 'DV',
+      content: 'searchable text',
+    }));
+
+    await expect(searchIndexAsync(index, 'text', {
+      limit: Infinity,
+      chunkSize: 100,
+      signal: controller.signal,
+      onProgress: ({ current }) => {
+        if (current === 100) controller.abort();
+      },
+    })).rejects.toMatchObject({ name: 'AbortError' });
   });
 });
 

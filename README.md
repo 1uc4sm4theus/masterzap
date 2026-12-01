@@ -2,7 +2,7 @@
 
 # MasterWhats
 
-> Visualizador interativo de 66.823 mensagens de WhatsApp em 43 conversas, reunidas de fontes distintas — de Martha Graeff a Alexandre de Moraes.
+> Visualizador interativo de 94.077 mensagens de WhatsApp em 89 conversas, reunidas de fontes distintas — de Martha Graeff a Alexandre de Moraes.
 
 **[Acesse ao vivo: masterwhats.recomendeme.com.br](https://masterwhats.recomendeme.com.br/)**
 
@@ -18,6 +18,7 @@ As conversas vêm de fontes distintas e chegaram ao público em momentos diferen
 - **Março de 2026 — as conversas com Martha Graeff.** 65.772 mensagens trocadas com a então noiva vazaram para a imprensa e revelaram conexões com autoridades dos Três Poderes, apelidos que viralizaram nas redes e detalhes do maior escândalo bancário da história do Brasil.
 - **Setembro de 2026 — o relatório da PF sobre Alexandre de Moraes.** Caiu o sigilo da IPJ-A nº 3298613/2026, em que a Polícia Federal reconstrói, a partir do iPhone de Vorcaro, seus contatos com o ministro do STF e outras 22 pessoas. Não é um export de WhatsApp: as mensagens estavam em imagens dentro do laudo e foram transcritas uma a uma — veja [`data/ipj-3298613/README.md`](data/ipj-3298613/README.md).
 - **Grupos citados em reportagens.** Quatro grupos aparecem como conversas separadas, com participantes e trechos atribuídos às fontes; a conversa privada de Antonio Rueda permanece separada do grupo Reunião semanal. G001 — Macallan não tem mensagens ou participantes identificados no material fornecido.
+- **Capturas da conversa com Rodrigo Salomão.** 45 mensagens transcritas de capturas de tela; o horário que não aparece na imagem permanece não informado.
 - **Conversa identificada como Walfrido Warde New.** 31 mensagens dos dias 15 e 16 de maio de 2025 foram adicionadas a partir de material fornecido ao projeto e identificado como capturas de tela do WhatsApp.
 - **Trechos da conversa com ACM Neto.** 14 mensagens foram adicionadas conforme reportagem de Lauro Jardim, em O Globo, de 2 de outubro de 2026, que atribui a origem à PF e ao celular de Daniel Vorcaro. O material não é o chat integral, e algumas datas são aproximadas.
 
@@ -38,21 +39,33 @@ O nome do repositório — **masterzap** — é uma referência ao projeto origi
 - **Proveniência** — o selo "Fonte" em cada mensagem abre as informações do contato diretamente na seção de origem
 - **Impressão rápida** — usa a impressão nativa do navegador, sem rasterizar a interface com html2canvas
 - **Posição da conversa** — retoma a última mensagem visível ao voltar para um chat
+- **Pesquisa completa** — busca dentro de cada conversa e em todo o acervo, aceita termos com ou sem acento, mostra todas as citações em páginas e continua responsiva durante a digitação
 - **Links internos** — clique nos trechos citados pela imprensa e vá direto para a mensagem original
 - **Totalmente responsivo** — experiência completa no celular e no desktop, um diferencial em relação ao [MasterZap](https://www.reddit.com/r/brasil/s/xQeqrG27p8) original
 - **Tema escuro** — alterne pelo ícone abaixo de Sobre na barra lateral; no celular, use o menu da lista de conversas. A preferência fica salva neste navegador
 - **Pesquisas de Vorcaro no ChatGPT** — arquivo editorial com consultas citadas em reportagem e respostas identificadas como reconstruções.
-- **Master IA** — interface conversacional para consultar o acervo publicado no próprio frontend. Recupera evidências dos índices/chunks por data, calcula contagens no navegador e vincula cada fonte à conversa/mensagem original.
+- **Master IA** — interface conversacional para consultar mensagens e dados estruturados de pagamentos, eventos e voos. Recupera evidências das conversas, calcula contagens e metadados no navegador, apresenta fontes vinculadas às mensagens originais e pode gerar relatórios em Markdown.
 
 ### Master IA e inferência
 
-A Master IA usa os arquivos existentes em `public/data/`; não adiciona backend, banco de dados ou cópia completa das conversas. A busca considera todas as conversas do acervo, independentemente do perfil de telefone ativo, e envia ao modelo somente os trechos mais relevantes dentro do limite de contexto. Os índices de busca compartilham o cache do buscador normal, e os chunks por data usam o cache LRU do `DataStore`. Como o índice da conversa grande limita o texto por mensagem, buscas completas consultam os chunks originais em lotes paralelos de até oito dias; perguntas que exigem varrer o acervo ainda podem levar mais tempo.
+A Master IA usa os arquivos existentes em `public/data/`; não adiciona backend, banco de dados ou cópia completa das conversas. A busca considera todas as conversas do acervo, independentemente do perfil de telefone ativo, e envia ao modelo somente os trechos mais relevantes dentro do limite de contexto. Os índices de busca preservam o texto completo das mensagens; os chunks por data usam o cache LRU do `DataStore`. Perguntas que exigem varrer o acervo ainda podem levar mais tempo.
 
 As respostas são transmitidas progressivamente quando o endpoint oferece SSE. O usuário pode interromper a geração, copiar ou regenerar a última resposta; o Markdown inclui código, tabelas, listas e citações. As sessões ficam salvas localmente no navegador e podem ser retomadas pelo histórico.
+
+Quando uma conversa tem `group_sources`, a Master IA pode citar essas referências jornalísticas com IDs como `[J1]`, ligados às evidências do acervo `[E1]`. Os links são exibidos na resposta e no relatório Markdown; a fonte é identificada como contexto da conversa, não como confirmação independente de cada mensagem. As URLs são validadas no navegador e não são enviadas ao modelo.
 
 Perguntas quantitativas e de metadados são respondidas localmente. Para síntese de mensagens, o navegador envia ao deployment GPT-OSS na Nosana apenas a pergunta e um conjunto limitado de trechos recuperados, via `/api/master-ia/v1/chat/completions`. Um proxy relativo do próprio site evita diferenças de CORS entre desenvolvimento e produção; `src/lib/master-ia-config.js` centraliza o endpoint interno e o modelo. A inferência não usa a API da OpenAI nem credenciais privadas.
 
 O proxy é configurado no Vite para desenvolvimento e no Vercel para produção. Somente mensagens recuperadas para uma pergunta são enviadas ao modelo; perguntas locais de contagem não fazem chamada de inferência.
+
+#### Funcionalidades e testes adversariais
+
+- Consulta conversacional com histórico de sessão, respostas progressivas que podem ser interrompidas, regeneração e cópia/exportação de relatórios Markdown.
+- Recupera trechos de mensagens em diferentes conversas e inclui evidências estruturadas de pagamentos, eventos e voos; contagens e perguntas sobre metadados são processadas localmente.
+- A bateria determinística usa apenas fixtures sintéticas para verificar a separação entre instruções e evidências, tentativas de jailbreak, dados-canário fora do escopo, perguntas com premissas falsas e evidências conflitantes.
+- Execute a bateria com `npm run test -- --run tests/unit/master-ia-adversarial.test.js`.
+
+Esses testes verificam a montagem do contexto e os limites dos dados enviados pelo frontend; não avaliam a resposta de um modelo real nem garantem resistência comportamental a prompt injection ou jailbreak. Nenhuma mensagem real do acervo é usada como payload adversarial.
 
 ## Tecnologia
 
@@ -60,7 +73,7 @@ O proxy é configurado no Vite para desenvolvimento e no Vercel para produção.
 |-------|---------|
 | **Frontend** | Vanilla JS — zero frameworks |
 | **Build** | Vite |
-| **Dados** | 66.823 mensagens em 43 conversas, divididas em arquivos JSON por data |
+| **Dados** | 94.077 mensagens em 89 conversas, divididas em arquivos JSON por data |
 | **Carregamento** | Lazy loading com cache LRU por dia |
 | **Deploy** | Vercel com headers de segurança (HSTS, X-Frame-Options, nosniff) |
 | **SEO** | Open Graph, Twitter Cards, JSON-LD, sitemap |
@@ -134,7 +147,7 @@ A arquitetura já está ~80% preparada para escalar. O `DataStore` é agnóstico
 
 | Prioridade | Item | Status |
 |------------|------|--------|
-| Alta | Suporte a múltiplas conversas vazadas | Feito — 80 conversas de três fontes, incluindo grupos e trechos jornalísticos |
+| Alta | Suporte a múltiplas conversas vazadas | Feito — 89 conversas de quatro fontes, incluindo grupos, trechos jornalísticos e transcrições de capturas |
 | Alta | Cache de índice de busca por conversa | Feito — cache LRU limitado |
 | Média | Busca cruzada entre conversas | Feito — resultados globais com suporte a acentos |
 | Média | Suporte a mídias (imagens, áudio, vídeo) | Aguardando disponibilidade do conteúdo |
@@ -149,7 +162,7 @@ As informações compiladas neste projeto são de domínio público, extraídas 
 
 ## English Summary
 
-**MasterWhats** is an interactive viewer for 93,761 messages and published excerpts across 80 conversations: the leaked exchanges with Martha Graeff, the Federal Police report on Daniel Vorcaro's contacts, and four groups described in published reporting. Group excerpts are attributed to their sources and are not represented as full conversation exports. Built with vanilla JS and Vite, it features global search for conversations and messages with accent support, calendar navigation, direct message link sharing, investigative profiles, and a fully responsive WhatsApp Web-like interface optimized for mobile.
+**MasterWhats** is an interactive viewer for 94,077 messages and published excerpts across 89 conversations: the leaked exchanges with Martha Graeff, the Federal Police report on Daniel Vorcaro's contacts, four groups described in published reporting, and a 45-message screenshot transcription of the Rodrigo Salomão conversation. Group excerpts are attributed to their sources and are not represented as full conversation exports. Built with vanilla JS and Vite, it features global search for conversations and messages with accent support, calendar navigation, direct message link sharing, investigative profiles, and a fully responsive WhatsApp Web-like interface optimized for mobile.
 
 The repo name "masterzap" references the original [MasterZap](https://www.reddit.com/r/brasil/s/xQeqrG27p8) project by Lucas Matheus (built on Replit with Grok), which inspired this reimagined version.
 

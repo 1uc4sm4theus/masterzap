@@ -37,7 +37,6 @@ export function renderSidebar(container, {
   onFlights,
   onChatGPT,
   onMasterIA,
-  onLivestream,
   onSoundtrack,
   onChats,
   onUserSwitch,
@@ -108,16 +107,6 @@ export function renderSidebar(container, {
     masterIALink.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.9 9l5.6 1.8-5.6 1.9-1.9 5.5-1.8-5.5-5.6-1.9L10.2 9 12 3.5Z"/><path d="m19 15 .9 2.2 2.1.8-2.1.8L19 21l-.8-2.2-2.2-.8 2.2-.8L19 15Z"/></svg><span>Master IA</span>';
     masterIALink.addEventListener('click', onMasterIA);
     el.insertBefore(masterIALink, el.querySelector('.sidebar-search'));
-  }
-
-  if (onLivestream) {
-    const livestreamLink = document.createElement('button');
-    livestreamLink.className = 'sidebar-livestream-link';
-    livestreamLink.type = 'button';
-    livestreamLink.setAttribute('aria-label', 'MasterWhats ao vivo');
-    livestreamLink.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/><path d="M7 2v3m10-3v3"/></svg><span>MasterWhats ao vivo</span>';
-    livestreamLink.addEventListener('click', onLivestream);
-    el.insertBefore(livestreamLink, el.querySelector('.sidebar-search'));
   }
 
   if (onSoundtrack) {

@@ -90,6 +90,17 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb {
   background-color: rgba(255, 255, 255, .2);
 }
 
+html[data-theme="dark"] .sidebar-dropdown-menu,
+html[data-theme="dark"] .chat-dropdown-menu,
+html[data-theme="dark"] .context-menu,
+html[data-theme="dark"] .user-switcher,
+html[data-theme="dark"] .master-ia-popover {
+  border: 1px solid rgba(255, 255, 255, .08);
+  background-color: var(--WDS-surface-elevated-default);
+  color: var(--WDS-content-default);
+  color-scheme: dark;
+}
+
 html[data-theme="dark"] .chatgpt-panel,
 html[data-theme="dark"] .app-container.chatgpt-open .main-area,
 html[data-theme="dark"] .chatgpt-reader {

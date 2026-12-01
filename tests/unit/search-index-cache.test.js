@@ -46,6 +46,22 @@ describe('search index cache', () => {
     expect(search('peleleca')).toHaveLength(1);
   });
 
+  it('can load a private index without changing the active conversation', async () => {
+    await loadSearchIndex('martha-graeff');
+    const fetcher = vi.fn(async () => ({
+      ok: true,
+      json: () => Promise.resolve([
+        { id: 1, date: '2025-01-01', sender: 'DV', content: 'private index term' },
+      ]),
+    }));
+
+    await loadSearchIndex('master-ia-index', '/data', { fetcher, activate: false });
+
+    expect(fetcher).toHaveBeenCalledOnce();
+    expect(search('peleleca')).toHaveLength(1);
+    expect(search('private index term')).toHaveLength(0);
+  });
+
   it('serves the same conversation from cache', async () => {
     await loadSearchIndex('martha-graeff');
     await loadSearchIndex('martha-graeff');

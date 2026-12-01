@@ -1,9 +1,8 @@
 /**
  * Search module — loads the search index and provides fast text search.
  *
- * The search index is a pre-built array of { id, date, sender, content }
- * with content truncated to 80 chars. We do case-insensitive substring matching
- * and normalize accents for broader matching.
+ * The search index is a pre-built array of { id, date, sender, content }.
+ * Search is case-insensitive, accent-insensitive, and checks complete messages.
  */
 
 import { dataUrl } from './data-url.js';
@@ -11,7 +10,7 @@ import { dataUrl } from './data-url.js';
 const _indexes = new Map();
 const _pendingIndexes = new Map();
 let _activeIndexId = null;
-// All current conversations fit; future additions still have a hard ceiling.
+// Bound the shared cache; the mounted global-search panel retains its own references.
 const MAX_CACHED_INDEXES = 80;
 
 function getCachedIndex(conversationId) {
@@ -40,13 +39,16 @@ function cacheIndex(conversationId, index) {
  * @param {string} [basePath='/data']
  * @returns {Promise<Array>}
  */
-export async function loadSearchIndex(conversationId, basePath = '/data') {
-  _activeIndexId = conversationId;
+export async function loadSearchIndex(conversationId, basePath = '/data', {
+  fetcher = (...args) => fetch(...args),
+  activate = true,
+} = {}) {
+  if (activate) _activeIndexId = conversationId;
   const cached = getCachedIndex(conversationId);
   if (cached) return cached;
   if (_pendingIndexes.has(conversationId)) return _pendingIndexes.get(conversationId);
 
-  const promise = fetch(dataUrl(`${basePath}/${conversationId}/search-index.json`))
+  const promise = fetcher(dataUrl(`${basePath}/${conversationId}/search-index.json`))
     .then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
@@ -161,6 +163,61 @@ export function searchIndex(index, query, { limit = 50, sender, newestFirst = fa
   }
 
   return results;
+}
+
+/**
+ * Search large indexes in batches so typing and scrolling remain responsive.
+ * @returns {Promise<{results: Array, count: number}>}
+ */
+export async function searchIndexAsync(index, query, {
+  limit = 50,
+  sender,
+  newestFirst = false,
+  chunkSize = 2000,
+  signal,
+  onProgress,
+} = {}) {
+  if (!index || !query || normalize(query).length < 2) return { results: [], count: 0 };
+
+  const normalizedQuery = normalize(query);
+  const results = [];
+  let count = 0;
+  const batchSize = Math.max(100, Number(chunkSize) || 2000);
+  const start = newestFirst ? index.length - 1 : 0;
+  const end = newestFirst ? -1 : index.length;
+  const step = newestFirst ? -1 : 1;
+  let scanned = 0;
+
+  for (let i = start; i !== end; i += step) {
+    if (signal?.aborted) {
+      throw signal.reason || new DOMException('Pesquisa cancelada.', 'AbortError');
+    }
+
+    const entry = index[i];
+    if (!sender || entry.sender === sender) {
+      const content = entry.content || '';
+      const matchStart = normalize(content).indexOf(normalizedQuery);
+      if (matchStart !== -1) {
+        count++;
+        if (results.length < limit) {
+          results.push({
+            ...entry,
+            ...excerptAround(content, matchStart, matchStart + query.length),
+          });
+        }
+      }
+    }
+
+    scanned++;
+    if (scanned % batchSize === 0 || scanned === index.length) {
+      onProgress?.({ current: scanned, total: index.length });
+      if (scanned < index.length) {
+        await new Promise(resolve => setTimeout(resolve, 0));
+      }
+    }
+  }
+
+  return { results, count };
 }
 
 /**

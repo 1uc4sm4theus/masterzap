@@ -8,13 +8,14 @@
  * the match in a static <mark> tag — safe by construction.
  */
 import { escapeHtml, formatDateShort } from '../lib/utils.js';
-import { search, loadSearchIndex, isIndexLoaded } from '../lib/search.js';
+import { loadSearchIndex, searchIndexAsync } from '../lib/search.js';
 
 import { ICON_SEARCH } from '../lib/icons.js';
 const ICON_CALENDAR = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
 const ICON_CLEAR = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
 
 const DEBOUNCE_MS = 250;
+const RESULTS_PER_PAGE = 30;
 
 /**
  * @param {HTMLElement} mainArea
@@ -121,36 +122,56 @@ export function showChatSearchDrawer(mainArea, conversationId, { dateIndex, onRe
 
   // Search logic
   let debounceTimer = null;
-  let lastQuery = '';
+  let searchVersion = 0;
+  let activeController = null;
+  let completedQuery = '';
 
-  async function doSearch() {
-    const query = input.value.trim();
-    clearBtn.style.display = query.length > 0 ? '' : 'none';
-    if (query.length < 2) { showEmpty(); lastQuery = ''; return; }
-    if (query === lastQuery) return;
-    lastQuery = query;
-
-    if (!isIndexLoaded(conversationId)) {
-      try { await loadSearchIndex(conversationId); } catch { return; }
+  async function doSearch(query, version, controller) {
+    const isCurrent = () => version === searchVersion
+      && input.value.trim() === query
+      && !controller.signal.aborted
+      && drawer.isConnected;
+    try {
+      const index = await loadSearchIndex(conversationId, '/data', { activate: false });
+      if (!isCurrent()) return;
+      const result = await searchIndexAsync(index, query, {
+        limit: Infinity,
+        newestFirst: true,
+        chunkSize: 1200,
+        signal: controller.signal,
+      });
+      if (!isCurrent()) return;
+      completedQuery = query;
+      showResults(result.results, result.count);
+    } catch (error) {
+      if (error?.name === 'AbortError' || !isCurrent()) return;
+      completedQuery = '';
+      showMessage('Não foi possível carregar a pesquisa. Tente novamente.', 'chat-search-error');
+      console.error(`Não foi possível pesquisar a conversa ${conversationId}.`, error);
+    } finally {
+      if (activeController === controller) activeController = null;
     }
-
-    const results = search(query, { limit: 30 });
-    showResults(results);
   }
 
-  function showResults(results) {
+  function showResults(results, count, page = 0) {
     while (resultsArea.firstChild) resultsArea.removeChild(resultsArea.firstChild);
-    if (results.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'chat-search-empty';
-      empty.textContent = 'Nenhum resultado';
-      resultsArea.appendChild(empty);
+    if (count === 0) {
+      showMessage('Nenhum resultado encontrado.', 'chat-search-empty');
       return;
     }
 
-    for (const r of results) {
+    const countStatus = document.createElement('div');
+    countStatus.className = 'chat-search-count';
+    countStatus.textContent = `${count} resultado${count === 1 ? '' : 's'} encontrado${count === 1 ? '' : 's'}`;
+    resultsArea.appendChild(countStatus);
+
+    const pageCount = Math.ceil(results.length / RESULTS_PER_PAGE);
+    const start = page * RESULTS_PER_PAGE;
+    for (const r of results.slice(start, start + RESULTS_PER_PAGE)) {
       const item = document.createElement('div');
       item.className = 'chat-search-result-item';
+      item.setAttribute('role', 'button');
+      item.setAttribute('tabindex', '0');
 
       const meta = document.createElement('div');
       meta.className = 'chat-search-result-meta';
@@ -163,13 +184,86 @@ export function showChatSearchDrawer(mainArea, conversationId, { dateIndex, onRe
 
       item.appendChild(meta);
       item.appendChild(content);
-      item.addEventListener('click', () => { if (onResultClick) onResultClick(r.id, r.date); });
+      const openResult = () => { if (onResultClick) onResultClick(r.id, r.date); };
+      item.addEventListener('click', openResult);
+      item.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openResult();
+        }
+      });
       resultsArea.appendChild(item);
+    }
+
+    if (pageCount > 1) {
+      const navigation = document.createElement('div');
+      navigation.className = 'chat-search-pagination';
+      const previous = document.createElement('button');
+      previous.type = 'button';
+      previous.textContent = 'Mais recentes';
+      previous.disabled = page === 0;
+      previous.addEventListener('click', () => showResults(results, count, page - 1));
+      const status = document.createElement('span');
+      status.textContent = `${start + 1}–${Math.min(start + RESULTS_PER_PAGE, count)} de ${count}`;
+      const next = document.createElement('button');
+      next.type = 'button';
+      next.textContent = 'Mais antigos';
+      next.disabled = page >= pageCount - 1;
+      next.addEventListener('click', () => showResults(results, count, page + 1));
+      navigation.append(previous, status, next);
+      resultsArea.appendChild(navigation);
+    }
+  }
+
+  function showMessage(message, className) {
+    resultsArea.replaceChildren();
+    const status = document.createElement('div');
+    status.className = className;
+    status.setAttribute('role', className === 'chat-search-error' ? 'alert' : 'status');
+    status.textContent = message;
+    resultsArea.appendChild(status);
+    if (className === 'chat-search-error') {
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'chat-search-retry';
+      retry.textContent = 'Tentar novamente';
+      retry.addEventListener('click', () => {
+        completedQuery = '';
+        scheduleSearch();
+      });
+      resultsArea.appendChild(retry);
     }
   }
 
   function showEmpty() {
     while (resultsArea.firstChild) resultsArea.removeChild(resultsArea.firstChild);
+  }
+
+  function scheduleSearch() {
+    clearTimeout(debounceTimer);
+    const query = input.value.trim();
+    clearBtn.style.display = query.length > 0 ? '' : 'none';
+    if (query === completedQuery) return;
+
+    searchVersion++;
+    activeController?.abort();
+    activeController = null;
+    if (query.length < 2) {
+      completedQuery = '';
+      showEmpty();
+      return;
+    }
+
+    completedQuery = '';
+    const version = searchVersion;
+    showMessage('Preparando pesquisa…', 'chat-search-loading');
+    debounceTimer = setTimeout(() => {
+      if (version !== searchVersion) return;
+      const controller = new AbortController();
+      activeController = controller;
+      showMessage('Pesquisando mensagens…', 'chat-search-loading');
+      doSearch(query, version, controller);
+    }, DEBOUNCE_MS);
   }
 
   function highlightMatch(content, start, end) {
@@ -179,10 +273,7 @@ export function showChatSearchDrawer(mainArea, conversationId, { dateIndex, onRe
     return `${before}<mark class="search-highlight">${match}</mark>${after}`;
   }
 
-  input.addEventListener('input', () => {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(doSearch, DEBOUNCE_MS);
-  });
+  input.addEventListener('input', scheduleSearch);
 
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -197,6 +288,8 @@ export function showChatSearchDrawer(mainArea, conversationId, { dateIndex, onRe
 
   function destroy() {
     clearTimeout(debounceTimer);
+    searchVersion++;
+    activeController?.abort();
     closeCalendar();
     drawer.remove();
     document.removeEventListener('keydown', onEscKey);

@@ -34,6 +34,25 @@ test.describe('dark theme', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });
 
+  test('theme menus stay readable and toggle consistently', async ({ page }) => {
+    const isMobile = page.viewportSize().width <= 600;
+
+    if (isMobile) {
+      await openMobileMenu(page);
+      await page.locator('.sidebar-dropdown-menu .sidebar-dropdown-item', { hasText: 'Ativar tema escuro' }).click();
+      await openMobileMenu(page);
+      await expect(page.locator('.sidebar-dropdown-menu .sidebar-dropdown-item', { hasText: 'Ativar tema claro' })).toBeVisible();
+      await page.locator('.sidebar-dropdown-menu .sidebar-dropdown-item', { hasText: 'Ativar tema claro' }).click();
+    } else {
+      await page.locator('.nav-rail-btn[title="Ativar tema escuro"]').click();
+      await expect(page.locator('.nav-rail-btn[title="Ativar tema claro"]')).toBeVisible();
+      await page.locator('.nav-rail-btn[title="Ativar tema claro"]').click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    }
+
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  });
+
   test('theme control appears directly below settings on the navigation rail', async ({ page }) => {
     test.skip(page.viewportSize().width <= 600, 'Navigation rail is hidden on mobile');
     const settings = page.locator('.nav-rail-bottom .nav-rail-btn[title="Sobre"]');

@@ -3,11 +3,12 @@
  */
 import { escapeHtml, formatDateShort } from '../lib/utils.js';
 import { defaultAvatarSvg } from '../lib/avatar.js';
-import { countSearchIndex, loadSearchIndex, normalize, searchIndex } from '../lib/search.js';
+import { loadSearchIndex, normalize, searchIndexAsync } from '../lib/search.js';
 import { isFavoriteMessageSaved, loadFavoriteMessages } from '../lib/favorites.js';
 
 const DEBOUNCE_MS = 200;
-const MESSAGE_RESULT_LIMIT = 50;
+const MESSAGE_PAGE_SIZE = 50;
+const MAX_INDEX_SEARCHES = 8;
 
 /**
  * Attach search behavior to the sidebar.
@@ -26,6 +27,24 @@ export function attachSearch(sidebar, conversations, { onResultClick, onConversa
   let debounceTimer = null;
   let lastQuery = '';
   let searchVersion = 0;
+  let activeController = null;
+  let destroyed = false;
+  const indexCache = new Map();
+  const pendingIndexes = new Map();
+
+  function getIndex(conversationId) {
+    if (indexCache.has(conversationId)) return Promise.resolve(indexCache.get(conversationId));
+    if (pendingIndexes.has(conversationId)) return pendingIndexes.get(conversationId);
+
+    const request = loadSearchIndex(conversationId, '/data', { activate: false })
+      .then(index => {
+        if (!destroyed) indexCache.set(conversationId, index);
+        return index;
+      })
+      .finally(() => pendingIndexes.delete(conversationId));
+    pendingIndexes.set(conversationId, request);
+    return request;
+  }
 
   function ensureResults() {
     if (resultsEl) return resultsEl;
@@ -43,6 +62,8 @@ export function attachSearch(sidebar, conversations, { onResultClick, onConversa
     loading = false,
     failedCount = 0,
     messageCount = null,
+    page = 0,
+    loadingLabel = 'Pesquisando mensagens…',
   } = {}) {
     const container = ensureResults();
     container.replaceChildren();
@@ -61,20 +82,46 @@ export function attachSearch(sidebar, conversations, { onResultClick, onConversa
         : `${messageCount} resultado${messageCount === 1 ? '' : 's'} encontrado${messageCount === 1 ? '' : 's'}`;
       const section = createSection('Mensagens', countLabel);
       const favorites = loadFavoriteMessages();
-      for (const result of messageResults) {
+      const pageStart = page * MESSAGE_PAGE_SIZE;
+      for (const result of messageResults.slice(pageStart, pageStart + MESSAGE_PAGE_SIZE)) {
         section.appendChild(createMessageResult(result, favorites));
       }
       if (loading) {
         const status = document.createElement('div');
         status.className = 'search-status';
-        status.textContent = 'Pesquisando mensagens...';
+        status.setAttribute('role', 'status');
+        status.textContent = loadingLabel;
         section.appendChild(status);
       }
-      if (!loading && messageCount > messageResults.length) {
-        const status = document.createElement('div');
-        status.className = 'search-status';
-        status.textContent = `Exibindo os ${messageResults.length} mais recentes.`;
-        section.appendChild(status);
+      if (!loading && messageCount > MESSAGE_PAGE_SIZE) {
+        const pageCount = Math.ceil(messageCount / MESSAGE_PAGE_SIZE);
+        const pagination = document.createElement('nav');
+        pagination.className = 'search-pagination';
+        pagination.setAttribute('aria-label', 'Paginação dos resultados');
+        const previous = document.createElement('button');
+        previous.type = 'button';
+        previous.textContent = 'Mais recentes';
+        previous.disabled = page === 0;
+        previous.addEventListener('click', () => renderResults(conversationMatches, messageResults, {
+          failedCount,
+          messageCount,
+          page: page - 1,
+        }));
+        const pageLabel = document.createElement('span');
+        const firstResult = pageStart + 1;
+        const lastResult = Math.min(pageStart + MESSAGE_PAGE_SIZE, messageCount);
+        pageLabel.textContent = `Exibindo ${firstResult}–${lastResult} de ${messageCount}`;
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.textContent = 'Mais antigos';
+        next.disabled = page >= pageCount - 1;
+        next.addEventListener('click', () => renderResults(conversationMatches, messageResults, {
+          failedCount,
+          messageCount,
+          page: page + 1,
+        }));
+        pagination.append(previous, pageLabel, next);
+        section.appendChild(pagination);
       }
       container.appendChild(section);
     }
@@ -84,6 +131,17 @@ export function attachSearch(sidebar, conversations, { onResultClick, onConversa
       status.className = 'search-status search-status--error';
       status.textContent = `Não foi possível pesquisar em ${failedCount} conversa${failedCount === 1 ? '' : 's'}.`;
       container.appendChild(status);
+      if (!loading) {
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'search-retry';
+        retry.textContent = 'Tentar novamente';
+        retry.addEventListener('click', () => {
+          lastQuery = '';
+          onInputDebounced();
+        });
+        container.appendChild(retry);
+      }
     }
 
     if (!loading && conversationMatches.length === 0 && messageResults.length === 0) {
@@ -243,55 +301,82 @@ export function attachSearch(sidebar, conversations, { onResultClick, onConversa
       || a.displayName.localeCompare(b.displayName, 'pt-BR'));
   }
 
-  async function onInput(version) {
-    const query = input.value.trim();
-    if (query.length < 2) {
-      hideResults();
-      lastQuery = '';
-      return;
-    }
-
-    if (query === lastQuery) return;
-    lastQuery = query;
-
+  async function onInput(version, query, controller) {
+    const isCurrent = () => version === searchVersion
+      && input.value.trim() === query
+      && !controller.signal.aborted
+      && !destroyed
+      && resultsEl?.isConnected;
     const conversationMatches = findConversationMatches(query);
     renderResults(conversationMatches, [], { loading: true });
 
-    const loadedIndexes = await Promise.allSettled(
-      conversations.map(conversation => loadSearchIndex(conversation.id))
-    );
-    if (version !== searchVersion || input.value.trim() !== query) return;
-
-    const messageResults = [];
-    let messageCount = 0;
+    const resultsByConversation = new Array(conversations.length);
     let failedCount = 0;
-    loadedIndexes.forEach((result, index) => {
-      if (result.status === 'rejected') {
-        failedCount++;
-        console.error(`Failed to load search index for ${conversations[index].id}:`, result.reason);
-        return;
-      }
-      const conversation = conversations[index];
-      const contact = conversation.contact
-        || conversation.participants?.find(name => name !== (conversation.owner || 'DV'))
-        || conversation.id;
-      messageCount += countSearchIndex(result.value, query);
-      const hits = searchIndex(result.value, query, {
-        limit: MESSAGE_RESULT_LIMIT,
-        newestFirst: true,
-      });
-      for (const hit of hits) {
-        messageResults.push({ ...hit, conversationId: conversation.id, contact, owner: conversation.owner });
-      }
-    });
-
+    let completed = 0;
+    let cursor = 0;
     const conversationOrder = new Map(conversations.map((conversation, index) => [conversation.id, index]));
-    messageResults.sort((a, b) => b.date.localeCompare(a.date)
+    const sortMessageResults = results => results.sort((a, b) => b.date.localeCompare(a.date)
       || conversationOrder.get(a.conversationId) - conversationOrder.get(b.conversationId)
       || Number(b.id) - Number(a.id));
-    renderResults(conversationMatches, messageResults.slice(0, MESSAGE_RESULT_LIMIT), {
+
+    const searchNextConversation = async () => {
+      while (isCurrent()) {
+        const index = cursor++;
+        if (index >= conversations.length) return;
+        const conversation = conversations[index];
+        try {
+          const searchIndex = await getIndex(conversation.id);
+          if (!isCurrent()) return;
+          const match = await searchIndexAsync(searchIndex, query, {
+            limit: Infinity,
+            newestFirst: true,
+            chunkSize: 1600,
+            signal: controller.signal,
+          });
+          const contact = conversation.contact
+            || conversation.participants?.find(name => name !== (conversation.owner || 'DV'))
+            || conversation.id;
+          resultsByConversation[index] = match.results.map(hit => ({
+            ...hit,
+            conversationId: conversation.id,
+            contact,
+            owner: conversation.owner,
+          }));
+        } catch (error) {
+          if (error?.name === 'AbortError' || !isCurrent()) return;
+          failedCount++;
+          resultsByConversation[index] = [];
+          console.error(`Failed to search conversation ${conversation.id}:`, error);
+        }
+
+        completed++;
+        const progressLabel = `Pesquisadas ${completed} de ${conversations.length} conversas…`;
+        if (resultsByConversation[index]?.length) {
+          renderResults(conversationMatches, sortMessageResults(resultsByConversation.flat()), {
+            failedCount,
+            loading: true,
+            loadingLabel: progressLabel,
+          });
+        }
+        const status = resultsEl?.querySelector('.search-status');
+        if (isCurrent() && status && (completed % 4 === 0 || completed === conversations.length)) {
+          status.textContent = progressLabel;
+        }
+      }
+    };
+
+    await Promise.all(Array.from(
+      { length: Math.min(MAX_INDEX_SEARCHES, conversations.length) },
+      () => searchNextConversation(),
+    ));
+    if (!isCurrent()) return;
+
+    const messageResults = resultsByConversation.flat();
+    sortMessageResults(messageResults);
+    lastQuery = query;
+    renderResults(conversationMatches, messageResults, {
       failedCount,
-      messageCount,
+      messageCount: messageResults.length,
     });
   }
 
@@ -305,14 +390,40 @@ export function attachSearch(sidebar, conversations, { onResultClick, onConversa
 
   function onInputDebounced() {
     clearTimeout(debounceTimer);
-    if (input.value.trim() === lastQuery && resultsEl) return;
+    const query = input.value.trim();
+    if (query.length >= 2 && query === lastQuery && resultsEl) return;
     const version = ++searchVersion;
-    debounceTimer = setTimeout(() => onInput(version), DEBOUNCE_MS);
+    activeController?.abort();
+    activeController = null;
+    if (query.length < 2) {
+      lastQuery = '';
+      hideResults();
+      return;
+    }
+
+    lastQuery = '';
+    const conversationMatches = findConversationMatches(query);
+    renderResults(conversationMatches, [], {
+      loading: true,
+      loadingLabel: 'Preparando pesquisa…',
+    });
+    debounceTimer = setTimeout(() => {
+      if (version !== searchVersion) return;
+      const controller = new AbortController();
+      activeController = controller;
+      onInput(version, query, controller).finally(() => {
+        if (activeController === controller) activeController = null;
+      });
+    }, DEBOUNCE_MS);
   }
 
   function onKeyDown(event) {
     if (event.key === 'Escape') {
       searchVersion++;
+      activeController?.abort();
+      activeController = null;
+      lastQuery = '';
+      clearTimeout(debounceTimer);
       input.value = '';
       hideResults();
       input.blur();
@@ -324,9 +435,14 @@ export function attachSearch(sidebar, conversations, { onResultClick, onConversa
 
   return {
     destroy() {
+      destroyed = true;
       searchVersion++;
+      activeController?.abort();
+      activeController = null;
       clearTimeout(debounceTimer);
       hideResults();
+      indexCache.clear();
+      pendingIndexes.clear();
       input.removeEventListener('input', onInputDebounced);
       input.removeEventListener('keydown', onKeyDown);
     },

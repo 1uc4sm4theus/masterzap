@@ -29,6 +29,22 @@ describe('theme preference', () => {
     expect(document.documentElement.dataset.theme).toBe('light');
   });
 
+  it('updates an open sidebar theme menu immediately', () => {
+    const menu = document.createElement('div');
+    menu.className = 'sidebar-dropdown-menu';
+    const themeItem = document.createElement('button');
+    themeItem.className = 'sidebar-dropdown-item';
+    themeItem.textContent = 'Ativar tema escuro';
+    menu.appendChild(themeItem);
+    document.body.appendChild(menu);
+
+    setDarkTheme(true);
+    expect(themeItem.textContent).toBe('Ativar tema claro');
+
+    setDarkTheme(false);
+    expect(themeItem.textContent).toBe('Ativar tema escuro');
+  });
+
   it('places an accessible theme toggle below settings and updates its state', () => {
     const container = document.createElement('div');
     const onToggleTheme = vi.fn();

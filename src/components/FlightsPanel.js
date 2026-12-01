@@ -8,7 +8,7 @@ const AIRPORTS = {
   Galeão: { code: 'GIG', city: 'Rio de Janeiro · Galeão' },
 };
 
-const SECTIONS = [
+export const FLIGHTS_SECTIONS = [
   {
     title: 'Voos com Vorcaro indicado a bordo',
     description: 'Trechos em que o material identifica Daniel Vorcaro como passageiro.',
@@ -338,7 +338,7 @@ export function renderFlightsPanel({ onBack = () => {} } = {}) {
   panel.appendChild(header);
 
   const content = makeElement('div', 'flights-content');
-  for (const section of SECTIONS) {
+  for (const section of FLIGHTS_SECTIONS) {
     const group = makeElement('section', 'flight-group');
     const groupHeading = makeElement('div', 'flight-group-heading');
     groupHeading.appendChild(makeElement('h2', '', section.title));

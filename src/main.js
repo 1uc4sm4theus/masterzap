@@ -30,7 +30,6 @@ import { renderPaymentsPanel } from './components/PaymentsPanel.js';
 import { renderFlightsPanel } from './components/FlightsPanel.js';
 import { renderChatGPTPanel } from './components/ChatGPTPanel.js';
 import { renderMasterIAPanel } from './components/MasterIAPanel.js';
-import { renderLivestreamPanel } from './components/LivestreamPanel.js';
 import { renderMediaPanel } from './components/MediaPanel.js';
 import { renderSoundtrackPanel } from './components/SoundtrackPanel.js';
 import { renderSoundtrackPlayer } from './components/SoundtrackPlayer.js';
@@ -40,7 +39,7 @@ import { exportUrl, EXPORT_ALL_URL, downloadFile } from './lib/export.js';
 import { copyText } from './lib/utils.js';
 import { parseLink } from './lib/media.js';
 import { APP_USERS, conversationsForUser } from './lib/users.js';
-import { initializeTheme, setDarkTheme } from './lib/theme.js';
+import { initializeTheme, toggleDarkTheme } from './lib/theme.js';
 
 // ── Active state (only one thing at a time) ──────
 let activeLoader = null;
@@ -353,7 +352,7 @@ async function init() {
     // "Não lidas" tally.
     if (markConversationRead(readConversations, id)) sidebar.refreshReadState?.();
     container.classList.add('chat-open');
-    container.classList.remove('flights-open', 'chatgpt-open', 'master-ia-open', 'livestream-open', 'soundtrack-open', 'events-open');
+    container.classList.remove('flights-open', 'chatgpt-open', 'master-ia-open', 'soundtrack-open', 'events-open');
 
     const conversation = store.getConversation(id);
     if (!conversation) { showEmptyState(); return; }
@@ -505,13 +504,9 @@ async function init() {
     container.classList.remove('flights-open');
     container.classList.remove('chatgpt-open');
     container.classList.remove('master-ia-open');
-    container.classList.remove('livestream-open');
     container.classList.remove('soundtrack-open');
     while (mainArea.firstChild) mainArea.removeChild(mainArea.firstChild);
-    renderEmptyState(mainArea, {
-    onOpenLivestream: () => router.navigate('livestream'),
-    avatarFor: (convId) => convId ? (AVATARS[convId] || null) : null,
-  });
+    renderEmptyState(mainArea);
   }
 
   // ── Profile drawer ─────────────────────────────────
@@ -597,7 +592,6 @@ async function init() {
     onFlights: () => router.navigate('flights'),
     onChatGPT: () => router.navigate('chatgpt'),
     onMasterIA: () => router.navigate('master-ia'),
-    onLivestream: () => router.navigate('livestream'),
     onSoundtrack: () => router.navigate('soundtrack'),
     onEvents: () => router.navigate('events'),
     avatarSrc: activeUser.avatar,
@@ -605,14 +599,13 @@ async function init() {
     onSettings: openSettings,
     isDarkTheme,
     onToggleTheme: () => {
-      isDarkTheme = !isDarkTheme;
-      setDarkTheme(isDarkTheme);
+      isDarkTheme = toggleDarkTheme();
       navRail.setDarkTheme(isDarkTheme);
     },
     onChat: () => {
       // From secondary screens, this is the way back to the conversation list.
       const route = router.getCurrentRoute().route;
-      if (route === 'calls' || route === 'payments' || route === 'media' || route === 'flights' || route === 'chatgpt' || route === 'master-ia' || route === 'livestream' || route === 'soundtrack' || route === 'events') { router.navigate('home'); return; }
+      if (route === 'calls' || route === 'payments' || route === 'media' || route === 'flights' || route === 'chatgpt' || route === 'master-ia' || route === 'soundtrack' || route === 'events') { router.navigate('home'); return; }
       closeProfile();
       closeSettings();
     },
@@ -647,8 +640,7 @@ async function init() {
       onUserSwitch: toggleUserSwitcher,
       activeUser,
       onToggleTheme: () => {
-        isDarkTheme = !isDarkTheme;
-        setDarkTheme(isDarkTheme);
+        isDarkTheme = toggleDarkTheme();
         navRail.setDarkTheme(isDarkTheme);
       },
       onSelect: (id) => {
@@ -853,23 +845,6 @@ async function init() {
     }));
     navRail.setActive?.('master-ia');
   });
-  router.on('livestream', () => {
-    showEmptyState();
-    sidebar.showChats?.();
-    container.classList.add('livestream-open');
-    mainArea.replaceChildren(renderLivestreamPanel({
-      onBack: () => router.navigate('home'),
-      avatarFor: (convId) => convId ? (AVATARS[convId] || null) : null,
-      // Prévia da mensagem citada numa checagem: lê o acervo real, nunca inventa.
-      loadMessagePreview: async (conversationId, messageId) => {
-        const date = await store.findDateForMessage(conversationId, messageId);
-        if (!date) return null;
-        const messages = await store.getMessages(conversationId, date);
-        return messages.find(m => String(m.id) === String(messageId)) || null;
-      },
-    }));
-    navRail.setActive?.('livestream');
-  });
   router.on('soundtrack', () => {
     showEmptyState();
     sidebar.showChats?.();
@@ -901,10 +876,7 @@ async function init() {
     openConversation(id);
   });
 
-  renderEmptyState(mainArea, {
-    onOpenLivestream: () => router.navigate('livestream'),
-    avatarFor: (convId) => convId ? (AVATARS[convId] || null) : null,
-  });
+  renderEmptyState(mainArea);
 
   container.appendChild(mainArea);
   app.appendChild(headerBar);
