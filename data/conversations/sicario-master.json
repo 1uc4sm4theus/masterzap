@@ -10,9 +10,9 @@
       "start": "2023-10-19",
       "end": "2025-10-24"
     },
-    "total_messages": 59,
-    "source": "Trechos citados no relatório policial / decisão STF (Operação Compliance Zero — Caso Master) + BBC News Brasil (mensagens extraídas pela PF do celular de Vorcaro; reportagem sobre pedidos de retirada de conteúdo) + UOL (19/11/2026, coluna de Natália Portinari, 'Mensagens mostram ofensiva de Vorcaro contra gestor que denunciou o Master', com mensagens obtidas pelo UOL). A conversa completa não consta publicada na íntegra.",
-    "note": "Luiz Phillipi Machado de Moraes Mourão (vulgo Sicário / Felipe Mourão). Mensagens sem timestamp na fonte ficam com timestamp null. Trechos entre colchetes são paráfrase da PF ou da BBC quando o texto integral não foi reproduzido (campo paraphrased; partial_quote = só um trecho foi citado). Mensagens sem data/hora na fonte recebem data e hora de placeholder (00:00:00) e date_placeholder/timestamp_placeholder = true. Mensagens com source_cite vêm da BBC News Brasil ou do UOL; forwarded = encaminhadas por Mourão como relato de terceiros ('os meninos') ou mensagens de outras pessoas. A BBC examinou mais de 11 mil registros da conversa e identificou 189 publicações, páginas e contas mencionadas em pedidos ou relatos de retirada (nov/2023 a nov/2025), e Mourão afirma ter derrubado ao menos 17 perfis no Instagram; aqui constam só as mensagens cujo texto foi reproduzido. VERSÃO SÓ DIÁLOGO: removidas paráfrases entre colchetes, anexos sem texto, contatos, chamadas e eventos de sistema; a versão completa está em masterwhats-sicario-master-completo.json. Atualização 19/11/2026: os ids 19, 36 e 42-52 vêm da coluna de Natália Portinari no UOL (19/11/2026), sobre a ofensiva contra o gestor Vladimir Timerman (mar/2024 a jun/2025); em vários só um trecho foi citado (partial_quote). Ids renumerados em ordem cronológica: antigos 19-34 passaram a 20-35, antigos 35-39 a 37-41 e antigos 40-46 a 53-59. O arquivo enviado por Mourão em 12/06/2025 com nome, e-mails e telefones de Timerman não consta nesta versão só diálogo. A matéria informa que, segundo a PF, o grupo monitorou Timerman entre dezembro de 2023 e junho de 2024; Timerman afirma que o perfil derrubado em junho de 2025 não era dele. A defesa de Vorcaro não respondeu à matéria."
+    "total_messages": 81,
+    "source": "Trechos citados no relatório policial / decisão STF (Operação Compliance Zero — Caso Master) + BBC News Brasil (mensagens extraídas pela PF do celular de Vorcaro; reportagem sobre pedidos de retirada de conteúdo) + UOL (19/11/2026, coluna de Natália Portinari, 'Mensagens mostram ofensiva de Vorcaro contra gestor que denunciou o Master', com mensagens obtidas pelo UOL) + transcrição de prints de WhatsApp (Felipe Mourão ↔ DV; out/2024, jan/2025 e jul/2025) fornecida pelo usuário em 02/12/2026. A conversa completa não consta publicada na íntegra.",
+    "note": "Luiz Phillipi Machado de Moraes Mourão (vulgo Sicário / Felipe Mourão). Mensagens sem timestamp na fonte ficam com timestamp null. Trechos entre colchetes são paráfrase da PF ou da BBC quando o texto integral não foi reproduzido (campo paraphrased; partial_quote = só um trecho foi citado). Mensagens sem data/hora na fonte recebem data e hora de placeholder (00:00:00) e date_placeholder/timestamp_placeholder = true. Mensagens com source_cite vêm da BBC News Brasil ou do UOL; forwarded = encaminhadas por Mourão como relato de terceiros ('os meninos') ou mensagens de outras pessoas. A BBC examinou mais de 11 mil registros da conversa e identificou 189 publicações, páginas e contas mencionadas em pedidos ou relatos de retirada (nov/2023 a nov/2025), e Mourão afirma ter derrubado ao menos 17 perfis no Instagram; aqui constam só as mensagens cujo texto foi reproduzido. VERSÃO SÓ DIÁLOGO: removidas paráfrases entre colchetes, anexos sem texto, contatos, chamadas e eventos de sistema; a versão completa está em masterwhats-sicario-master-completo.json. Atualização 19/11/2026: os ids 19, 36 e 42-52 (numeração anterior) vêm da coluna de Natália Portinari no UOL (19/11/2026), sobre a ofensiva contra o gestor Vladimir Timerman (mar/2024 a jun/2025); em vários só um trecho foi citado (partial_quote). O arquivo enviado por Mourão em 12/06/2025 com nome, e-mails e telefones de Timerman não consta nesta versão só diálogo. A matéria informa que, segundo a PF, o grupo monitorou Timerman entre dezembro de 2023 e junho de 2024; Timerman afirma que o perfil derrubado em junho de 2025 não era dele. A defesa de Vorcaro não respondeu à matéria. Atualização 02/12/2026: acrescentadas 22 mensagens de transcrição de prints (ids 42-55 = 07 a 09/10/2024; 56-61 = 13/01/2025; 73-74 = 23/07/2025; source_cite = transcrição fornecida pelo usuário). Ids renumerados em ordem cronológica (antigo→novo, só os que mudaram): 42→62 43→63 44→64 45→65 46→66 47→67 48→68 49→69 50→70 51→71 52→72 53→75 54→76 55→77 56→78 57→79 58→80 59→81. Chaves de annotations_uol_19_11_2026 e annotations_bbc foram remapeadas para os novos ids. Nesta versão só diálogo, anexos sem texto (imagens e PDFs enviados sem legenda) ficam apenas registrados no campo attachment da mensagem de texto adjacente. Sender 'Sicário' = 'Felipe Mourão' nos prints; número de telefone do cabeçalho omitido."
   },
   "messages": [
     {
@@ -684,6 +684,326 @@
     },
     {
       "id": 42,
+      "timestamp": "2024-10-07T00:00:00",
+      "date": "2024-10-07",
+      "time": "00:00:00",
+      "sender": "DV",
+      "content": "Opa.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 43,
+      "timestamp": "2024-10-07T00:00:00",
+      "date": "2024-10-07",
+      "time": "00:00:00",
+      "sender": "DV",
+      "content": "Preciso derrubar esse perfil.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": "imagem enviada por DV (sem texto; perfil a derrubar)",
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 44,
+      "timestamp": "2024-10-07T00:00:00",
+      "date": "2024-10-07",
+      "time": "00:00:00",
+      "sender": "DV",
+      "content": "Mas antes disso preciso saber quem fez isso.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 45,
+      "timestamp": "2024-10-07T00:00:00",
+      "date": "2024-10-07",
+      "time": "00:00:00",
+      "sender": "DV",
+      "content": "Pessoa criou isso e foi atrás da minha filha, você acredita nisso?",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 46,
+      "timestamp": "2024-10-07T00:00:00",
+      "date": "2024-10-07",
+      "time": "00:00:00",
+      "sender": "DV",
+      "content": "Essa filha da puta quero achar...",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "partial_quote": true,
+      "highlighted": true,
+      "partially_illegible": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 47,
+      "timestamp": "2024-10-07T00:00:00",
+      "date": "2024-10-07",
+      "time": "00:00:00",
+      "sender": "Sicário",
+      "content": "Mentira, sério.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 48,
+      "timestamp": "2024-10-07T00:00:00",
+      "date": "2024-10-07",
+      "time": "00:00:00",
+      "sender": "Sicário",
+      "content": "Vou pedir isso agora.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 49,
+      "timestamp": "2024-10-07T00:00:00",
+      "date": "2024-10-07",
+      "time": "00:00:00",
+      "sender": "Sicário",
+      "content": "Já encaminhei para os meninos e pedi para olhar e puxar tudo.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 50,
+      "timestamp": "2024-10-07T00:00:00",
+      "date": "2024-10-07",
+      "time": "00:00:00",
+      "sender": "Sicário",
+      "content": "Sim, mestre, vou mandar derrubar e procurar saber mais informações sobre a conta, talvez mandando uma intimação pro Facebook pedindo os dados.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 51,
+      "timestamp": "2024-10-08T00:00:00",
+      "date": "2024-10-08",
+      "time": "00:00:00",
+      "sender": "Sicário",
+      "content": "Mestre já está tudo em processo, está demorando por conta do suporte do Facebook que está lento.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 52,
+      "timestamp": "2024-10-09T00:00:00",
+      "date": "2024-10-09",
+      "time": "00:00:00",
+      "sender": "DV",
+      "content": "E aí cara.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 53,
+      "timestamp": "2024-10-09T00:00:00",
+      "date": "2024-10-09",
+      "time": "00:00:00",
+      "sender": "Sicário",
+      "content": "Já tô em cima do Insta aqui, ainda não caiu, mas hj deve cair.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 54,
+      "timestamp": "2024-10-09T00:00:00",
+      "date": "2024-10-09",
+      "time": "00:00:00",
+      "sender": "Sicário",
+      "content": "Tá em andamento, mas vou reforçar mandando pedido pela PC tbm.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 55,
+      "timestamp": "2024-10-09T00:00:00",
+      "date": "2024-10-09",
+      "time": "00:00:00",
+      "sender": "Sicário",
+      "content": "Mestre, além do pedido que foi enviado, hoje reenviamos um novo pedido, pedindo mais urgência da parte do Facebook.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": "Ofício Facebook.pdf",
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 56,
+      "timestamp": "2025-01-13T11:17:25",
+      "date": "2025-01-13",
+      "time": "11:17:25",
+      "sender": "DV",
+      "content": "Esse heli de empresa area aobrevoou minha casa na bahia 40 minutos na sexta",
+      "type": "text",
+      "is_edited": false,
+      "attachment": "imagem encaminhada por DV às 11:17:06 (-03:00), sem texto",
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 57,
+      "timestamp": "2025-01-13T11:17:31",
+      "date": "2025-01-13",
+      "time": "11:17:31",
+      "sender": "DV",
+      "content": "Fazendo todo perimetro",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 58,
+      "timestamp": "2025-01-13T11:17:46",
+      "date": "2025-01-13",
+      "time": "11:17:46",
+      "sender": "DV",
+      "content": "Eu vou ter que ir pra cima da empresa em nome do primo",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 59,
+      "timestamp": "2025-01-13T11:18:11",
+      "date": "2025-01-13",
+      "time": "11:18:11",
+      "sender": "DV",
+      "content": "Com queixa formal na policia",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 60,
+      "timestamp": "2025-01-13T11:30:26",
+      "date": "2025-01-13",
+      "time": "11:30:26",
+      "sender": "Sicário",
+      "content": "Quer que faça alguma coisa?",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 61,
+      "timestamp": "2025-01-13T11:36:00",
+      "date": "2025-01-13",
+      "time": "11:36:00",
+      "sender": "Sicário",
+      "content": "Tom que puxar quem alugou o[ilegível], quem estava a bordo sobrevoando, é pedir para a turma ir em cima",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "timestamp_placeholder": true,
+      "time_approx": true,
+      "partially_illegible": true,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 62,
       "timestamp": "2025-06-12T00:00:00",
       "date": "2025-06-12",
       "time": "00:00:00",
@@ -700,7 +1020,7 @@
       "source_cite": "UOL, 19/11/2026 — coluna de Natália Portinari (mensagens obtidas pelo UOL)"
     },
     {
-      "id": 43,
+      "id": 63,
       "timestamp": "2025-06-12T00:00:00",
       "date": "2025-06-12",
       "time": "00:00:00",
@@ -717,7 +1037,7 @@
       "source_cite": "UOL, 19/11/2026 — coluna de Natália Portinari (mensagens obtidas pelo UOL)"
     },
     {
-      "id": 44,
+      "id": 64,
       "timestamp": "2025-06-12T00:00:00",
       "date": "2025-06-12",
       "time": "00:00:00",
@@ -733,7 +1053,7 @@
       "source_cite": "UOL, 19/11/2026 — coluna de Natália Portinari (mensagens obtidas pelo UOL)"
     },
     {
-      "id": 45,
+      "id": 65,
       "timestamp": "2025-06-12T00:00:00",
       "date": "2025-06-12",
       "time": "00:00:00",
@@ -749,7 +1069,7 @@
       "source_cite": "UOL, 19/11/2026 — coluna de Natália Portinari (mensagens obtidas pelo UOL)"
     },
     {
-      "id": 46,
+      "id": 66,
       "timestamp": "2025-06-12T00:00:00",
       "date": "2025-06-12",
       "time": "00:00:00",
@@ -765,7 +1085,7 @@
       "source_cite": "UOL, 19/11/2026 — coluna de Natália Portinari (mensagens obtidas pelo UOL)"
     },
     {
-      "id": 47,
+      "id": 67,
       "timestamp": "2025-06-16T00:00:00",
       "date": "2025-06-16",
       "time": "00:00:00",
@@ -782,7 +1102,7 @@
       "source_cite": "UOL, 19/11/2026 — coluna de Natália Portinari (mensagens obtidas pelo UOL)"
     },
     {
-      "id": 48,
+      "id": 68,
       "timestamp": "2025-06-16T00:00:00",
       "date": "2025-06-16",
       "time": "00:00:00",
@@ -798,7 +1118,7 @@
       "source_cite": "UOL, 19/11/2026 — coluna de Natália Portinari (mensagens obtidas pelo UOL)"
     },
     {
-      "id": 49,
+      "id": 69,
       "timestamp": "2025-06-16T00:00:00",
       "date": "2025-06-16",
       "time": "00:00:00",
@@ -815,7 +1135,7 @@
       "source_cite": "UOL, 19/11/2026 — coluna de Natália Portinari (mensagens obtidas pelo UOL)"
     },
     {
-      "id": 50,
+      "id": 70,
       "timestamp": "2025-06-16T00:00:00",
       "date": "2025-06-16",
       "time": "00:00:00",
@@ -831,7 +1151,7 @@
       "source_cite": "UOL, 19/11/2026 — coluna de Natália Portinari (mensagens obtidas pelo UOL)"
     },
     {
-      "id": 51,
+      "id": 71,
       "timestamp": "2025-06-16T00:00:00",
       "date": "2025-06-16",
       "time": "00:00:00",
@@ -847,7 +1167,7 @@
       "source_cite": "UOL, 19/11/2026 — coluna de Natália Portinari (mensagens obtidas pelo UOL)"
     },
     {
-      "id": 52,
+      "id": 72,
       "timestamp": "2025-06-16T00:00:00",
       "date": "2025-06-16",
       "time": "00:00:00",
@@ -863,7 +1183,37 @@
       "source_cite": "UOL, 19/11/2026 — coluna de Natália Portinari (mensagens obtidas pelo UOL)"
     },
     {
-      "id": 53,
+      "id": 73,
+      "timestamp": "2025-07-23T18:02:41",
+      "date": "2025-07-23",
+      "time": "18:02:41",
+      "sender": "Sicário",
+      "content": "Sobre ele, tem 4 processos ativos. Galisa, Mio RJ, ESH Theta e Rondônia, veja se todos são relevantes ainda.\nMas nada de novo estamos 👀 sobre aviso.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": "encaminhado às 18:02:30: Relatório de Correlatos (1).pdf (cabeçalho: Ministério Público Federal – Sistema Único – Relatório de Correlatos)",
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 74,
+      "timestamp": "2025-07-23T18:02:56",
+      "date": "2025-07-23",
+      "time": "18:02:56",
+      "sender": "Sicário",
+      "content": "Veja com ele se ele que entramos em todos os processos sobre o BRB + Master. São muitos. Eu entrei no primeiro, mas são muitos e as vezes pode chamar atenção.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": "encaminhado às 18:02:55: Relatório de Correlatos BRB AND MASTER (1).pdf",
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_cite": "Transcrição de prints de WhatsApp fornecida pelo usuário (02/12/2026); origem original dos prints não indicada"
+    },
+    {
+      "id": 75,
       "timestamp": "2025-07-25T00:00:00",
       "date": "2025-07-25",
       "time": "00:00:00",
@@ -878,7 +1228,7 @@
       "timestamp_placeholder": true
     },
     {
-      "id": 54,
+      "id": 76,
       "timestamp": "2025-07-25T00:00:00",
       "date": "2025-07-25",
       "time": "00:00:00",
@@ -893,7 +1243,7 @@
       "timestamp_placeholder": true
     },
     {
-      "id": 55,
+      "id": 77,
       "timestamp": "2025-07-25T00:00:00",
       "date": "2025-07-25",
       "time": "00:00:00",
@@ -908,7 +1258,7 @@
       "timestamp_placeholder": true
     },
     {
-      "id": 56,
+      "id": 78,
       "timestamp": "2025-07-25T00:00:00",
       "date": "2025-07-25",
       "time": "00:00:00",
@@ -923,7 +1273,7 @@
       "timestamp_placeholder": true
     },
     {
-      "id": 57,
+      "id": 79,
       "timestamp": "2025-10-23T00:00:00",
       "date": "2025-10-23",
       "time": "00:00:00",
@@ -939,7 +1289,7 @@
       "source_cite": "BBC News Brasil"
     },
     {
-      "id": 58,
+      "id": 80,
       "timestamp": "2025-10-24T00:00:00",
       "date": "2025-10-24",
       "time": "00:00:00",
@@ -954,7 +1304,7 @@
       "timestamp_placeholder": true
     },
     {
-      "id": 59,
+      "id": 81,
       "timestamp": "2025-10-24T00:00:00",
       "date": "2025-10-24",
       "time": "00:00:00",
@@ -1042,52 +1392,87 @@
         "last_message_id": 41
       },
       {
+        "date": "2024-10-07",
+        "message_count": 9,
+        "first_message_id": 42,
+        "last_message_id": 50,
+        "note": "Transcrição de prints: datas conforme cabeçalhos; horários não informados (placeholder 00:00:00)."
+      },
+      {
+        "date": "2024-10-08",
+        "message_count": 1,
+        "first_message_id": 51,
+        "last_message_id": 51,
+        "note": "Transcrição de prints: horário não informado (placeholder 00:00:00)."
+      },
+      {
+        "date": "2024-10-09",
+        "message_count": 4,
+        "first_message_id": 52,
+        "last_message_id": 55,
+        "note": "Transcrição de prints: horários não informados (placeholder 00:00:00)."
+      },
+      {
+        "date": "2025-01-13",
+        "message_count": 6,
+        "first_message_id": 56,
+        "last_message_id": 61,
+        "note": "Transcrição de prints: horários reais (-03:00), exceto a última mensagem (~11:36, horário cortado no print)."
+      },
+      {
         "date": "2025-06-12",
         "message_count": 5,
-        "first_message_id": 42,
-        "last_message_id": 46
+        "first_message_id": 62,
+        "last_message_id": 66
       },
       {
         "date": "2025-06-16",
         "message_count": 6,
-        "first_message_id": 47,
-        "last_message_id": 52,
+        "first_message_id": 67,
+        "last_message_id": 72,
         "note": "Data derivada de 'quatro dias depois' de 12/06/2025, segundo a matéria; horários não informados."
+      },
+      {
+        "date": "2025-07-23",
+        "message_count": 2,
+        "first_message_id": 73,
+        "last_message_id": 74,
+        "note": "Transcrição de prints: horários reais (-03:00)."
       },
       {
         "date": "2025-07-25",
         "message_count": 4,
-        "first_message_id": 53,
-        "last_message_id": 56
+        "first_message_id": 75,
+        "last_message_id": 78
       },
       {
         "date": "2025-10-23",
         "message_count": 1,
-        "first_message_id": 57,
-        "last_message_id": 57
+        "first_message_id": 79,
+        "last_message_id": 79
       },
       {
         "date": "2025-10-24",
         "message_count": 2,
-        "first_message_id": 58,
-        "last_message_id": 59
+        "first_message_id": 80,
+        "last_message_id": 81
       }
     ]
   },
   "annotations_uol_19_11_2026": {
     "19": "Sábado, 23/03/2024. Segundo a matéria, Vorcaro pediu a Mourão, por videochamada e mensagens, que descobrisse o 'nome do juiz desse caso' (inquérito da PF aberto a partir de denúncia da Esh, cuja íntegra ele tinha em mãos). Só o trecho entre aspas é literal; hora não informada. Segundo a PF, o grupo usou no dia seguinte a senha de uma servidora do MPF para acessar o procedimento, que estava sob sigilo. A PF já havia revelado que o grupo monitorou Vladimir Timerman entre dezembro de 2023 e junho de 2024.",
     "36": "Segundo mensagens já reveladas pela PF e retomadas pela matéria, em junho de 2024 Vorcaro mandou o grupo de Mourão dar 'carga total' em Vladimir Timerman. Dia e hora não informados; só o trecho entre aspas é literal. Cerca de dez dias depois, uma denúncia anônima levou a Polícia Civil de SP a abrir inquérito contra o gestor; as mensagens não mostram quem enviou a denúncia.",
-    "42": "Encaminhada por Mourão a Vorcaro: mensagem de outra pessoa (não identificada na matéria). Reportado pela matéria em 12/06/2025; hora não informada. Grafia 'Vladmir' como publicada.",
-    "43": "Encaminhada por Mourão a Vorcaro: mensagem de outra pessoa (não identificada na matéria), logo antes da pergunta seguinte. Reportado pela matéria em 12/06/2025; hora não informada. Grafia 'Vladmir' como publicada.",
-    "44": "Pergunta de Mourão a Vorcaro logo após encaminhar as mensagens. 'Vladmir' refere-se a Vladimir Timerman. Reportado pela matéria em 12/06/2025; hora não informada. Grafia 'Vladmir' como publicada.",
-    "45": "A matéria cita esta frase logo após a anterior, sem indicar se são mensagens distintas ou a mesma. Reportado pela matéria em 12/06/2025; hora não informada. Grafia 'Vladmir' como publicada.",
-    "46": "Horas depois das anteriores, na mesma data, e depois de Mourão enviar um arquivo com nome, e-mails e telefones de Timerman (anexo não incluído nesta versão só diálogo). Segundo a matéria, Vorcaro não respondeu à pergunta. Reportado pela matéria em 12/06/2025; hora não informada. Grafia 'Vladmir' como publicada.",
-    "47": "'Quatro dias depois' (de 12/06/2025), Mourão avisou que o perfil estava fora do ar e mandou o print. Só o trecho entre aspas é literal. Grafia 'Vladmir' como publicada.",
-    "48": "Reação 'com cautela' de Vorcaro, segundo a matéria. Sequência conforme a matéria; data presumida 16/06/2025 por 'quatro dias depois' da anterior, sem horário.",
-    "49": "Mourão disse que o grupo já tinha neutralizado Timerman 'em alguns movimentos'. Só o trecho entre aspas é literal. Sequência conforme a matéria; data presumida 16/06/2025 por 'quatro dias depois' da anterior, sem horário.",
-    "50": "Sobre o perfil derrubado, que não levava o nome de Timerman. Timerman disse ao UOL que o perfil não era dele e que Vorcaro costumava atribuir a ele todas as críticas sofridas nas redes. Sequência conforme a matéria; data presumida 16/06/2025 por 'quatro dias depois' da anterior, sem horário.",
-    "51": "Sequência conforme a matéria; data presumida 16/06/2025 por 'quatro dias depois' da anterior, sem horário.",
-    "52": "Sequência conforme a matéria; data presumida 16/06/2025 por 'quatro dias depois' da anterior, sem horário."
+    "62": "Encaminhada por Mourão a Vorcaro: mensagem de outra pessoa (não identificada na matéria). Reportado pela matéria em 12/06/2025; hora não informada. Grafia 'Vladmir' como publicada.",
+    "63": "Encaminhada por Mourão a Vorcaro: mensagem de outra pessoa (não identificada na matéria), logo antes da pergunta seguinte. Reportado pela matéria em 12/06/2025; hora não informada. Grafia 'Vladmir' como publicada.",
+    "64": "Pergunta de Mourão a Vorcaro logo após encaminhar as mensagens. 'Vladmir' refere-se a Vladimir Timerman. Reportado pela matéria em 12/06/2025; hora não informada. Grafia 'Vladmir' como publicada.",
+    "65": "A matéria cita esta frase logo após a anterior, sem indicar se são mensagens distintas ou a mesma. Reportado pela matéria em 12/06/2025; hora não informada. Grafia 'Vladmir' como publicada.",
+    "66": "Horas depois das anteriores, na mesma data, e depois de Mourão enviar um arquivo com nome, e-mails e telefones de Timerman (anexo não incluído nesta versão só diálogo). Segundo a matéria, Vorcaro não respondeu à pergunta. Reportado pela matéria em 12/06/2025; hora não informada. Grafia 'Vladmir' como publicada.",
+    "67": "'Quatro dias depois' (de 12/06/2025), Mourão avisou que o perfil estava fora do ar e mandou o print. Só o trecho entre aspas é literal. Grafia 'Vladmir' como publicada.",
+    "68": "Reação 'com cautela' de Vorcaro, segundo a matéria. Sequência conforme a matéria; data presumida 16/06/2025 por 'quatro dias depois' da anterior, sem horário.",
+    "69": "Mourão disse que o grupo já tinha neutralizado Timerman 'em alguns movimentos'. Só o trecho entre aspas é literal. Sequência conforme a matéria; data presumida 16/06/2025 por 'quatro dias depois' da anterior, sem horário.",
+    "70": "Sobre o perfil derrubado, que não levava o nome de Timerman. Timerman disse ao UOL que o perfil não era dele e que Vorcaro costumava atribuir a ele todas as críticas sofridas nas redes. Sequência conforme a matéria; data presumida 16/06/2025 por 'quatro dias depois' da anterior, sem horário.",
+    "71": "Sequência conforme a matéria; data presumida 16/06/2025 por 'quatro dias depois' da anterior, sem horário.",
+    "72": "Sequência conforme a matéria; data presumida 16/06/2025 por 'quatro dias depois' da anterior, sem horário."
   },
   "annotations_bbc": {
     "8": "Data exata dessa mensagem e da seguinte não publicada; BBC diz apenas 'mais tarde'.",
@@ -1096,6 +1481,15 @@
     "38": "Resposta no mesmo dia, conforme a ordem da reportagem; horário não publicado.",
     "40": "BBC: 'oito dias depois' de 02/09/2024.",
     "41": "A BBC informa que as conversas não demonstram que o acesso tenha ocorrido; a Folha disse não ter registrado ataques.",
-    "57": "A BBC não registra resposta de Vorcaro autorizando a exclusão nem demonstração técnica do acesso; a piauí disse não ter registrado problema no site."
+    "79": "A BBC não registra resposta de Vorcaro autorizando a exclusão nem demonstração técnica do acesso; a piauí disse não ter registrado problema no site."
+  },
+  "annotations_transcricao_02_12_2026": {
+    "43": "Imagem enviada por DV imediatamente antes (sem texto; não incluída nesta versão só diálogo). Nas mensagens seguintes DV diz que a pessoa que criou o perfil 'foi atrás da minha filha'.",
+    "46": "Mensagem destacada em azul no print (provável citação/resposta); trecho parcialmente ilegível. Texto conforme transcrição recebida.",
+    "55": "Enviada logo após o anexo 'Ofício Facebook.pdf' (anexo sem texto, não incluído). Mourão cita pedidos ao Facebook e à 'PC' (Polícia Civil, conforme abreviação usada no print).",
+    "56": "Cabeçalho do print: 'WhatsApp Chat - Felipe Mourao' (número de telefone do cabeçalho omitido, coerente com phone = null). Imagem encaminhada por DV às 11:17:06 (-03:00), sem texto. 'Tom que puxar' na mensagem das ~11:36 é grafia do print.",
+    "61": "Horário cortado no print (~11:36); texto parcialmente ilegível ('o[ilegível]'). Grafia 'Tom' mantida como no print (provável 'Tem').",
+    "73": "Antecedida, às 18:02:30, de PDF encaminhado 'Relatório de Correlatos (1).pdf'; só o cabeçalho (MPF – Sistema Único – Relatório de Correlatos) é legível, o restante está ilegível por marca d'água. Quem é 'ele' não está explícito no print.",
+    "74": "Antecedida, às 18:02:55, de PDF encaminhado 'Relatório de Correlatos BRB AND MASTER (1).pdf' (sem texto, não incluído)."
   }
 }
