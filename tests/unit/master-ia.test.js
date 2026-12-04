@@ -4,6 +4,7 @@ import { MasterIAService } from '../../src/lib/master-ia.js';
 import {
   createBatchedStreamWriter,
   createMasterIAMarkdown,
+  getTimeGreeting,
   renderMarkdown,
 } from '../../src/components/MasterIAPanel.js';
 
@@ -16,6 +17,12 @@ function createStore() {
 }
 
 describe('Master IA structured evidence', () => {
+  it('uses the local time to choose the welcome greeting', () => {
+    expect(getTimeGreeting(new Date(2026, 11, 4, 8))).toBe('Bom dia');
+    expect(getTimeGreeting(new Date(2026, 11, 4, 14))).toBe('Boa tarde');
+    expect(getTimeGreeting(new Date(2026, 11, 4, 20))).toBe('Boa noite');
+  });
+
   it('connects conversation coverage sources to citations without sending their URLs to synthesis', async () => {
     let requestBody;
     const fetcher = vi.fn(async (url, options) => {

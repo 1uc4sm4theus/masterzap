@@ -18,9 +18,10 @@ const ICON_COG_64 = `<svg viewBox="0 0 24 24" width="64" height="64" fill="curre
  * @param {object} options
  * @param {function} options.onClose
  * @param {object} options.actions - { onSearch: (term) => void }
+ * @param {Array<object>} options.conversations
  * @returns {{ destroy: function }}
  */
-export function showSettingsDrawer(container, { onClose, actions = {} } = {}) {
+export function showSettingsDrawer(container, { onClose, actions = {}, conversations = [] } = {}) {
   const existing = container.querySelector('.settings-drawer');
   if (existing) existing.remove();
 
@@ -71,7 +72,8 @@ export function showSettingsDrawer(container, { onClose, actions = {} } = {}) {
 
   const logoSub = document.createElement('div');
   logoSub.className = 'settings-logo-sub';
-  logoSub.textContent = '94.077 mensagens · 89 conversas · dez 2023 a nov 2025';
+  const messageCount = conversations.reduce((total, conversation) => total + conversation.total_messages, 0);
+  logoSub.textContent = `${messageCount.toLocaleString('pt-BR')} mensagens · ${conversations.length} conversas`;
   logoSection.appendChild(logoSub);
 
   body.appendChild(logoSection);

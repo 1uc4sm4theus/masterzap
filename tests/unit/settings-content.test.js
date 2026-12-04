@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { SETTINGS_CONTENT, SETTINGS_CREDITS } from '../../src/lib/settings-content.js';
 import { parseLinks } from '../../src/lib/profile-content.js';
+import { showSettingsDrawer } from '../../src/components/SettingsDrawer.js';
 
 describe('SETTINGS_CONTENT', () => {
   it('has sections array', () => {
@@ -23,6 +24,19 @@ describe('SETTINGS_CONTENT', () => {
   it('has credits string', () => {
     expect(typeof SETTINGS_CREDITS).toBe('string');
     expect(SETTINGS_CREDITS).toContain('Rafael Bressan');
+  });
+
+  it('shows corpus totals from the provided conversation index', () => {
+    const container = document.createElement('div');
+    showSettingsDrawer(container, {
+      conversations: [
+        { total_messages: 12000 },
+        { total_messages: 345 },
+      ],
+    });
+
+    expect(container.querySelector('.settings-logo-sub').textContent)
+      .toBe('12.345 mensagens · 2 conversas');
   });
 });
 

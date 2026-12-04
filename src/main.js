@@ -120,6 +120,7 @@ async function init() {
     'fabiano-medina': '/assets/avatar-fabiano-osorio.jpeg',
     'ministro-benedito': '/assets/avatar-ministro-benedito.jpg',
     'dias-toffoli': '/assets/avatar-dias-toffoli.jpeg',
+    'daniel-lima': '/assets/avatar-daniel-lima.jpeg',
 
 
 
@@ -580,6 +581,7 @@ async function init() {
     activeSettingsDrawer = showSettingsDrawer(container, {
       onClose: closeSettings,
       actions: drawerActions(closeSettings),
+      conversations: store.getConversations(),
     });
   }
 

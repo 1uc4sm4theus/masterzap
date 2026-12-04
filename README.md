@@ -2,7 +2,7 @@
 
 # MasterWhats
 
-> Visualizador interativo de 94.077 mensagens de WhatsApp em 89 conversas, reunidas de fontes distintas — de Martha Graeff a Alexandre de Moraes.
+> Visualizador interativo de 94.099 mensagens de WhatsApp em 89 conversas, reunidas de fontes distintas — de Martha Graeff a Alexandre de Moraes.
 
 **[Acesse ao vivo: masterwhats.recomendeme.com.br](https://masterwhats.recomendeme.com.br/)**
 
@@ -73,7 +73,7 @@ Esses testes verificam a montagem do contexto e os limites dos dados enviados pe
 |-------|---------|
 | **Frontend** | Vanilla JS — zero frameworks |
 | **Build** | Vite |
-| **Dados** | 94.077 mensagens em 89 conversas, divididas em arquivos JSON por data |
+| **Dados** | 94.099 mensagens em 89 conversas, divididas em arquivos JSON por data |
 | **Carregamento** | Lazy loading com cache LRU por dia |
 | **Deploy** | Vercel com headers de segurança (HSTS, X-Frame-Options, nosniff) |
 | **SEO** | Open Graph, Twitter Cards, JSON-LD, sitemap |

@@ -19,6 +19,13 @@ const SUGGESTIONS = [
 
 const services = new WeakMap();
 
+export function getTimeGreeting(date = new Date()) {
+  const hour = date.getHours();
+  if (hour >= 5 && hour < 12) return 'Bom dia';
+  if (hour >= 12 && hour < 18) return 'Boa tarde';
+  return 'Boa noite';
+}
+
 export function createBatchedStreamWriter(write, {
   interval = STREAM_RENDER_INTERVAL_MS,
   schedule = setTimeout,
@@ -950,7 +957,7 @@ export function renderMasterIAPanel({
   welcomeLogo.height = 54;
   welcome.appendChild(welcomeLogo);
   welcome.appendChild(makeElement('span', 'master-ia-eyebrow master-ia-welcome-eyebrow', 'ACERVO · 94 MIL MENSAGENS'));
-  welcome.appendChild(makeElement('h2', '', 'Boa noite. O que você quer encontrar no acervo?'));
+  welcome.appendChild(makeElement('h2', '', `${getTimeGreeting()}. O que você quer encontrar no acervo?`));
   welcome.appendChild(makeElement('p', '', 'Consulte pessoas, conversas e datas com fontes verificáveis.'));
   const suggestions = makeElement('div', 'master-ia-suggestions');
   for (const suggestion of SUGGESTIONS) {

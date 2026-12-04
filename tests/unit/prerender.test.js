@@ -7,14 +7,19 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, statSync, readdirSync } from 'fs';
 import { join } from 'path';
+import { SITE_URL } from '../../src/config/site.js';
 
 const ROOT = join(import.meta.dirname, '../..');
 const DIST = join(ROOT, 'dist');
-const SITE = 'https://www.masterwhats.com.br';
+const SITE = SITE_URL;
 
 const conversations = JSON.parse(
   readFileSync(join(ROOT, 'public/data/conversations.json'), 'utf-8')
 ).conversations;
+const dateBounds = conversations
+  .flatMap(conversation => [conversation.date_range.start, conversation.date_range.end])
+  .filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date))
+  .sort();
 
 const page = (id) => readFileSync(join(DIST, 'chat', id, 'index.html'), 'utf-8');
 const ldBlocks = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
@@ -32,14 +37,16 @@ describe('one page per conversation', () => {
       const html = page(conv.id);
       expect(html, conv.id).toContain(`<link rel="canonical" href="${SITE}/chat/${conv.id}">`);
       expect(html, conv.id).toContain(`<meta property="og:url" content="${SITE}/chat/${conv.id}">`);
-      expect(html, conv.id).toMatch(/<title>Daniel Vorcaro ↔ .+ — MasterWhats<\/title>/);
+      expect(html, conv.id).toMatch(conv.is_group
+        ? /<title>Grupo .+ — MasterWhats<\/title>/
+        : /<title>Daniel Vorcaro ↔ .+ — MasterWhats<\/title>/);
     }
   });
 
   it('gives every message an anchor and links the highlights to them', () => {
     const html = page('alexandre-de-moraes');
     expect(html).toContain('<p id="msg-39">');
-    expect(html).toContain('<a href="#msg-39">Acha que segunda ja tenho que estar fora?</a>');
+    expect(html).toContain('<a href="#msg-56">Acha que segunda ja tenho que estar fora?</a>');
     expect(html).toContain('<small>⟨15/11/2025 18:22 · laudo p. 109, fig. 108⟩</small>');
   });
 
@@ -130,9 +137,9 @@ describe('a conversation too big for one page', () => {
 
   it('holds only that month, in order, chained to its neighbours', () => {
     const html = readFileSync(join(DIST, 'chat/martha-graeff/2024-12/index.html'), 'utf-8');
-    expect(html).toContain('<link rel="canonical" href="https://www.masterwhats.com.br/chat/martha-graeff/2024-12">');
-    expect(html).toContain('<link rel="prev" href="https://www.masterwhats.com.br/chat/martha-graeff/2024-11">');
-    expect(html).toContain('<link rel="next" href="https://www.masterwhats.com.br/chat/martha-graeff/2025-01">');
+    expect(html).toContain(`<link rel="canonical" href="${SITE}/chat/martha-graeff/2024-12">`);
+    expect(html).toContain(`<link rel="prev" href="${SITE}/chat/martha-graeff/2024-11">`);
+    expect(html).toContain(`<link rel="next" href="${SITE}/chat/martha-graeff/2025-01">`);
     const stamps = [...html.matchAll(/<time datetime="(\d{4}-\d{2})-\d{2}T/g)].map(m => m[1]);
     expect(stamps.length).toBeGreaterThan(100);
     expect(new Set(stamps)).toEqual(new Set(['2024-12']));
@@ -175,7 +182,7 @@ describe('people', () => {
     expect(html).not.toContain('Pedro Gonet');
     expect(html).toContain('Daniel Vorcaro ↔ Ciro Soares</a>');
     expect(html).toContain('href="/chat/ciro-soares#msg-34"');
-    expect(html).toContain('href="https://www.masterwhats.com.br/#/chat/ciro-soares/msg/34"');
+    expect(html).toContain(`href="${SITE}/#/chat/ciro-soares/msg/34"`);
     expect(html).toContain('laudo p. 207, fig. 219');
     expect(html).toMatch(/<time datetime="2025-03-29T13:58:\d{2}-03:00">29\/03\/2025 13:58<\/time>/);
   });
@@ -213,12 +220,27 @@ describe('the home page', () => {
     const dataset = blocks.find(b => b['@type'] === 'Dataset');
     expect(dataset['@id']).toBe(`${SITE}/#dataset`);
     expect(dataset.distribution.map(d => d.contentUrl)).toContain(`${SITE}/export/masterwhats-export.zip`);
+    const totalMessages = conversations.reduce((total, conversation) => total + conversation.total_messages, 0);
+    expect(dataset.description).toContain(totalMessages.toLocaleString('pt-BR'));
+    expect(dataset.temporalCoverage).toBe(`${dateBounds[0]}/${dateBounds.at(-1)}`);
+  });
+
+  it('links every static highlight to a message anchor that exists', () => {
+    const home = readFileSync(join(DIST, 'index.html'), 'utf-8');
+    const links = [...home.matchAll(/href="(\/chat\/[^"#]+)#msg-(\d+)"/g)];
+
+    for (const [, path, messageId] of links) {
+      const target = join(DIST, ...path.split('/'), 'index.html');
+      expect(existsSync(target), `${path}#msg-${messageId}`).toBe(true);
+      expect(readFileSync(target, 'utf-8'), `${path}#msg-${messageId}`)
+        .toContain(`id="msg-${messageId}"`);
+    }
   });
 });
 
-describe('llms.txt', () => {
+describe('generated text files', () => {
   it('quotes the real size of the big files', () => {
-    const t = readFileSync(join(DIST, 'llms.txt'), 'utf-8');
+    const t = readFileSync(join(DIST, 'llms-full.txt'), 'utf-8');
     const real = (statSync(join(DIST, 'export/masterwhats.md')).size / 1e6).toFixed(1);
     expect(t).toContain(`masterwhats.md (${real} MB)`);
   });
@@ -238,10 +260,10 @@ describe('llms-full.txt', () => {
 
   it('cites every highlight with a link, a date and a page', () => {
     const t = text();
-    expect(t).toContain('/chat/alexandre-de-moraes#msg-39) ⟨15/11/2025 18:22 · laudo p. 109, fig. 108⟩');
+    expect(t).toContain('/chat/alexandre-de-moraes#msg-56) ⟨15/11/2025 18:22 · laudo p. 109, fig. 108⟩');
     // The famous quote lives in December 2024, on that month's page.
     expect(t).toContain('/chat/martha-graeff/2024-12#msg-35686) ⟨04/12/2024 00:33⟩');
-    expect(t).toContain('## Documento-fonte do relatório da PF');
+    expect(t).toContain('## Documento-fonte: IPJ-A nº 3298613/2026');
   });
 
   it('carries the profiles with their sources as links, and nothing site-only', () => {

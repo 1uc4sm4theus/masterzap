@@ -13,7 +13,7 @@ npm run dev           # Start dev server
 ## Architecture
 
 - **Vanilla JS + Vite** — no framework, static data viewer
-- **Data**: four sources, 94.077 messages and published excerpts across 89 conversations
+- **Data**: four sources, 94.099 messages and published excerpts across 89 conversations
   - 65,772 messages from DV ↔ Martha Graeff (2024-02-10 to 2025-08-13), in `data/messages.json`
   - 615 messages from the Federal Police report IPJ-A 3298613/2026 (23 conversations, including DV ↔ Alexandre de Moraes) — see `data/ipj-3298613/README.md`
   - Four WhatsApp groups described in published reporting (G001–G004) and a related private chat; these excerpts are not complete exports
