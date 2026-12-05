@@ -153,7 +153,7 @@ async function init() {
     'yasmin-brunet': '/assets/avatar-yasmin-brunet.jpg',
     'ronaldo-fenomeno': '/assets/avatar-ronaldo-fenomeno.jpg',
     // The chat Vorcaro kept with himself — his own photo, as WhatsApp shows it.
-    'dv-self': '/assets/avatar-dv.jpg',
+    'dv-self': '/assets/avatar-natal-vorcaro.jpg',
   };
   const PERSON_AVATARS = {
     'Daniel Vorcaro': AVATARS['dv-self'],
