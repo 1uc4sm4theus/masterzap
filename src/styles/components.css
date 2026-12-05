@@ -945,6 +945,24 @@
   object-fit: cover;
 }
 
+.contact-info-avatar--editable {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.contact-info-avatar--editable:focus-visible {
+  outline: 2px solid var(--WDS-accent);
+  outline-offset: 2px;
+}
+
+.contact-info-avatar--editable:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
 .contact-info-name {
   font-size: 21px;
   font-weight: 500;
@@ -1074,6 +1092,25 @@
   gap: 16px;
   padding: 14px 24px;
   cursor: default;
+}
+
+.contact-info-action-item.interactive {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.contact-info-action-item.interactive:hover {
+  background: var(--WDS-surface-highlight);
+}
+
+.contact-info-action-item.interactive:focus-visible {
+  outline: 2px solid var(--WDS-accent);
+  outline-offset: -2px;
 }
 
 .contact-info-action-icon {

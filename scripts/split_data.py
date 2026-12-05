@@ -110,6 +110,22 @@ def build_search_index(messages, max_content_len=None):
     return entries
 
 
+def media_type_for_message(msg):
+    """Normalise source-specific message types for the media library."""
+    kind = msg.get("type")
+    if kind == "attachment":
+        return "document"
+    if kind == "image_view_once":
+        return "image"
+    if kind == "video_view_once":
+        return "video"
+    if kind == "text" and (
+        msg.get("urls") or re.search(r"https?://\S+", msg.get("content") or "")
+    ):
+        return "link"
+    return kind if kind in MEDIA_TYPES else None
+
+
 def write_json(path, data):
     """Write JSON to file, creating directories as needed."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -252,13 +268,44 @@ def split_conversation(conv_id, data, index):
     print(f"{conv_id}: {len(messages)} messages, {len(dates)} dates, "
           f"search index {size_mb:.1f} MB")
 
-    type_counts = Counter(msg["type"] for msg in messages)
+    type_counts = Counter()
+    for msg in messages:
+        media_type = media_type_for_message(msg)
+        if media_type:
+            type_counts[media_type] += 1
+    owner = metadata.get("owner", "DV")
+    contact = metadata.get("contact") or next(
+        (name for name in metadata["participants"] if name != owner),
+        metadata["participants"][0],
+    )
+    for msg in messages:
+        media_type = media_type_for_message(msg)
+        if not media_type:
+            continue
+        record = {
+            "id": msg["id"],
+            "message_id": msg["id"],
+            "type": media_type,
+            "date": msg.get("date"),
+            "timestamp": msg.get("timestamp"),
+            "time": msg.get("time"),
+            "sender": msg.get("sender"),
+            "content": msg.get("content") or "",
+            "owner": owner,
+            "conversation_id": conv_id,
+            "conversation_name": contact,
+            "is_group": bool(metadata.get("is_group")),
+        }
+        if msg.get("attachment"):
+            record["attachment"] = msg["attachment"]
+        if msg.get("urls"):
+            record["urls"] = msg["urls"]
+        MEDIA_RECORDS.append(record)
 
     last_msg = next(
         (msg for msg in reversed(messages) if msg.get("timestamp")),
         messages[-1] if messages else None,
     )
-    owner = metadata.get("owner", "DV")
     other = [p for p in metadata["participants"] if p != owner]
     entry = {
         "id": conv_id,
@@ -273,6 +320,7 @@ def split_conversation(conv_id, data, index):
             "images": type_counts["image"],
             "videos": type_counts["video"],
             "documents": type_counts["document"],
+            "links": type_counts["link"],
         },
         "last_message": {
             "content": last_msg["content"][:80],
@@ -295,10 +343,13 @@ def split_conversation(conv_id, data, index):
 
 REPORT_DOCUMENT = None
 CALLS = []
+MEDIA_RECORDS = []
+MEDIA_TYPES = {"image", "video", "document", "link"}
 
 
 def main():
     global REPORT_DOCUMENT
+    MEDIA_RECORDS.clear()
     REPORT_DOCUMENT = describe_report_document()
     data, index = load_source_data()
     sources = [(get_conversation_id(data["metadata"]), data, index)]
@@ -320,6 +371,8 @@ def main():
     entries.sort(key=lambda e: (e["last_message"]["timestamp"] or "") if e["last_message"] else "",
                  reverse=True)
     write_json(OUTPUT_DIR / "conversations.json", {"conversations": entries})
+    MEDIA_RECORDS.sort(key=lambda item: item.get("timestamp") or "", reverse=True)
+    write_json(OUTPUT_DIR / "media-messages.json", {"items": MEDIA_RECORDS})
 
     # Reported calls without a corresponding conversation call record remain
     # explicitly marked so the calls screen does not present them as verified.

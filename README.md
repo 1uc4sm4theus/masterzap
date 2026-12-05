@@ -41,6 +41,7 @@ O nome do repositório — **masterzap** — é uma referência ao projeto origi
 - **Posição da conversa** — retoma a última mensagem visível ao voltar para um chat
 - **Pesquisa completa** — busca dentro de cada conversa e em todo o acervo, aceita termos com ou sem acento, mostra todas as citações em páginas e continua responsiva durante a digitação
 - **Links internos** — clique nos trechos citados pela imprensa e vá direto para a mensagem original
+- **Biblioteca de mídias** — links com remetente, horário e prévia da mensagem; documentos e mídias podem ser abertos na conversa de origem, inclusive pelo Info do contato. Fotos de perfil escolhidas pelo usuário ficam comprimidas e armazenadas somente neste navegador
 - **Totalmente responsivo** — experiência completa no celular e no desktop, um diferencial em relação ao [MasterZap](https://www.reddit.com/r/brasil/s/xQeqrG27p8) original
 - **Tema escuro** — alterne pelo ícone abaixo de Sobre na barra lateral; no celular, use o menu da lista de conversas. A preferência fica salva neste navegador
 - **Pesquisas de Vorcaro no ChatGPT** — arquivo editorial com consultas citadas em reportagem e respostas identificadas como reconstruções.
@@ -103,7 +104,7 @@ npm run test:e2e      # Testes E2E (Playwright)
 
 ```
 src/                  # Código-fonte (styles, lib, components)
-public/data/          # Dados por data (gitignored, gerado por split-data)
+public/data/          # Dados por data e índice compacto de mídia (gitignored, gerado por split-data)
 public/export/        # Export limpo por conversa e completo (gitignored, gerado por export)
 public/assets/        # Assets estáticos (favicon, background, SVGs)
 data/                 # Dados originais (messages.json, index.json)

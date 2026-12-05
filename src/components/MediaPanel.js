@@ -1,4 +1,5 @@
-import { parseLink } from '../lib/media.js';
+import { defaultAvatarSvg } from '../lib/avatar.js';
+import { renderLinkMessage } from './LinkPreview.js';
 
 const ICON_CLOSE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>';
 const ICON_PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="m8 5 11 7-11 7V5Z"/></svg>';
@@ -110,10 +111,79 @@ function renderViewer(container, items, index, onOpenMessage) {
   return overlay;
 }
 
-function renderMessageList(content, items, tab, onOpenMessage) {
-  const columns = tab.id === 'document'
-    ? ['Documento', 'Legenda', 'Enviado por']
-    : ['Link', 'Mensagem', 'Enviado por'];
+function renderMessageAvatar(item, avatarForItem, resolveAvatar, size = 36) {
+  const avatar = document.createElement('span');
+  avatar.className = 'media-link-message-avatar';
+  const fallback = avatarForItem(item);
+  if (fallback) {
+    const image = document.createElement('img');
+    image.src = fallback;
+    image.alt = '';
+    image.loading = 'lazy';
+    avatar.appendChild(image);
+  } else {
+    avatar.innerHTML = defaultAvatarSvg(item.sender || item.conversation_id, size);
+  }
+  if (resolveAvatar && item.conversation_id) {
+    Promise.resolve(resolveAvatar(item)).then(src => {
+      if (!src || !avatar.isConnected) return;
+      const image = document.createElement('img');
+      image.src = src;
+      image.alt = '';
+      image.loading = 'lazy';
+      avatar.replaceChildren(image);
+    }).catch(error => {
+      console.error(`Failed to load profile photo for ${item.conversation_id}:`, error);
+    });
+  }
+  return avatar;
+}
+
+function renderMessageList(content, items, tab, onOpenMessage, {
+  avatarForItem = () => null,
+  resolveAvatar = null,
+} = {}) {
+  if (tab.id === 'link') {
+    for (const item of items) {
+      const article = document.createElement('article');
+      article.className = 'media-link-message';
+
+      const origin = document.createElement('button');
+      origin.className = 'media-link-message-origin';
+      origin.type = 'button';
+      origin.setAttribute('aria-label', `Abrir mensagem de ${item.sender || 'contato'} em ${item.conversation_name || 'conversa'}`);
+      const avatar = renderMessageAvatar(item, avatarForItem, resolveAvatar);
+      const originText = document.createElement('span');
+      originText.className = 'media-link-message-origin-text';
+      const sender = item.sender === item.owner ? 'Você' : item.sender || 'Desconhecido';
+      const recipient = item.is_group
+        ? item.conversation_name || 'grupo'
+        : item.sender === item.owner ? item.conversation_name || 'contato' : 'Você';
+      const participants = document.createElement('span');
+      participants.className = 'media-link-message-participants';
+      participants.textContent = `${sender} > ${recipient}`;
+      const time = document.createElement('time');
+      time.className = 'media-link-message-time';
+      time.textContent = item.time?.slice(0, 5) || item.timestamp?.slice(11, 16) || '';
+      originText.append(participants, time);
+      origin.append(avatar, originText);
+      origin.addEventListener('click', () => {
+        const messageId = item.message_id ?? item.id;
+        if (item.conversation_id && messageId != null) {
+          onOpenMessage(item.conversation_id, messageId);
+        }
+      });
+
+      const message = document.createElement('div');
+      message.className = 'media-link-message-content chat-msg-content';
+      message.appendChild(renderLinkMessage(item));
+      article.append(origin, message);
+      content.appendChild(article);
+    }
+    return;
+  }
+
+  const columns = ['Documento', 'Legenda', 'Enviado por'];
   const header = document.createElement('div');
   header.className = 'media-record-header';
   for (const label of columns) {
@@ -140,13 +210,11 @@ function renderMessageList(content, items, tab, onOpenMessage) {
       const row = document.createElement('button');
       row.className = 'media-record-row';
       row.type = 'button';
-      row.setAttribute('aria-label', `${tab.label}: ${tab.id === 'document' ? item.attachment || 'Documento' : item.linkTitle || item.url || 'Link'}`);
+      row.setAttribute('aria-label', `${tab.label}: ${item.attachment || 'Documento'}`);
 
       const title = document.createElement('span');
       title.className = 'media-record-title';
-      title.textContent = tab.id === 'document'
-        ? item.attachment || 'Documento'
-        : item.linkTitle || item.url || 'Link compartilhado';
+      title.textContent = item.attachment || 'Documento';
 
       const description = document.createElement('span');
       description.className = 'media-record-description';
@@ -165,12 +233,17 @@ function renderMessageList(content, items, tab, onOpenMessage) {
       const sender = document.createElement('span');
       sender.className = 'media-record-sender';
       const senderName = item.sender === item.owner ? 'Você' : item.sender || 'Desconhecido';
-      sender.textContent = `${senderName} · ${item.conversation_name || ''} · ${item.timestamp ? new Date(item.timestamp).toLocaleString('pt-BR') : dateLabel(item)}`;
+      const avatar = renderMessageAvatar(item, avatarForItem, resolveAvatar, 28);
+      avatar.classList.add('media-record-sender-avatar');
+      const senderText = document.createElement('span');
+      senderText.textContent = `${senderName} · ${item.conversation_name || ''} · ${item.timestamp ? new Date(item.timestamp).toLocaleString('pt-BR') : dateLabel(item)}`;
+      sender.append(avatar, senderText);
 
       row.append(title, description, sender);
       row.addEventListener('click', () => {
-        if (item.conversation_id && item.message_id) {
-          onOpenMessage(item.conversation_id, item.message_id);
+        const messageId = item.message_id ?? item.id;
+        if (item.conversation_id && messageId != null) {
+          onOpenMessage(item.conversation_id, messageId);
         }
       });
       content.appendChild(row);
@@ -182,14 +255,35 @@ export function renderMediaPanel({
   items = [],
   onOpenMessage = () => {},
   onLoadItems = null,
+  conversation = null,
+  onClose = null,
+  initialTab = conversation ? 'link' : 'media',
+  avatarForItem = () => null,
+  resolveAvatar = null,
 } = {}) {
   const panel = document.createElement('section');
-  panel.className = 'media-panel';
+  panel.className = `media-panel${conversation ? ' media-panel--contact' : ''}`;
   panel.setAttribute('aria-label', 'Mídias');
 
   const header = document.createElement('header');
   header.className = 'media-panel-header';
-  header.innerHTML = '<div><h1>Mídia</h1><p>Mídias de todas as conversas</p></div>';
+  if (conversation) {
+    const close = document.createElement('button');
+    close.className = 'media-panel-close';
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Voltar para informações do contato');
+    close.textContent = '‹';
+    close.addEventListener('click', () => onClose?.());
+    const title = document.createElement('div');
+    const heading = document.createElement('h1');
+    heading.textContent = 'Mídias, links e documentos';
+    const subtitle = document.createElement('p');
+    subtitle.textContent = conversation.contact || conversation.id;
+    title.append(heading, subtitle);
+    header.append(close, title);
+  } else {
+    header.innerHTML = '<div><h1>Mídia</h1><p>Mídias de todas as conversas</p></div>';
+  }
   panel.appendChild(header);
 
   const tabBar = document.createElement('nav');
@@ -197,10 +291,11 @@ export function renderMediaPanel({
   tabBar.setAttribute('role', 'tablist');
   const content = document.createElement('div');
   content.className = 'media-panel-content';
-  let activeTab = 'media';
-  const loadedTabs = new Set(['media']);
+  let activeTab = initialTab;
+  const loadedTabs = new Set(conversation ? [] : ['media']);
   const loadingTabs = new Set();
   const tabErrors = new Map();
+  const loadedItemsByTab = new Map();
 
   function renderTab() {
     content.replaceChildren();
@@ -222,7 +317,9 @@ export function renderMediaPanel({
       return;
     }
 
-    const source = loadedTabs.has(tab.id) || !onLoadItems ? tab.items || items : [];
+    const source = loadedTabs.has(tab.id)
+      ? loadedItemsByTab.get(tab.id) || items
+      : !onLoadItems ? items : [];
     const visible = source.filter(item => tab.kinds.includes(item.type));
     if (!visible.length) {
       const empty = document.createElement('p');
@@ -232,7 +329,7 @@ export function renderMediaPanel({
       return;
     }
     if (tab.id !== 'media') {
-      renderMessageList(content, visible, tab, onOpenMessage);
+      renderMessageList(content, visible, tab, onOpenMessage, { avatarForItem, resolveAvatar });
       return;
     }
 
@@ -268,6 +365,24 @@ export function renderMediaPanel({
     }
   }
 
+  function loadTab(tabId) {
+    const tab = tabs.find(entry => entry.id === tabId);
+    if (!tab || !onLoadItems || loadedTabs.has(tab.id) || loadingTabs.has(tab.id)) return;
+    tabErrors.delete(tab.id);
+    loadingTabs.add(tab.id);
+    renderTab();
+    Promise.resolve(onLoadItems(tab.id)).then((loadedItems) => {
+      loadedItemsByTab.set(tab.id, loadedItems);
+      loadedTabs.add(tab.id);
+    }).catch((error) => {
+      console.error(`Failed to load ${tab.id} messages:`, error);
+      tabErrors.set(tab.id, error);
+    }).finally(() => {
+      loadingTabs.delete(tab.id);
+      if (activeTab === tab.id) renderTab();
+    });
+  }
+
   for (const tab of tabs) {
     const button = document.createElement('button');
     button.className = 'media-tab';
@@ -283,22 +398,7 @@ export function renderMediaPanel({
         el.classList.toggle('active', el === button);
         el.setAttribute('aria-selected', String(el === button));
       });
-      if (tab.id !== 'media' && !loadedTabs.has(tab.id) && !loadingTabs.has(tab.id) && onLoadItems) {
-        tabErrors.delete(tab.id);
-        loadingTabs.add(tab.id);
-        renderTab();
-        Promise.resolve(onLoadItems(tab.id)).then((loadedItems) => {
-          tab.items = loadedItems;
-          loadedTabs.add(tab.id);
-        }).catch((error) => {
-          console.error(`Failed to load ${tab.id} messages:`, error);
-          tabErrors.set(tab.id, error);
-        }).finally(() => {
-          loadingTabs.delete(tab.id);
-          if (activeTab === tab.id) renderTab();
-        });
-        return;
-      }
+      loadTab(tab.id);
       renderTab();
     };
     tabBar.appendChild(button);
@@ -307,6 +407,7 @@ export function renderMediaPanel({
   panel.appendChild(tabBar);
   content.id = 'media-panel-content';
   panel.appendChild(content);
+  if (conversation) loadTab(activeTab);
   renderTab();
   return panel;
 }

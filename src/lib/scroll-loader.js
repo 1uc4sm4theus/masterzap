@@ -1,96 +1,89 @@
 /**
- * ScrollLoader — lazy-loads day-chunks as user scrolls through chat history.
- *
- * Starts from the most recent days, loads older days when the user scrolls
- * near the top. Uses IntersectionObserver for efficient scroll detection.
+ * ScrollLoader — lazy-loads date chunks as the user moves through chat history.
  */
 
 const INITIAL_DAYS = 5;
 const LOAD_MORE_DAYS = 5;
+const SMOOTH_SCROLL_MAX_VIEWPORTS = 1;
 
 export class ScrollLoader {
-  /**
-   * @param {object} options
-   * @param {HTMLElement} options.container - scrollable chat messages container
-   * @param {Array} options.dateIndex - array of { date, message_count } from conversation index
-   * @param {function} options.loadMessages - async (date) => messages[]
-   * @param {function} options.renderDay - (date, messages, container) => HTMLElement
-   */
-  constructor({ container, dateIndex, loadMessages, renderDay }) {
+  constructor({ container, dateIndex, loadMessages, renderDay, initialDate }) {
     this._container = container;
-    this._dateIndex = dateIndex;
+    this._dateIndex = dateIndex
+      .filter(entry => entry && typeof entry.date === 'string' && entry.date.length > 0)
+      .slice()
+      .sort((a, b) => a.date.localeCompare(b.date));
     this._loadMessages = loadMessages;
     this._renderDay = renderDay;
+    this._initialDate = initialDate;
     this._loadedDates = new Set();
     this._loading = false;
-    this._nextIndex = dateIndex.length - 1; // Start from most recent
+    this._startIndex = -1;
+    this._endIndex = -1;
     this._observer = null;
     this._sentinel = null;
+    this._bottomSentinel = null;
     this._ready = false;
   }
 
-  /** Load initial days and set up scroll observation. */
   async init() {
-    // Create top sentinel for IntersectionObserver
-    this._sentinel = document.createElement('div');
-    this._sentinel.className = 'scroll-sentinel';
-    this._sentinel.setAttribute('aria-hidden', 'true');
+    this._sentinel = this._createSentinel('scroll-sentinel scroll-sentinel-top');
+    this._bottomSentinel = this._createSentinel('scroll-sentinel scroll-sentinel-bottom');
     this._container.prepend(this._sentinel);
+    this._container.append(this._bottomSentinel);
 
-    // Load initial batch (most recent days)
-    await this._loadBatch(INITIAL_DAYS);
+    const focusIndex = this._dateIndex.findIndex(entry => entry.date === this._initialDate);
+    if (focusIndex >= 0) {
+      const [start, end] = this._windowAround(focusIndex);
+      await this._loadWindow(start, end);
+    } else {
+      const end = this._dateIndex.length - 1;
+      await this._loadWindow(Math.max(0, end - INITIAL_DAYS + 1), end);
+    }
 
-    // Scroll to bottom (most recent messages)
-    this._scrollToBottom();
+    if (!this._initialDate) this._scrollToBottom();
 
-    // Observe sentinel to load more when user scrolls up
     this._observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting && !this._loading) {
-          return this._loadUntilOutOfRange();
+        for (const entry of entries) {
+          if (!entry.isIntersecting || this._loading) continue;
+          if (entry.target === this._sentinel) return this._loadUntilOutOfRange('older');
+          if (entry.target === this._bottomSentinel) return this._loadUntilOutOfRange('newer');
         }
       },
-      { root: this._container, rootMargin: '200px 0px 0px 0px' }
+      { root: this._container, rootMargin: '200px 0px' }
     );
-    this._observer.observe(this._sentinel);
+    this._observeBoundaries();
     this._ready = true;
   }
 
-  /**
-   * Load N more days (going backwards from current position).
-   * @param {number} count
-   */
-  async _loadBatch(count) {
-    if (this._loading || this._nextIndex < 0) return;
+  _createSentinel(className) {
+    const sentinel = document.createElement('div');
+    sentinel.className = className;
+    sentinel.setAttribute('aria-hidden', 'true');
+    return sentinel;
+  }
+
+  _windowAround(index) {
+    const count = Math.min(INITIAL_DAYS, this._dateIndex.length);
+    const start = Math.max(0, Math.min(
+      index - Math.floor((count - 1) / 2),
+      this._dateIndex.length - count
+    ));
+    return [start, start + count - 1];
+  }
+
+  async _loadWindow(start, end) {
+    if (this._loading) return false;
     this._loading = true;
-
-    const scrollHeightBefore = this._container.scrollHeight;
-    const scrollTopBefore = this._container.scrollTop;
-    const containerTop = this._container.getBoundingClientRect().top;
-    const scrollAnchor = scrollTopBefore > 0
-      ? Array.from(this._container.querySelectorAll('[data-date]'))
-        .find(section => section.getBoundingClientRect().bottom > containerTop)
-      : null;
-    const scrollAnchorTop = scrollAnchor?.getBoundingClientRect().top;
-
-    let loaded = 0;
+    const sections = [];
     let failed = false;
-    while (loaded < count && this._nextIndex >= 0) {
-      const entry = this._dateIndex[this._nextIndex];
 
-      if (this._loadedDates.has(entry.date)) {
-        this._nextIndex--;
-        continue;
-      }
-
+    for (let index = start; index <= end; index++) {
+      const entry = this._dateIndex[index];
       try {
         const messages = await this._loadMessages(entry.date);
-        const dayEl = this._renderDay(entry.date, messages);
-        this._insertDayInChronologicalOrder(dayEl);
-
-        this._loadedDates.add(entry.date);
-        this._nextIndex--;
-        loaded++;
+        sections.push(this._renderDay(entry.date, messages));
       } catch (err) {
         console.error(`Failed to load day ${entry.date}:`, err);
         failed = true;
@@ -98,80 +91,157 @@ export class ScrollLoader {
       }
     }
 
-    // Preserve scroll position when prepending content
-    if (loaded > 0 && scrollTopBefore > 0) {
-      if (scrollAnchor?.isConnected) {
-        this._container.scrollTop = scrollTopBefore
-          + scrollAnchor.getBoundingClientRect().top - scrollAnchorTop;
-      } else {
-        const scrollHeightAfter = this._container.scrollHeight;
-        this._container.scrollTop = scrollTopBefore + (scrollHeightAfter - scrollHeightBefore);
-      }
+    this._getDaySections().forEach(section => section.remove());
+    this._loadedDates.clear();
+    for (const section of sections) {
+      this._container.insertBefore(section, this._bottomSentinel);
+      this._loadedDates.add(section.dataset.date);
     }
 
+    if (sections.length) {
+      this._startIndex = start;
+      this._endIndex = start + sections.length - 1;
+    } else if (failed) {
+      this._startIndex = start;
+      this._endIndex = start - 1;
+    } else {
+      this._startIndex = -1;
+      this._endIndex = -1;
+    }
     this._loading = false;
-
-    // If no more days to load, hide sentinel
-    if (this._nextIndex < 0 && this._sentinel) {
-      this._observer?.unobserve(this._sentinel);
-    }
-
+    this._observeBoundaries();
     return failed;
   }
 
-  /**
-   * Load enough history to make the container scrollable past the observer's
-   * root margin. The sentinel stays at the top of the container as days are
-   * inserted after it, so checking the sentinel's rect would keep loading the
-   * entire conversation in one go.
-   */
-  async _loadUntilOutOfRange() {
-    while (!this._loading && this._nextIndex >= 0) {
+  async _loadBatch(direction, count = LOAD_MORE_DAYS) {
+    if (this._loading || this._startIndex < 0) return false;
+    const step = direction === 'older' ? -1 : 1;
+    let index = direction === 'older' ? this._startIndex - 1 : this._endIndex + 1;
+    let loaded = 0;
+    let failed = false;
+    this._loading = true;
+
+    const scrollTopBefore = this._container.scrollTop;
+    const containerTop = this._container.getBoundingClientRect().top;
+    const anchor = direction === 'older'
+      ? this._getDaySections()
+        .find(section => section.getBoundingClientRect().bottom > containerTop)
+      : null;
+    const anchorTop = anchor?.getBoundingClientRect().top;
+
+    while (loaded < count && index >= 0 && index < this._dateIndex.length) {
+      const entry = this._dateIndex[index];
+      try {
+        const messages = await this._loadMessages(entry.date);
+        const section = this._renderDay(entry.date, messages);
+        this._insertDayInChronologicalOrder(section);
+        this._loadedDates.add(entry.date);
+        if (direction === 'older') this._startIndex = index;
+        else this._endIndex = index;
+        loaded++;
+        index += step;
+      } catch (err) {
+        console.error(`Failed to load day ${entry.date}:`, err);
+        failed = true;
+        break;
+      }
+    }
+
+    if (loaded > 0 && anchor?.isConnected) {
+      this._container.scrollTop = scrollTopBefore
+        + anchor.getBoundingClientRect().top - anchorTop;
+    }
+    this._loading = false;
+    this._observeBoundaries();
+    return failed;
+  }
+
+  async _loadUntilOutOfRange(direction) {
+    while (!this._loading) {
+      const canLoad = direction === 'older'
+        ? this._startIndex > 0
+        : this._startIndex >= 0 && this._endIndex < this._dateIndex.length - 1;
+      if (!canLoad) return;
+
       const loadedBefore = this._loadedDates.size;
-      const failed = await this._loadBatch(LOAD_MORE_DAYS);
-      if (failed) return;
-      if (this._nextIndex < 0) return;
-      if (this._container.scrollHeight > this._container.clientHeight + 200) return;
-      if (this._loadedDates.size === loadedBefore) return;
+      const failed = await this._loadBatch(direction);
+      if (failed || this._loadedDates.size === loadedBefore) return;
+      if (direction === 'older') {
+        if (this._container.scrollHeight > this._container.clientHeight + 200) return;
+      } else if (this._container.scrollHeight > this._container.clientHeight + 200) {
+        return;
+      }
     }
   }
 
-  /** Scroll container to the bottom. */
+  _observeBoundaries() {
+    if (!this._observer) return;
+    if (this._startIndex > 0) this._observer.observe(this._sentinel);
+    else this._observer.unobserve(this._sentinel);
+    if (this._startIndex >= 0 && this._endIndex < this._dateIndex.length - 1) {
+      this._observer.observe(this._bottomSentinel);
+    } else {
+      this._observer.unobserve(this._bottomSentinel);
+    }
+  }
+
   _scrollToBottom() {
     this._container.scrollTop = this._container.scrollHeight;
   }
 
-  /** Scroll to bottom (public, for use after conversation switch). */
   scrollToBottom() {
     this._scrollToBottom();
   }
 
   _insertDayInChronologicalOrder(dayEl) {
     const date = dayEl.dataset.date;
-    const existingSections = Array.from(this._container.querySelectorAll('[data-date]'));
+    const existingSections = this._getDaySections();
     const nextSection = existingSections.find(section => section.dataset.date > date);
-    this._container.insertBefore(dayEl, nextSection || null);
+    this._container.insertBefore(dayEl, nextSection || this._bottomSentinel || null);
   }
 
-  /** Check if all days have been loaded. */
+  _getDaySections() {
+    return Array.from(this._container.children)
+      .filter(element => element.hasAttribute('data-date'));
+  }
+
+  _getScrollBehavior(distance) {
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
+    if (reducedMotion) return 'instant';
+    const shortJump = Math.abs(distance) <= this._container.clientHeight * SMOOTH_SCROLL_MAX_VIEWPORTS;
+    return shortJump ? 'smooth' : 'instant';
+  }
+
+  _scrollElementIntoView(element) {
+    const containerRect = this._container.getBoundingClientRect();
+    const elementRect = element.getBoundingClientRect();
+    const targetTop = this._container.scrollTop
+      + elementRect.top - containerRect.top
+      - (this._container.clientHeight - elementRect.height) / 2;
+    const distance = targetTop - this._container.scrollTop;
+    const behavior = this._getScrollBehavior(distance);
+
+    if (typeof this._container.scrollTo === 'function') {
+      this._container.scrollTo({ top: targetTop, behavior });
+    } else {
+      this._container.scrollTop = targetTop;
+    }
+  }
+
   get isFullyLoaded() {
-    return this._nextIndex < 0;
+    return this._dateIndex.length === 0 || (
+      this._startIndex === 0 && this._endIndex === this._dateIndex.length - 1
+    );
   }
 
-  /** Number of days currently loaded in the DOM. */
   get loadedCount() {
     return this._loadedDates.size;
   }
 
-  /** Whether initial loading is complete and the current position is stable. */
   get ready() {
     return this._ready && !this._loading;
   }
 
-  /**
-   * Capture the first visible message as a stable anchor for later restoration.
-   * Top-of-chat and in-flight loading positions are intentionally ignored.
-   */
   capturePosition() {
     if (!this.ready || this._container.scrollTop <= 0) return null;
     const containerRect = this._container.getBoundingClientRect();
@@ -191,7 +261,6 @@ export class ScrollLoader {
     };
   }
 
-  /** Load an anchor date if needed, then restore its exact viewport offset. */
   async restorePosition(position) {
     if (!position?.messageId || !position.date) return false;
     const day = await this.loadDate(position.date);
@@ -206,41 +275,25 @@ export class ScrollLoader {
     return true;
   }
 
-  /**
-   * Load a specific date (if not already loaded) and return the day element.
-   * @param {string} date - ISO date string
-   * @returns {Promise<HTMLElement|null>}
-   */
   async loadDate(date) {
+    const index = this._dateIndex.findIndex(entry => entry.date === date);
+    if (index < 0) return null;
     if (this._loadedDates.has(date)) {
       return this._container.querySelector(`[data-date="${date}"]`);
     }
 
-    try {
-      const messages = await this._loadMessages(date);
-      const dayEl = this._renderDay(date, messages);
-      this._insertDayInChronologicalOrder(dayEl);
-
-      this._loadedDates.add(date);
-      return dayEl;
-    } catch (err) {
-      console.error(`Failed to load day ${date}:`, err);
-      return null;
-    }
+    const [start, end] = this._windowAround(index);
+    const failed = await this._loadWindow(start, end);
+    if (failed) return null;
+    return this._container.querySelector(`[data-date="${date}"]`);
   }
 
-  /**
-   * Scroll to a specific message by ID, loading its date if needed.
-   * @param {string|number} messageId
-   * @param {string} date - the date the message belongs to
-   * @param {boolean} [highlight=true] - flash-highlight the message
-   */
   async scrollToMessage(messageId, date, highlight = true) {
     await this.loadDate(date);
-
-    const msgEl = this._container.querySelector(`[data-id="${messageId}"]`);
+    const msgEl = Array.from(this._container.querySelectorAll('[data-id]'))
+      .find(element => element.dataset.id === String(messageId));
     if (msgEl) {
-      msgEl.scrollIntoView({ block: 'center' });
+      this._scrollElementIntoView(msgEl);
       if (highlight) {
         msgEl.classList.remove('msg-highlight');
         void msgEl.offsetHeight;
@@ -250,27 +303,19 @@ export class ScrollLoader {
     }
   }
 
-  /**
-   * Scroll to the first message of a specific date.
-   * @param {string} date - ISO date string
-   */
   async scrollToDate(date) {
     const dayEl = await this.loadDate(date);
-    if (dayEl) {
-      const firstMsg = dayEl.querySelector('.chat-msg-row');
-      if (firstMsg) {
-        firstMsg.scrollIntoView({ block: 'center' });
-        firstMsg.classList.remove('msg-highlight');
-        void firstMsg.offsetHeight;
-        firstMsg.classList.add('msg-highlight');
-        setTimeout(() => firstMsg.classList.remove('msg-highlight'), 1500);
-      } else {
-        dayEl.scrollIntoView({ block: 'center' });
-      }
+    if (!dayEl) return;
+    const target = dayEl.querySelector('.chat-msg-row') || dayEl;
+    this._scrollElementIntoView(target);
+    if (target.classList) {
+      target.classList.remove('msg-highlight');
+      void target.offsetHeight;
+      target.classList.add('msg-highlight');
+      setTimeout(() => target.classList.remove('msg-highlight'), 1500);
     }
   }
 
-  /** Clean up observer. */
   destroy() {
     this._observer?.disconnect();
     this._observer = null;

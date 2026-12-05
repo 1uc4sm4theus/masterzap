@@ -13,6 +13,122 @@ const open = async (page, chat, id) => {
 };
 
 test.describe('Links', () => {
+  test('document cards and long URLs fit the bubble on narrow and desktop viewports', async ({ page }) => {
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const docRow = await open(page, 'martha-graeff', 11);
+      const docName = docRow.locator('.chat-document-name');
+      await docName.evaluate(el => { el.textContent = `relatorio-${'x'.repeat(120)}.pdf`; });
+      await docRow.locator('.chat-document-info').evaluate(info => {
+        const desc = document.createElement('span');
+        desc.className = 'chat-document-desc';
+        desc.textContent = 'detalhe-' + 'y'.repeat(120);
+        info.appendChild(desc);
+      });
+
+      const docLayout = await docRow.evaluate(row => {
+        const bubble = row.querySelector('.chat-msg-bubble');
+        const card = row.querySelector('.chat-document-card');
+        const name = row.querySelector('.chat-document-name');
+        const desc = row.querySelector('.chat-document-desc');
+        const rect = el => {
+          const { left, right } = el.getBoundingClientRect();
+          return { left, right, width: el.clientWidth, scrollWidth: el.scrollWidth };
+        };
+        return {
+          bubble: rect(bubble),
+          card: rect(card),
+          name: rect(name),
+          desc: rect(desc),
+          nameHeight: name.getBoundingClientRect().height,
+        };
+      });
+      expect(docLayout.card.left).toBeGreaterThanOrEqual(docLayout.bubble.left);
+      expect(docLayout.card.right).toBeLessThanOrEqual(docLayout.bubble.right + 1);
+      expect(docLayout.name.scrollWidth).toBeLessThanOrEqual(docLayout.name.width);
+      expect(docLayout.desc.scrollWidth).toBeLessThanOrEqual(docLayout.desc.width);
+      expect(docLayout.nameHeight).toBeGreaterThan(18);
+
+      const linkRow = await open(page, 'fabio-faria', 234);
+      const linkCard = linkRow.locator('.chat-link-card');
+      await expect(linkCard).toHaveAttribute('target', '_blank');
+      await expect(linkCard).toHaveAttribute('rel', 'noopener noreferrer');
+      const longUrl = `https://example.com/${'long-segment-'.repeat(30)}`;
+      await linkRow.locator('.chat-link-url').evaluate((el, url) => { el.textContent = url; }, longUrl);
+      await linkRow.locator('.chat-link-title').evaluate(el => { el.textContent = 'Título-' + 'z'.repeat(100); });
+      await linkRow.locator('.chat-link-host').evaluate(el => { el.textContent = 'host-' + 'h'.repeat(80); });
+      await linkRow.locator('.chat-msg-content').evaluate((content, url) => {
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.textContent = url;
+        content.appendChild(anchor);
+      }, longUrl);
+
+      const linkLayout = await linkRow.evaluate(row => {
+        const bubble = row.querySelector('.chat-msg-bubble');
+        const card = row.querySelector('.chat-link-card');
+        const url = row.querySelector('.chat-link-url');
+        const title = row.querySelector('.chat-link-title');
+        const textUrl = [...row.querySelectorAll('.chat-msg-content a')].slice(-1)[0];
+        const range = document.createRange();
+        range.selectNodeContents(textUrl);
+        const textUrlLines = [...range.getClientRects()];
+        const rect = el => {
+          const { left, right, height } = el.getBoundingClientRect();
+          return { left, right, height, width: el.clientWidth, scrollWidth: el.scrollWidth };
+        };
+        return {
+          bubble: rect(bubble),
+          card: rect(card),
+          url: rect(url),
+          title: rect(title),
+          textUrl: rect(textUrl),
+          textUrlLines: textUrlLines.map(({ left, right }) => ({ left, right })),
+        };
+      });
+      expect(linkLayout.card.left).toBeGreaterThanOrEqual(linkLayout.bubble.left);
+      expect(linkLayout.card.right).toBeLessThanOrEqual(linkLayout.bubble.right + 1);
+      expect(linkLayout.url.scrollWidth).toBeLessThanOrEqual(linkLayout.url.width);
+      expect(linkLayout.title.scrollWidth).toBeLessThanOrEqual(linkLayout.title.width);
+      expect(linkLayout.textUrlLines.length).toBeGreaterThan(1);
+      expect(Math.max(...linkLayout.textUrlLines.map(line => line.right))).toBeLessThanOrEqual(linkLayout.bubble.right + 1);
+      expect(linkLayout.url.height).toBeGreaterThan(18);
+      expect(linkLayout.textUrl.height).toBeGreaterThan(18);
+
+      const noteLayout = await linkRow.evaluate((row, url) => {
+        row.classList.add('with-note');
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-msg-bubble outgoing chat-msg-note-bubble';
+        const content = document.createElement('div');
+        content.className = 'chat-msg-content';
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.textContent = url;
+        content.appendChild(anchor);
+        bubble.appendChild(content);
+        row.appendChild(bubble);
+        const range = document.createRange();
+        range.selectNodeContents(anchor);
+        const bubbleRect = bubble.getBoundingClientRect();
+        const lineRects = [...range.getClientRects()];
+        return {
+          bubbleRight: bubbleRect.right,
+          contentWidth: content.clientWidth,
+          contentScrollWidth: content.scrollWidth,
+          lineRights: lineRects.map(({ right }) => right),
+        };
+      }, longUrl);
+      expect(noteLayout.contentScrollWidth).toBeLessThanOrEqual(noteLayout.contentWidth);
+      expect(noteLayout.lineRights.length).toBeGreaterThan(1);
+      expect(Math.max(...noteLayout.lineRights)).toBeLessThanOrEqual(noteLayout.bubbleRight + 1);
+
+      await linkCard.evaluate(el => el.focus());
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Shift+Tab');
+      await expect(linkCard).toHaveCSS('outline-style', 'solid');
+    }
+  });
+
   test('a Google Maps share is a card with a map, the place and the address, and opens in a new tab', async ({ page }) => {
     const row = await open(page, 'fabio-faria', 54);
     const card = row.locator('a.chat-link-card');

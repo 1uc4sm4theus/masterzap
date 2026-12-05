@@ -13,7 +13,9 @@ import { ScrollLoader } from '../lib/scroll-loader.js';
 import { ICON_INFO, ICON_SEARCH, ICON_CHECKEMPTY, ICON_BELL, ICON_TIMER, ICON_DOWNLOAD, ICON_CLOSE_CIRCULAR, ICON_MASTERZAP_LOGO, ICON_MEETBALL, ICON_CHEVRON_DW, ICON_PRINT } from '../lib/icons.js';
 
 import { defaultAvatarSvg, defaultGroupAvatarSvg } from '../lib/avatar.js';
-import { parseContacts, parseLocation, mapsUrl, parseLink, parseAudio, parseImage, conversationForPhone } from '../lib/media.js';
+import { parseContacts, parseLocation, mapsUrl, parseAudio, parseImage, conversationForPhone } from '../lib/media.js';
+import { renderLinkMessage } from './LinkPreview.js';
+import { getProfilePhotoUrl } from '../lib/profile-photos.js';
 import { showContactsSheet, ICON_MESSAGE } from './ContactsSheet.js';
 import { registerOpenMenu } from '../lib/open-menu.js';
 
@@ -26,7 +28,6 @@ let media = { conversations: [], avatarFor: () => null, selfAvatar: null, contac
 
 const ICON_PLAY = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
 const ICON_PAUSE = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>`;
-const MAP_PLACEHOLDER = '/assets/map-placeholder.jpg';
 const MAP_PIN = '/assets/map-pin.jpg';
 
 const BACK_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>`;
@@ -276,69 +277,6 @@ function renderLocationCard(msg) {
   }
   a.appendChild(body);
   return a;
-}
-
-/**
- * A link with its preview, as WhatsApp shows one: the card on top (a map
- * thumbnail for Google Maps, the title and description for anything else)
- * and the address itself underneath, clickable, opening in a new tab.
- */
-function renderLinkMessage(msg) {
-  const link = parseLink(msg.content);
-  const frag = document.createDocumentFragment();
-  if (!link.url) {
-    const t = document.createElement('span');
-    t.textContent = msg.content || '';
-    frag.appendChild(t);
-    return frag;
-  }
-
-  const card = document.createElement('a');
-  card.className = `chat-link-card${link.isMap ? ' is-map' : ''}`;
-  card.href = link.url;
-  card.target = '_blank';
-  card.rel = 'noopener noreferrer';
-  if (link.isMap) {
-    const img = document.createElement('img');
-    img.className = 'chat-link-thumb';
-    img.src = MAP_PLACEHOLDER;
-    img.alt = '';
-    card.appendChild(img);
-  }
-  const body = document.createElement('div');
-  body.className = 'chat-link-body';
-  const title = document.createElement('span');
-  title.className = 'chat-link-title';
-  title.textContent = link.title || link.host;
-  body.appendChild(title);
-  if (link.description) {
-    const desc = document.createElement('span');
-    desc.className = 'chat-link-desc';
-    desc.textContent = link.description;
-    body.appendChild(desc);
-  }
-  const host = document.createElement('span');
-  host.className = 'chat-link-host';
-  host.textContent = link.host;
-  body.appendChild(host);
-  card.appendChild(body);
-  frag.appendChild(card);
-
-  const url = document.createElement('a');
-  url.className = 'chat-link-url';
-  url.href = link.url;
-  url.target = '_blank';
-  url.rel = 'noopener noreferrer';
-  url.textContent = link.url;
-  frag.appendChild(url);
-
-  if (link.extra) {
-    const extra = document.createElement('div');
-    extra.className = 'chat-link-extra';
-    extra.textContent = link.extra;
-    frag.appendChild(extra);
-  }
-  return frag;
 }
 
 /**
@@ -634,7 +572,7 @@ function renderMessage(msg, outgoingSender = 'DV', ownerName = 'Daniel Vorcaro',
  */
 // Use the design system meetball icon for 3-dot menu
 
-export function renderChatView(container, { conversation, dateIndex, loadMessages, onBack, onContactClick, onSourceClick, onSearch, onCloseChat, onAbout, onPrint, onExport, isConversationPinned = () => false, onTogglePinConversation, outgoingSender = 'DV', ownerName = 'Daniel Vorcaro', avatarForSender, media: mediaOptions }) {
+export function renderChatView(container, { conversation, dateIndex, loadMessages, initialDate, onBack, onContactClick, onSourceClick, onSearch, onCloseChat, onAbout, onPrint, onExport, isConversationPinned = () => false, onTogglePinConversation, outgoingSender = 'DV', ownerName = 'Daniel Vorcaro', avatarForSender, media: mediaOptions }) {
   if (mediaOptions) media = { ...media, ...mediaOptions, container };
   // Clear container
   while (container.firstChild) container.removeChild(container.firstChild);
@@ -659,18 +597,26 @@ export function renderChatView(container, { conversation, dateIndex, loadMessage
 
   const avatarEl = document.createElement('div');
   avatarEl.className = 'chat-header-avatar';
-  if (conversation.is_group) {
-    avatarEl.innerHTML = defaultGroupAvatarSvg(40);
-  } else if (conversation.avatar) {
-    const img = document.createElement('img');
-    img.src = conversation.avatar;
-    img.alt = displayName;
-    img.className = 'chat-header-avatar-img';
-    avatarEl.appendChild(img);
-  } else {
-    // Generated SVG — no user data, safe innerHTML
-    avatarEl.innerHTML = defaultAvatarSvg(conversation.id, 40);
-  }
+  const renderHeaderAvatar = src => {
+    avatarEl.replaceChildren();
+    if (src) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = displayName;
+      img.className = 'chat-header-avatar-img';
+      avatarEl.appendChild(img);
+    } else {
+      avatarEl.innerHTML = conversation.is_group
+        ? defaultGroupAvatarSvg(40)
+        : defaultAvatarSvg(conversation.id, 40);
+    }
+  };
+  renderHeaderAvatar(conversation.avatar || null);
+  getProfilePhotoUrl(conversation.id).then(src => {
+    if (src && avatarEl.isConnected) renderHeaderAvatar(src);
+  }).catch(error => {
+    console.error(`Failed to load profile photo for ${conversation.id}:`, error);
+  });
   if (onContactClick) {
     avatarEl.style.cursor = 'pointer';
     avatarEl.addEventListener('click', onContactClick);
@@ -842,6 +788,7 @@ export function renderChatView(container, { conversation, dateIndex, loadMessage
     container: messagesArea,
     dateIndex,
     loadMessages,
+    initialDate,
     renderDay: (date, messages) => renderDaySection(date, messages, outgoingSender, ownerName, {
       isGroup: conversation.is_group,
       avatarForSender,

@@ -11,6 +11,10 @@
 import { getContactProfile, SOURCES, CREDITS } from '../lib/profile-content.js';
 import { renderProfileSections } from './ProfileSections.js';
 import { defaultAvatarSvg, defaultGroupAvatarSvg } from '../lib/avatar.js';
+import {
+  getProfilePhotoUrl,
+  saveProfilePhoto,
+} from '../lib/profile-photos.js';
 
 const ICON_MEDIA = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
 const ICON_STAR = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
@@ -30,14 +34,15 @@ import { ICON_SEARCH } from '../lib/icons.js';
  * @param {function} [options.onClose]
  * @returns {{ element: HTMLElement, destroy: function }}
  */
-export function showContactInfo(mainArea, conversation, { mediaCounts = {}, onClose, onSearch, actions = {}, avatarForPerson = () => null, focusSource = false } = {}) {
+export function showContactInfo(mainArea, conversation, { mediaCounts = {}, onClose, onSearch, onMedia, onPhotoChange, actions = {}, avatarForPerson = () => null, focusSource = false } = {}) {
   // Remove existing drawer if any
   const existing = mainArea.querySelector('.contact-info-drawer');
   if (existing) existing.remove();
 
   const displayName = conversation.contact || conversation.participants[0];
   const contactProfile = getContactProfile(conversation.id);
-  const totalMedia = (mediaCounts.images || 0) + (mediaCounts.videos || 0) + (mediaCounts.documents || 0);
+  const totalMedia = (mediaCounts.images || 0) + (mediaCounts.videos || 0)
+    + (mediaCounts.documents || 0) + (mediaCounts.links || 0);
 
   const drawer = document.createElement('div');
   drawer.className = 'contact-info-drawer';
@@ -71,21 +76,79 @@ export function showContactInfo(mainArea, conversation, { mediaCounts = {}, onCl
   const profile = document.createElement('div');
   profile.className = 'contact-info-profile';
 
-  const avatarEl = document.createElement('div');
+  const avatarEl = document.createElement(onPhotoChange ? 'button' : 'div');
   avatarEl.className = 'contact-info-avatar';
-  if (conversation.is_group) {
-    avatarEl.innerHTML = defaultGroupAvatarSvg(120);
-  } else if (conversation.avatar) {
-    const img = document.createElement('img');
-    img.src = conversation.avatar;
-    img.alt = displayName;
-    img.className = 'contact-info-avatar-img';
-    avatarEl.appendChild(img);
-  } else {
-    // Generated SVG — no user data, safe innerHTML
-    avatarEl.innerHTML = defaultAvatarSvg(conversation.id, 120);
+  if (onPhotoChange) {
+    avatarEl.type = 'button';
+    avatarEl.classList.add('contact-info-avatar--editable');
+    avatarEl.setAttribute('aria-label', 'Alterar foto de perfil');
   }
+  const renderAvatar = src => {
+    avatarEl.replaceChildren();
+    if (src) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = displayName;
+      img.className = 'contact-info-avatar-img';
+      avatarEl.appendChild(img);
+    } else {
+      avatarEl.innerHTML = conversation.is_group
+        ? defaultGroupAvatarSvg(120)
+        : defaultAvatarSvg(conversation.id, 120);
+    }
+  };
+  renderAvatar(conversation.avatar || null);
   profile.appendChild(avatarEl);
+
+  if (onPhotoChange) {
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/jpeg,image/png,image/webp,image/gif';
+    fileInput.hidden = true;
+    fileInput.setAttribute('aria-label', 'Escolher foto de perfil');
+    profile.appendChild(fileInput);
+    avatarEl.addEventListener('click', () => {
+      if (!avatarEl.disabled) fileInput.click();
+    });
+
+    const photoStatus = document.createElement('span');
+    photoStatus.className = 'sr-only';
+    photoStatus.setAttribute('role', 'status');
+    photoStatus.setAttribute('aria-live', 'polite');
+    profile.appendChild(photoStatus);
+
+    fileInput.addEventListener('change', async () => {
+      const [file] = fileInput.files || [];
+      if (!file) return;
+      avatarEl.disabled = true;
+      photoStatus.removeAttribute('role');
+      photoStatus.textContent = 'Preparando foto…';
+      try {
+        const url = await saveProfilePhoto(conversation.id, file);
+        onPhotoChange(conversation.id, url);
+        if (!drawer.isConnected) return;
+        renderAvatar(url);
+        photoStatus.textContent = 'Foto atualizada';
+      } catch (error) {
+        console.error(`Failed to save profile photo for ${conversation.id}:`, error);
+        photoStatus.setAttribute('role', 'alert');
+        photoStatus.textContent = error.message || 'Não foi possível salvar a foto.';
+      } finally {
+        avatarEl.disabled = false;
+        fileInput.value = '';
+      }
+    });
+
+    getProfilePhotoUrl(conversation.id).then(url => {
+      if (!url || !avatarEl.isConnected) return;
+      renderAvatar(url);
+    }).catch(error => {
+      console.error(`Failed to load profile photo for ${conversation.id}:`, error);
+      if (!avatarEl.isConnected) return;
+      photoStatus.setAttribute('role', 'alert');
+      photoStatus.textContent = 'Não foi possível carregar a foto personalizada.';
+    });
+  }
 
   const nameEl = document.createElement('div');
   nameEl.className = 'contact-info-name';
@@ -157,20 +220,25 @@ export function showContactInfo(mainArea, conversation, { mediaCounts = {}, onCl
     body.appendChild(createDivider());
   }
 
+  const actionsEl = document.createElement('div');
+  actionsEl.className = 'contact-info-actions';
+  actionsEl.appendChild(createActionItem(
+    ICON_MEDIA,
+    'Mídias, links e documentos',
+    totalMedia.toLocaleString('pt-BR'),
+    false,
+    !onMedia,
+    onMedia,
+  ));
   if (!conversation.is_group) {
-    const actionsEl = document.createElement('div');
-    actionsEl.className = 'contact-info-actions';
-
-    actionsEl.appendChild(createActionItem(ICON_MEDIA, 'Mídias, links e documentos', totalMedia.toLocaleString('pt-BR'), false, true));
     actionsEl.appendChild(createActionItem(ICON_STAR, 'Mensagens importantes', '', false, true));
     actionsEl.appendChild(createActionItem(ICON_BELL, 'Modo silencioso', '', true, true));
     actionsEl.appendChild(createActionItem(ICON_CLOCK, 'Mensagens temporárias', contactProfile?.ephemeral || 'Não', false, true));
     actionsEl.appendChild(createActionItem(ICON_LOCK, 'Privacidade avançada da conversa', 'Desativada', false, true));
     actionsEl.appendChild(createActionItem(ICON_SHIELD, 'Criptografia', 'As mensagens são protegidas com criptografia de ponta a ponta.', false, true));
-
-    body.appendChild(actionsEl);
-    body.appendChild(createDivider());
   }
+  body.appendChild(actionsEl);
+  body.appendChild(createDivider());
 
   if (!conversation.is_group && contactProfile) {
     renderProfileSections(body, contactProfile.sections, SOURCES, CREDITS, actions);
@@ -364,9 +432,14 @@ function createDivider() {
   return div;
 }
 
-function createActionItem(iconSvg, label, detail, hasToggle = false, disabled = false) {
-  const item = document.createElement('div');
+function createActionItem(iconSvg, label, detail, hasToggle = false, disabled = false, onClick = null) {
+  const item = document.createElement(onClick ? 'button' : 'div');
   item.className = 'contact-info-action-item';
+  if (onClick) {
+    item.type = 'button';
+    item.classList.add('interactive');
+    item.addEventListener('click', onClick);
+  }
   if (disabled) item.classList.add('disabled');
 
   const icon = document.createElement('span');

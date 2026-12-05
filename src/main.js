@@ -37,9 +37,10 @@ import { renderFavoritesPanel } from './components/FavoritesPanel.js';
 import { renderEventsPanel } from './components/EventsPanel.js';
 import { exportUrl, EXPORT_ALL_URL, downloadFile } from './lib/export.js';
 import { copyText } from './lib/utils.js';
-import { parseLink } from './lib/media.js';
 import { APP_USERS, conversationsForUser } from './lib/users.js';
 import { initializeTheme, toggleDarkTheme } from './lib/theme.js';
+import { getProfilePhotoUrl } from './lib/profile-photos.js';
+import { defaultAvatarSvg, defaultGroupAvatarSvg } from './lib/avatar.js';
 
 // ── Active state (only one thing at a time) ──────
 let activeLoader = null;
@@ -49,6 +50,7 @@ let activeChatSearch = null;
 let activeProfileDrawer = null;
 let activeSettingsDrawer = null;
 let activeSearch = null;
+let activeContactMediaPanel = null;
 let pendingScrollTarget = null;
 let activeScrollContainer = null;
 let activeScrollHandler = null;
@@ -166,7 +168,7 @@ async function init() {
   };
   // Per-conversation media tallies come from conversations.json (built by
   // scripts/split_data.py); this is only the fallback for older data.
-  const MEDIA_COUNTS = { images: 0, videos: 0, documents: 0 };
+  const MEDIA_COUNTS = { images: 0, videos: 0, documents: 0, links: 0 };
 
   const readConversations = loadReadConversations();
   const favoriteMessages = loadFavoriteMessages();
@@ -188,6 +190,7 @@ async function init() {
   function closeRightDrawers() {
     if (activeContactInfo) { activeContactInfo.destroy(); activeContactInfo = null; }
     if (activeChatSearch) { activeChatSearch.destroy(); activeChatSearch = null; }
+    if (activeContactMediaPanel) { activeContactMediaPanel.remove(); activeContactMediaPanel = null; }
   }
 
   /** Close the chat (loader, context menu, right drawers). */
@@ -342,6 +345,85 @@ async function init() {
     }
   }
 
+  function mediaAvatarFallback(item) {
+    if (item.sender === item.owner) return activeUser.avatar || null;
+    return PERSON_AVATARS[item.sender] || AVATARS[item.conversation_id] || null;
+  }
+
+  function renderConversationAvatar(element, conversation, src, size, imageClass = '') {
+    if (!element) return;
+    element.replaceChildren();
+    if (src) {
+      const image = document.createElement('img');
+      image.src = src;
+      image.alt = conversation.contact || conversation.id;
+      if (imageClass) image.className = imageClass;
+      element.appendChild(image);
+    } else {
+      element.innerHTML = conversation.is_group
+        ? defaultGroupAvatarSvg(size)
+        : defaultAvatarSvg(conversation.id, size);
+    }
+  }
+
+  function onProfilePhotoChange(conversationId, src) {
+    const conversation = store.getConversation(conversationId);
+    if (!conversation) return null;
+    conversation.avatar = src || AVATARS[conversationId] || null;
+    const sidebarAvatar = sidebar?.querySelector(
+      `.conversation-item[data-id="${conversationId}"] .conversation-item-avatar`
+    );
+    renderConversationAvatar(
+      sidebarAvatar,
+      conversation,
+      conversation.avatar,
+      40,
+      'conversation-item-avatar-img',
+    );
+    if (currentConversationId === conversationId) {
+      renderConversationAvatar(
+        mainArea.querySelector('.chat-header-avatar'),
+        conversation,
+        conversation.avatar,
+        40,
+        'chat-header-avatar-img',
+      );
+    }
+    return conversation.avatar;
+  }
+
+  function loadMediaAvatar(item) {
+    const conversation = store.getConversation(item.conversation_id);
+    return item.sender === item.owner || conversation?.is_group
+      ? Promise.resolve(null)
+      : getProfilePhotoUrl(item.conversation_id);
+  }
+
+  function openContactMediaPanel(conversation) {
+    if (activeContactMediaPanel) activeContactMediaPanel.remove();
+    const panel = renderMediaPanel({
+      conversation,
+      onClose: () => {
+        panel.remove();
+        if (activeContactMediaPanel === panel) activeContactMediaPanel = null;
+      },
+      onLoadItems: async type => {
+        const types = type === 'media' ? new Set(['image', 'video']) : new Set([type]);
+        const records = await loadMediaMessageRecords();
+        return records.filter(item =>
+          item.conversation_id === conversation.id && types.has(item.type)
+        );
+      },
+      avatarForItem: mediaAvatarFallback,
+      resolveAvatar: loadMediaAvatar,
+      onOpenMessage: (conversationId, messageId) =>
+        router.navigate('chat', conversationId, messageId),
+    });
+    activeContactMediaPanel = panel;
+    mainArea.appendChild(panel);
+    return panel;
+  }
+
   // ── Open conversation ──────────────────────────────
 
   async function openConversation(id) {
@@ -381,6 +463,7 @@ async function init() {
         closeRightDrawers();
         drawerActions(() => {}).onContact(convId);
       },
+      onMedia: () => openContactMediaPanel(conversation),
     };
     const openContactSource = () => {
       if (activeChatSearch) { activeChatSearch.destroy(); activeChatSearch = null; }
@@ -389,6 +472,8 @@ async function init() {
         mediaCounts: conversation.media_counts || MEDIA_COUNTS,
         onClose: () => { activeContactInfo = null; },
         onSearch: toggleSearch,
+        onMedia: () => openContactMediaPanel(conversation),
+        onPhotoChange: onProfilePhotoChange,
         actions: contactProfileActions,
         avatarForPerson: (name) => PERSON_AVATARS[name] || null,
         focusSource: true,
@@ -398,6 +483,7 @@ async function init() {
     const { loader } = renderChatView(mainArea, {
       conversation,
       dateIndex,
+      initialDate: pendingScrollTarget?.date,
       loadMessages: (date) => store.getMessages(id, date),
       outgoingSender,
       ownerName: activeUser.name,
@@ -446,6 +532,8 @@ async function init() {
             mediaCounts: conversation.media_counts || MEDIA_COUNTS,
             onClose: () => { activeContactInfo = null; },
             onSearch: toggleSearch,
+            onMedia: () => openContactMediaPanel(conversation),
+            onPhotoChange: onProfilePhotoChange,
             actions: contactProfileActions,
             avatarForPerson: (name) => PERSON_AVATARS[name] || null,
           });
@@ -545,6 +633,8 @@ async function init() {
               mediaCounts: conv.media_counts || MEDIA_COUNTS,
               onClose: () => { activeContactInfo = null; },
               onSearch: () => toggleChatSearch(convId, []),
+              onMedia: () => openContactMediaPanel(conv),
+              onPhotoChange: onProfilePhotoChange,
               actions: {
                 onProfileDV: () => { closeRightDrawers(); openProfile(); },
                 onSearch: (term, id) => { closeRightDrawers(); fillSidebarSearch(term, id); },
@@ -633,6 +723,7 @@ async function init() {
       onFavorites: () => router.navigate('favorites'),
       onCalls: () => router.navigate('calls'),
       onPayments: () => router.navigate('payments'),
+      onMedia: () => router.navigate('media'),
       onEvents: () => router.navigate('events'),
       onFlights: () => router.navigate('flights'),
       onChatGPT: () => router.navigate('chatgpt'),
@@ -652,6 +743,13 @@ async function init() {
       },
     });
     if (mainArea.parentNode === container) container.insertBefore(sidebar, mainArea);
+    for (const conversation of conversations) {
+      getProfilePhotoUrl(conversation.id).then(src => {
+        if (src) onProfilePhotoChange(conversation.id, src);
+      }).catch(error => {
+        console.error(`Failed to load profile photo for ${conversation.id}:`, error);
+      });
+    }
 
     const lockLink = sidebar.querySelector('.sidebar-lock-link');
     if (lockLink) lockLink.addEventListener('click', openProfile);
@@ -755,46 +853,13 @@ async function init() {
   let mediaMessageRecordsPromise = null;
   async function loadMediaMessageRecords() {
     if (!mediaMessageRecordsPromise) {
-      mediaMessageRecordsPromise = (async () => {
-        const conversations = store.getConversations();
-        const indexedConversations = await Promise.all(conversations.map(async (conversation) => ({
-          conversation,
-          dates: await store.getConversationIndex(conversation.id),
-        })));
-        const chunks = indexedConversations.flatMap(({ conversation, dates }) =>
-          dates.map(({ date }) => ({ conversation, date }))
-        );
-        const records = [];
-        let nextChunk = 0;
-        const worker = async () => {
-          while (nextChunk < chunks.length) {
-            const chunk = chunks[nextChunk++];
-            const messages = await store.getMessages(chunk.conversation.id, chunk.date);
-            for (const message of messages) {
-              if (message.type !== 'document' && message.type !== 'link') continue;
-              const urls = Array.isArray(message.urls) ? message.urls : [];
-              const parsedLink = message.type === 'link'
-                ? parseLink(message.content)
-                : null;
-              records.push({
-                ...message,
-                type: message.type,
-                owner: chunk.conversation.owner || 'DV',
-                conversation_id: chunk.conversation.id,
-                message_id: message.id,
-                conversation_name: chunk.conversation.contact || chunk.conversation.id,
-                url: urls[0] || parsedLink?.url || '',
-                linkTitle: parsedLink?.title || '',
-                linkHost: parsedLink?.host || '',
-                linkDescription: parsedLink?.description || parsedLink?.extra || '',
-              });
-            }
-          }
-        };
-        await Promise.all(Array.from({ length: Math.min(8, chunks.length) }, worker));
-        records.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
-        return records;
-      })().catch((error) => {
+      mediaMessageRecordsPromise = fetch(dataUrl('/data/media-messages.json'))
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}: media message index`);
+          return response.json();
+        })
+        .then(data => data.items || [])
+        .catch((error) => {
         mediaMessageRecordsPromise = null;
         throw error;
       });
@@ -813,7 +878,13 @@ async function init() {
     }
     const panel = renderMediaPanel({
       items: catalog.items || [],
-      onLoadItems: async type => (await loadMediaMessageRecords()).filter(item => item.type === type),
+      onLoadItems: async type => {
+        const types = type === 'media' ? new Set(['image', 'video']) : new Set([type]);
+        const records = await loadMediaMessageRecords();
+        return records.filter(item => types.has(item.type));
+      },
+      avatarForItem: mediaAvatarFallback,
+      resolveAvatar: loadMediaAvatar,
       onOpenMessage: (conversationId, messageId) => router.navigate('chat', conversationId, messageId),
     });
     sidebar.showCalls?.(panel);

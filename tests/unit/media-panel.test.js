@@ -39,14 +39,12 @@ describe('global media panel', () => {
     panel.remove();
   });
 
-  it('loads and lists link messages in their own tab', async () => {
+  it('renders link messages with conversation context and opens their source', async () => {
+    const onOpenMessage = vi.fn();
     const onLoadItems = vi.fn().mockResolvedValue([
       {
         type: 'link',
-        url: 'https://example.com/artigo',
-        linkTitle: 'Artigo de exemplo',
-        linkHost: 'example.com',
-        linkDescription: 'Resumo do artigo',
+        content: 'https://example.com/artigo [Artigo de exemplo]\nResumo do artigo',
         conversation_id: 'angelo-silva',
         message_id: 43,
         conversation_name: 'Angelo Silva',
@@ -55,22 +53,39 @@ describe('global media panel', () => {
         date: '2025-04-03',
         timestamp: '2025-04-03T07:35:55',
       },
+      {
+        type: 'link',
+        content: 'Confira este link: https://example.com/noticia',
+        urls: ['https://example.com/noticia'],
+        conversation_id: 'angelo-silva',
+        message_id: 44,
+        conversation_name: 'Angelo Silva',
+        sender: 'DV',
+        owner: 'DV',
+        date: '2025-04-02',
+      },
       { type: 'document', attachment: 'outro.pdf' },
     ]);
-    const panel = renderMediaPanel({ onLoadItems });
+    const panel = renderMediaPanel({ onLoadItems, onOpenMessage });
     document.body.appendChild(panel);
 
     panel.querySelector('[data-tab="link"]').click();
 
-    const row = await vi.waitFor(() => {
-      const result = panel.querySelector('.media-record-row');
+    const article = await vi.waitFor(() => {
+      const result = panel.querySelector('.media-link-message');
       expect(result).not.toBeNull();
       return result;
     });
     expect(onLoadItems).toHaveBeenCalledWith('link');
-    expect(row.textContent).toContain('Artigo de exemplo');
-    expect(row.textContent).toContain('Resumo do artigo');
-    expect(panel.querySelectorAll('.media-record-row')).toHaveLength(1);
+    expect(article.querySelector('.media-link-message-participants').textContent)
+      .toBe('Angelo Silva > Você');
+    expect(article.querySelector('.chat-link-title').textContent).toBe('Artigo de exemplo');
+    expect(article.querySelector('.chat-link-desc').textContent).toBe('Resumo do artigo');
+    article.querySelector('.media-link-message-origin').click();
+    expect(onOpenMessage).toHaveBeenCalledWith('angelo-silva', 43);
+    const urlCard = panel.querySelectorAll('.chat-link-card')[1];
+    expect(urlCard.getAttribute('href')).toBe('https://example.com/noticia');
+    expect(panel.querySelectorAll('.media-link-message')).toHaveLength(2);
     panel.remove();
   });
 });

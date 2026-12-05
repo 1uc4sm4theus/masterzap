@@ -15,6 +15,9 @@ const DATA_DIR = join(ROOT, 'public/data');
 const conversations = JSON.parse(
   readFileSync(join(DATA_DIR, 'conversations.json'), 'utf-8')
 ).conversations;
+const mediaMessages = JSON.parse(
+  readFileSync(join(DATA_DIR, 'media-messages.json'), 'utf-8')
+).items;
 
 describe('conversations.json', () => {
   it('lists every conversation exactly once', () => {
@@ -79,10 +82,40 @@ describe('conversations.json', () => {
   it('reports media tallies that are never negative', () => {
     for (const conv of conversations) {
       const media = conv.media_counts || {};
-      for (const key of ['images', 'videos', 'documents']) {
+      for (const key of ['images', 'videos', 'documents', 'links']) {
         expect(media[key] ?? 0, `${conv.id}.${key}`).toBeGreaterThanOrEqual(0);
       }
     }
+  });
+});
+
+describe('media-messages.json', () => {
+  it('indexes media messages with enough context to render and open them', () => {
+    const conversationIds = new Set(conversations.map(conversation => conversation.id));
+    for (const message of mediaMessages) {
+      expect(['image', 'video', 'document', 'link']).toContain(message.type);
+      expect(conversationIds.has(message.conversation_id)).toBe(true);
+      expect(message.message_id).toBe(message.id);
+      expect(message.sender).toBeTruthy();
+      expect(message.content).toBeTypeOf('string');
+    }
+  });
+
+  it('counts links in the matching conversation metadata', () => {
+    const counts = new Map();
+    for (const message of mediaMessages) {
+      if (message.type !== 'link') continue;
+      counts.set(message.conversation_id, (counts.get(message.conversation_id) || 0) + 1);
+    }
+    for (const conversation of conversations) {
+      expect(conversation.media_counts.links, conversation.id).toBe(counts.get(conversation.id) || 0);
+    }
+  });
+
+  it('includes URLs from ordinary text messages in the link library', () => {
+    expect(mediaMessages.some(message =>
+      message.type === 'link' && message.urls?.length > 0
+    )).toBe(true);
   });
 });
 

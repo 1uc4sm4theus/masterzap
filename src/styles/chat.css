@@ -341,10 +341,17 @@
 .chat-msg-content a {
   color: var(--WDS-cobalt-400);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .chat-msg-content a:hover {
   text-decoration: underline;
+}
+
+.chat-msg-content a:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid var(--WDS-accent);
+  outline-offset: 2px;
 }
 
 /* ── Media placeholder (image/video/sticker) ──── */
@@ -447,11 +454,14 @@
 .chat-document-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 6px;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid var(--WDS-lines-divider);
+  border-radius: 8px;
   background-color: var(--WDS-warm-gray-75);
-  min-width: 200px;
 }
 
 .chat-document-icon {
@@ -463,6 +473,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  flex: 1;
   min-width: 0;
 }
 
@@ -470,14 +481,15 @@
   font-size: 13px;
   font-weight: 500;
   color: var(--WDS-content-default);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .chat-document-desc {
   font-size: 11.5px;
+  line-height: 1.35;
   color: var(--WDS-content-deemphasized);
+  overflow-wrap: anywhere;
 }
 
 /* ── Call card ─────────────────────────────────── */
@@ -874,11 +886,16 @@
   padding: 8px 10px 10px;
 }
 
+.chat-link-body {
+  min-width: 0;
+}
+
 .chat-location-place,
 .chat-link-title {
   font-size: 13.5px;
   font-weight: 500;
   color: var(--WDS-content-default);
+  overflow-wrap: anywhere;
 }
 
 .chat-location-address,
@@ -893,11 +910,24 @@
   display: block;
   width: 100%;
   max-width: 300px;
-  margin-bottom: 6px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-bottom: 5px;
+  border: 1px solid var(--WDS-lines-divider);
   border-radius: 8px;
   overflow: hidden;
   background-color: var(--WDS-warm-gray-75);
   color: inherit;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.chat-link-card:hover {
+  background-color: var(--WDS-surface-elevated-default);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .14);
+}
+
+.chat-msg-content a.chat-link-card:focus-visible {
+  outline-offset: -3px;
 }
 
 .chat-link-desc {
@@ -905,14 +935,22 @@
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .chat-link-host {
   font-size: 11.5px;
+  overflow-wrap: anywhere;
 }
 
 .chat-link-url {
   display: block;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 2px;
+  padding: 3px 1px;
+  border-radius: 3px;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
