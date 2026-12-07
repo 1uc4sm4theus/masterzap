@@ -4,11 +4,12 @@ import { renderLinkMessage } from './LinkPreview.js';
 const ICON_CLOSE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>';
 const ICON_PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="m8 5 11 7-11 7V5Z"/></svg>';
 
-const labels = { image: 'Mídias', video: 'Mídias', document: 'Documentos', link: 'Links' };
+const labels = { image: 'Mídias', video: 'Mídias', document: 'Documentos', link: 'Links', location: 'Localizações' };
 const tabs = [
   { id: 'media', label: 'Mídias', kinds: ['image', 'video'] },
   { id: 'document', label: 'Documentos', kinds: ['document'] },
   { id: 'link', label: 'Links', kinds: ['link'] },
+  { id: 'location', label: 'Localizações', kinds: ['location'] },
 ];
 
 const dateFormatter = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -47,7 +48,11 @@ function renderPreview(item) {
   } else {
     const status = document.createElement('span');
     status.className = 'media-tile-unavailable';
-    status.textContent = item.path ? 'Arquivo indisponível' : (item.type === 'link' ? 'Link compartilhado' : 'Mídia sem arquivo');
+    status.textContent = item.path
+      ? 'Arquivo indisponível'
+      : (item.type === 'link'
+        ? 'Link compartilhado'
+        : (item.type === 'location' ? 'Localização compartilhada' : 'Mídia sem arquivo'));
     frame.appendChild(status);
   }
   return frame;
@@ -183,7 +188,11 @@ function renderMessageList(content, items, tab, onOpenMessage, {
     return;
   }
 
-  const columns = ['Documento', 'Legenda', 'Enviado por'];
+  const columns = tab.id === 'location'
+    ? ['Localização', 'Endereço', 'Enviado por']
+    : (tab.id === 'link'
+      ? ['Link', 'Resumo', 'Enviado por']
+      : ['Documento', 'Legenda', 'Enviado por']);
   const header = document.createElement('div');
   header.className = 'media-record-header';
   for (const label of columns) {
@@ -210,11 +219,13 @@ function renderMessageList(content, items, tab, onOpenMessage, {
       const row = document.createElement('button');
       row.className = 'media-record-row';
       row.type = 'button';
-      row.setAttribute('aria-label', `${tab.label}: ${item.attachment || 'Documento'}`);
+      row.setAttribute('aria-label', `${tab.label}: ${item.locationName || item.attachment || 'Localização'}`);
 
       const title = document.createElement('span');
       title.className = 'media-record-title';
-      title.textContent = item.attachment || 'Documento';
+      title.textContent = tab.id === 'location'
+        ? (item.locationName || 'Localização')
+        : (item.attachment || 'Documento');
 
       const description = document.createElement('span');
       description.className = 'media-record-description';
@@ -226,6 +237,11 @@ function renderMessageList(content, items, tab, onOpenMessage, {
         description.textContent = documentContent
           .replace(/^\s*[—-]\s*/, '')
           .trim() || 'Sem legenda';
+      } else if (tab.id === 'location') {
+        description.textContent = item.locationAddress
+          || (item.latitude != null && item.longitude != null
+            ? `${item.latitude}, ${item.longitude}`
+            : item.content || 'Coordenadas ou local não informado');
       } else {
         description.textContent = item.linkDescription || item.linkHost || item.url || 'Sem legenda';
       }
@@ -276,7 +292,7 @@ export function renderMediaPanel({
     close.addEventListener('click', () => onClose?.());
     const title = document.createElement('div');
     const heading = document.createElement('h1');
-    heading.textContent = 'Mídias, links e documentos';
+    heading.textContent = 'Mídias, links, documentos e localizações';
     const subtitle = document.createElement('p');
     subtitle.textContent = conversation.contact || conversation.id;
     title.append(heading, subtitle);

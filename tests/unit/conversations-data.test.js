@@ -82,7 +82,7 @@ describe('conversations.json', () => {
   it('reports media tallies that are never negative', () => {
     for (const conv of conversations) {
       const media = conv.media_counts || {};
-      for (const key of ['images', 'videos', 'documents', 'links']) {
+      for (const key of ['images', 'videos', 'documents', 'links', 'locations']) {
         expect(media[key] ?? 0, `${conv.id}.${key}`).toBeGreaterThanOrEqual(0);
       }
     }
@@ -93,7 +93,7 @@ describe('media-messages.json', () => {
   it('indexes media messages with enough context to render and open them', () => {
     const conversationIds = new Set(conversations.map(conversation => conversation.id));
     for (const message of mediaMessages) {
-      expect(['image', 'video', 'document', 'link']).toContain(message.type);
+      expect(['image', 'video', 'document', 'link', 'location']).toContain(message.type);
       expect(conversationIds.has(message.conversation_id)).toBe(true);
       expect(message.message_id).toBe(message.id);
       expect(message.sender).toBeTruthy();
@@ -109,6 +109,17 @@ describe('media-messages.json', () => {
     }
     for (const conversation of conversations) {
       expect(conversation.media_counts.links, conversation.id).toBe(counts.get(conversation.id) || 0);
+    }
+  });
+
+  it('counts locations in the matching conversation metadata', () => {
+    const counts = new Map();
+    for (const message of mediaMessages) {
+      if (message.type !== 'location') continue;
+      counts.set(message.conversation_id, (counts.get(message.conversation_id) || 0) + 1);
+    }
+    for (const conversation of conversations) {
+      expect(conversation.media_counts.locations, conversation.id).toBe(counts.get(conversation.id) || 0);
     }
   });
 

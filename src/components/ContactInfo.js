@@ -224,7 +224,7 @@ export function showContactInfo(mainArea, conversation, { mediaCounts = {}, onCl
   actionsEl.className = 'contact-info-actions';
   actionsEl.appendChild(createActionItem(
     ICON_MEDIA,
-    'Mídias, links e documentos',
+    'Mídias, links, documentos e localizações',
     totalMedia.toLocaleString('pt-BR'),
     false,
     !onMedia,

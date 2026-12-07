@@ -15,6 +15,11 @@ test('media library lists document and link messages and opens their chats', asy
   await expect(documentRow).toBeVisible({ timeout: 180000 });
   await expect(documentRow.locator('.media-record-title')).not.toBeEmpty();
 
+  await page.locator('.media-tab[data-tab="location"]').click();
+  const locationRow = page.locator('.media-record-row').first();
+  await expect(locationRow).toBeVisible({ timeout: 180000 });
+  await expect(locationRow.locator('.media-record-title')).not.toBeEmpty();
+
   await page.locator('.media-tab[data-tab="link"]').click();
   const linkMessage = page.locator('.media-link-message').first();
   await expect(linkMessage).toBeVisible({ timeout: 180000 });
@@ -27,7 +32,7 @@ test('media library lists document and link messages and opens their chats', asy
   const contactInfo = page.locator('.contact-info-drawer');
   await expect(contactInfo).toBeVisible();
   await contactInfo.locator('.contact-info-action-item', {
-    hasText: 'Mídias, links e documentos',
+    hasText: 'Mídias, links, documentos e localizações',
   }).click();
   const contactMedia = page.locator('.media-panel--contact');
   await expect(contactMedia).toBeVisible();

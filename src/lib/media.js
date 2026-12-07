@@ -35,14 +35,26 @@ export function parseContacts(content) {
  */
 export function parseLocation(content) {
   const body = (content || '').replace(/^\[localização\]\s*/i, '');
-  const m = body.match(/Latitude:\s*(-?[\d.]+)\s*\/\s*Longitude:\s*(-?[\d.]+)\s*(?:—\s*)?([\s\S]*)$/i);
-  const rest = (m ? m[3] : body).trim();
-  const [place, ...address] = rest.split(/,\s*/);
+  let m = body.match(/Latitude:\s*(-?[\d.]+)\s*(?:\/|,|\n)\s*Longitude:\s*(-?[\d.]+)\s*(?:[—-]\s*|\n)?([\s\S]*)$/i);
+  if (!m) m = body.match(/(-?\d+(?:[.,]\d+)?)\s*,\s*(-?\d+(?:[.,]\d+)?)/);
+  let rest = m?.[3] ? m[3].trim() : (m ? body : body).trim();
+  if (m && m[3] == null) rest = body.replace(m[0], '').trim();
+  const lines = rest.split(/\n/).map(line => line.trim()).filter(Boolean);
+  let place = 'Localização';
+  let address = '';
+  if (lines.length > 1) {
+    place = lines[0];
+    address = lines.slice(1).join(', ');
+  } else if (rest) {
+    const [first, ...remaining] = rest.split(/,\s*/);
+    place = first || 'Localização';
+    address = remaining.join(', ');
+  }
   return {
     lat: m ? Number(m[1]) : null,
     lng: m ? Number(m[2]) : null,
     place: place || 'Localização',
-    address: address.join(', '),
+    address: address || '',
   };
 }
 

@@ -119,11 +119,155 @@ def media_type_for_message(msg):
         return "image"
     if kind == "video_view_once":
         return "video"
+    if is_location_message(msg):
+        return "location"
     if kind == "text" and (
         msg.get("urls") or re.search(r"https?://\S+", msg.get("content") or "")
     ):
         return "link"
     return kind if kind in MEDIA_TYPES else None
+
+
+def is_location_message(msg):
+    """Recognise an explicitly shared location without treating vague prose as one."""
+    kind = msg.get("type")
+    content = msg.get("content") or ""
+    urls = msg.get("urls") or []
+
+    if kind == "location":
+        return True
+    if msg.get("latitude") is not None or msg.get("longitude") is not None:
+        return True
+    if msg.get("location"):
+        return True
+    if re.search(r"(?i)\blat(?:itude)?\s*[:=]?\s*-?\d+(?:[.,]\d+)?\b", content):
+        if re.search(r"(?i)\bl(?:on|ong)(?:itude)?\s*[:=]?\s*-?\d+(?:[.,]\d+)?\b", content):
+            return True
+
+    candidates = list(urls if isinstance(urls, list) else [urls])
+    candidates += re.findall(r"https?://[^\s]+", content)
+    for url in candidates:
+        lowered = url.lower()
+        if (
+            "google.com/maps" in lowered
+            or "maps.google.com" in lowered
+            or "maps.app.goo.gl" in lowered
+            or "waze.com" in lowered
+        ):
+            return True
+
+    explicit_address = re.search(
+        r"(?i)\b(?:rua|avenida|av\.?|alameda|estrada|rodovia|travessa|praça|praca)\s+[^,\n]{2,}"
+        r"(?:,\s*\d{1,6}|n[º°]?\s*\d{1,6}|cep\s*\d{5}-?\d{3})",
+        content,
+    )
+    postal_code = re.search(r"(?i)\b\d{5}-\d{3}\b", content)
+    brazil_address_code = re.search(
+        r"(?i)\b(?:SHIS|SMDB|SMAS|SMHN|QI\s*\d+|CH(?:Á|A)CARA\s*\d+)\b",
+        content,
+    )
+    return bool(explicit_address or (postal_code and re.search(r"(?i)\b(?:rua|avenida|av\.?|alameda|endereço|endereco)\b", content)) or brazil_address_code)
+
+
+def location_fields(msg):
+    """Extract stable fields for the media-location index."""
+    content = msg.get("content") or ""
+    result = {}
+    location = msg.get("location")
+    if isinstance(location, dict):
+        result["latitude"] = location.get("latitude")
+        result["longitude"] = location.get("longitude")
+        result["locationName"] = location.get("place")
+        result["locationAddress"] = location.get("address")
+
+    if msg.get("latitude") is not None:
+        result["latitude"] = msg["latitude"]
+    if msg.get("longitude") is not None:
+        result["longitude"] = msg["longitude"]
+
+    coords = re.search(
+        r"(?i)Latitude:\s*(-?\d+(?:[.,]\d+)?)\s*(?:/|,|\n)\s*Longitude:\s*(-?\d+(?:[.,]\d+)?)",
+        content,
+    )
+    if coords:
+        result.setdefault("latitude", float(coords.group(1).replace(",", ".")))
+        result.setdefault("longitude", float(coords.group(2).replace(",", ".")))
+
+    structured = re.search(
+        r"(?is)Latitude:\s*-?\d+(?:[.,]\d+)?\s*(?:/|\n)\s*Longitude:\s*-?\d+(?:[.,]\d+)?"
+        r"(?:\s*[—\-]\s*|\n)(.+)$",
+        content,
+    )
+    if structured:
+        rest = structured.group(1).strip()
+        lines = [line.strip() for line in rest.splitlines() if line.strip()]
+        if lines:
+            if len(lines) == 1:
+                pieces = [piece.strip() for piece in lines[0].split(",", 1)]
+                result.setdefault("locationName", pieces[0])
+                if len(pieces) > 1:
+                    result.setdefault("locationAddress", pieces[1])
+            else:
+                result.setdefault("locationName", lines[0])
+                result.setdefault("locationAddress", "\n".join(lines[1:]) or None)
+
+    rest = content.strip()
+    if not result.get("locationName"):
+        lines = [line.strip() for line in rest.splitlines() if line.strip()]
+        if lines:
+            plain = "\n".join(lines)
+            address_marker = re.search(
+                r"(?i)(?:Endere(?:ç|c)o\s*:?\s*)((?:R\.?|Rua|Av\.?|Avenida|Alameda|Estrada|Rodovia|Praça|Praca)\b.*)",
+                plain,
+            )
+            street = re.search(
+                r"(?i)\b(?:R\.?|Rua|Av\.?|Avenida|Alameda|Estrada|Rodovia|Praça|Praca)\b.*",
+                plain,
+            )
+            shis = re.search(r"(?i)\b(?:SHIS|SMDB|SMAS|SMHN)\s+.+", plain)
+            if address_marker:
+                address = address_marker.group(1).strip()
+                prefix = plain[:address_marker.start()].strip(" \n-:")
+                result["locationName"] = prefix or address
+                result["locationAddress"] = address
+            elif street:
+                address = street.group(0).strip()
+                prefix = plain[:street.start()].strip(" \n-:")
+                result["locationName"] = prefix or address
+                result["locationAddress"] = address
+            elif shis:
+                address = shis.group(0).strip()
+                result["locationName"] = address
+                result["locationAddress"] = address
+            else:
+                result["locationName"] = lines[0][:100]
+                result["locationAddress"] = "\n".join(lines[1:]) or None
+
+    if not result.get("locationName"):
+        map_title = re.search(r"\[([^\]]+)\]", content)
+        if map_title:
+            result["locationName"] = map_title.group(1).strip()
+        elif re.match(r"(?i)^Location:", content):
+            result["locationName"] = "Localização compartilhada"
+        else:
+            first_line = next((line.strip() for line in content.splitlines() if line.strip()), "")
+            if len(first_line) <= 100:
+                result["locationName"] = first_line
+
+    urls = msg.get("urls") or []
+    candidates = list(urls if isinstance(urls, list) else [urls])
+    candidates += re.findall(r"https?://[^\s]+", content)
+    map_url = next((url for url in candidates if re.search(r"(?i)(google\.com/maps|maps\.google\.com|maps\.app\.goo\.gl|waze\.com)", url)), None)
+    if map_url:
+        result["mapUrl"] = map_url
+    elif result.get("latitude") is not None and result.get("longitude") is not None:
+        result["mapUrl"] = f"https://www.google.com/maps?q={result['latitude']},{result['longitude']}"
+
+    if result.get("latitude") is not None:
+        result["latitude"] = float(result["latitude"])
+    if result.get("longitude") is not None:
+        result["longitude"] = float(result["longitude"])
+    return result
 
 
 def write_json(path, data):
@@ -300,6 +444,8 @@ def split_conversation(conv_id, data, index):
             record["attachment"] = msg["attachment"]
         if msg.get("urls"):
             record["urls"] = msg["urls"]
+        if media_type == "location":
+            record.update(location_fields(msg))
         MEDIA_RECORDS.append(record)
 
     last_msg = next(
@@ -315,12 +461,13 @@ def split_conversation(conv_id, data, index):
         "owner": owner,
         "date_range": normalise_date_range(metadata["date_range"]),
         "total_messages": metadata["total_messages"],
-        # Drives the "Mídias, links e documentos" count in the contact drawer.
+        # Drives the media count shown in the contact drawer.
         "media_counts": {
             "images": type_counts["image"],
             "videos": type_counts["video"],
             "documents": type_counts["document"],
             "links": type_counts["link"],
+            "locations": type_counts["location"],
         },
         "last_message": {
             "content": last_msg["content"][:80],
@@ -344,7 +491,7 @@ def split_conversation(conv_id, data, index):
 REPORT_DOCUMENT = None
 CALLS = []
 MEDIA_RECORDS = []
-MEDIA_TYPES = {"image", "video", "document", "link"}
+MEDIA_TYPES = {"image", "video", "document", "link", "location"}
 
 
 def main():

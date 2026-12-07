@@ -48,7 +48,7 @@ describe('contact source section', () => {
     });
 
     const mediaButton = [...drawer.element.querySelectorAll('.contact-info-action-item')]
-      .find(button => button.textContent.includes('Mídias, links e documentos'));
+      .find(button => button.textContent.includes('Mídias, links, documentos e localizações'));
     expect(mediaButton.tagName).toBe('BUTTON');
     expect(mediaButton.textContent).toContain('10');
     mediaButton.click();

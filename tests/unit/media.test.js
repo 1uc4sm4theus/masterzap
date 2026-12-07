@@ -39,6 +39,25 @@ describe('locations', () => {
   it('opens on a map at the exact point', () => {
     expect(mapsUrl(loc)).toBe('https://www.google.com/maps?q=-22.781166076660156,-45.662689208984375');
   });
+
+  it('reads the exported WhatsApp line format', () => {
+    const exportLoc = parseLocation('Localização\nLatitude: -23.586833953857422\nLongitude: -46.68202209472656\nEdifício Pátio Victor Malzoni\nAv. Brig. Faria Lima, 3477, São Paulo, SP 04538-133');
+    expect(exportLoc).toEqual({
+      lat: -23.586833953857422,
+      lng: -46.68202209472656,
+      place: 'Edifício Pátio Victor Malzoni',
+      address: 'Av. Brig. Faria Lima, 3477, São Paulo, SP 04538-133',
+    });
+  });
+
+  it('reads a shared textual address without coordinates', () => {
+    expect(parseLocation('SHIS QI26 CH 07 Casa A')).toEqual({
+      lat: null,
+      lng: null,
+      place: 'SHIS QI26 CH 07 Casa A',
+      address: '',
+    });
+  });
 });
 
 describe('links', () => {

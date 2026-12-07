@@ -88,4 +88,43 @@ describe('global media panel', () => {
     expect(panel.querySelectorAll('.media-link-message')).toHaveLength(2);
     panel.remove();
   });
+
+  it('lists locations and opens their source message', async () => {
+    const onOpenMessage = vi.fn();
+    const onLoadItems = vi.fn().mockResolvedValue([
+      {
+        type: 'location',
+        locationName: 'Villa Ohana',
+        locationAddress: 'Lotissement Cricket Nº 7',
+        latitude: 17.901472,
+        longitude: -62.829723,
+        mapUrl: 'https://www.google.com/maps?q=17.901472,-62.829723',
+        conversation_id: 'martha-graeff',
+        message_id: 43252,
+        conversation_name: 'Martha Graeff',
+        sender: 'DV',
+        owner: 'DV',
+        date: '2025-01-30',
+        timestamp: '2025-01-30T12:43:10',
+      },
+    ]);
+    const panel = renderMediaPanel({ onLoadItems, onOpenMessage });
+    document.body.appendChild(panel);
+
+    panel.querySelector('[data-tab="location"]').click();
+
+    const row = await vi.waitFor(() => {
+      const result = panel.querySelector('.media-record-row');
+      expect(result).not.toBeNull();
+      return result;
+    });
+    expect(onLoadItems).toHaveBeenCalledWith('location');
+    expect(row.textContent).toContain('Villa Ohana');
+    expect(row.textContent).toContain('Lotissement Cricket Nº 7');
+    expect(row.textContent).toContain('Você');
+
+    row.click();
+    expect(onOpenMessage).toHaveBeenCalledWith('martha-graeff', 43252);
+    panel.remove();
+  });
 });

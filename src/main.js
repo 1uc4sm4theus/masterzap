@@ -168,7 +168,7 @@ async function init() {
   };
   // Per-conversation media tallies come from conversations.json (built by
   // scripts/split_data.py); this is only the fallback for older data.
-  const MEDIA_COUNTS = { images: 0, videos: 0, documents: 0, links: 0 };
+  const MEDIA_COUNTS = { images: 0, videos: 0, documents: 0, links: 0, locations: 0 };
 
   const readConversations = loadReadConversations();
   const favoriteMessages = loadFavoriteMessages();
