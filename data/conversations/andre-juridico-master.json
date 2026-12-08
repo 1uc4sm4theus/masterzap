@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "participants": [
+      "DV",
+      "André (jurídico do Master)"
+    ],
+    "saved_as": null,
+    "phone": null,
+    "date_range": {
+      "start": "2024-08-26",
+      "end": "2024-08-27"
+    },
+    "total_messages": 3,
+    "source": "Captura de tela reconstruída pelo UOL a partir de mensagens do celular de Daniel Vorcaro, apreendido pela PF",
+    "note": "Trechos de captura anexada pelo usuário — a conversa completa não é pública. A captura traz apenas mensagens de André; nenhuma resposta de DV aparece. O contato aparece como 'André (jurídico do Master)', rótulo mantido como na fonte (sem sobrenome). Horários só em HH:MM (segundos não exibidos; preenchidos com :00, time_precision='minuto'). Texto transcrito como aparece, com quebras de linha (\\n) preservadas. Nomes citados no texto: Catende (processo), Dalide, Luiz, Ângelo e Félix."
+  },
+  "messages": [
+    {
+      "id": 1,
+      "timestamp": "2024-08-26T13:23:00-03:00",
+      "date": "2024-08-26",
+      "time": "13:23:00",
+      "time_precision": "minuto (13h23)",
+      "sender": "André (jurídico do Master)",
+      "content": "Bonitão;\nMais um passo importante no processo da Catende.\nO próximo será emitir o precatório, o recurso pendente foi extinto - já lhe mando a decisão que saiu na quinta.\nO processo está voando agora.\nDalide assumiu e está nos ajudando",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_cite": "Captura de tela anexada pelo usuário — reconstrução do UOL a partir de mensagens do celular de Daniel Vorcaro, apreendido pela PF"
+    },
+    {
+      "id": 2,
+      "timestamp": "2024-08-26T14:15:00-03:00",
+      "date": "2024-08-26",
+      "time": "14:15:00",
+      "time_precision": "minuto (14h15)",
+      "sender": "André (jurídico do Master)",
+      "content": "Autorizar o pagamento dos honorários dela.\nLuiz está ciente. Avisei a ele.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_cite": "Captura de tela anexada pelo usuário — reconstrução do UOL a partir de mensagens do celular de Daniel Vorcaro, apreendido pela PF"
+    },
+    {
+      "id": 3,
+      "timestamp": "2024-08-27T15:51:00-03:00",
+      "date": "2024-08-27",
+      "time": "15:51:00",
+      "time_precision": "minuto (15h51)",
+      "sender": "André (jurídico do Master)",
+      "content": "Bonitão;\nLibera o pagamento de Dalide!\nO processo está voando! Ela vai expedir o precatório da Catende, acredite.\nJá falei com Ângelo, Félix e o próprio Luiz.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_cite": "Captura de tela anexada pelo usuário — reconstrução do UOL a partir de mensagens do celular de Daniel Vorcaro, apreendido pela PF"
+    }
+  ],
+  "index": {
+    "dates": [
+      {
+        "date": "2024-08-26",
+        "message_count": 2,
+        "first_message_id": 1,
+        "last_message_id": 2
+      },
+      {
+        "date": "2024-08-27",
+        "message_count": 1,
+        "first_message_id": 3,
+        "last_message_id": 3
+      }
+    ]
+  }
+}
