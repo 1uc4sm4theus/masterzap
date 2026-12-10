@@ -11,7 +11,7 @@
       "start": "2024-01-31",
       "end": "2025-11-12"
     },
-    "total_messages": 116,
+    "total_messages": 119,
     "source": "IPJ-A nº 3298613/2026 — NADIP/DFIN/CGRC/DICOR/PF",
     "source_detail": {
       "kind": "police-report",
@@ -727,19 +727,35 @@
       "timestamp_unknown": true
     },
     {
-      "id": 93,
-      "timestamp": null,
+      "id": 117,
+      "timestamp": "2025-02-16T18:43:29",
       "date": "2025-02-16",
-      "time": null,
+      "time": "18:43:29",
+      "sender": "DV",
+      "content": "Tenho gratidao de verdade por tudo irmao",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_cite": "IPJ-A nº 3298613/2026 — Figura 5 (print do laudo; página a confirmar)",
+      "read_status": "lida (indicador de leitura visível no print)"
+    },
+    {
+      "id": 93,
+      "timestamp": "2025-02-16T18:44:11",
+      "date": "2025-02-16",
+      "time": "18:44:11",
       "sender": "Ciro Soares",
-      "content": "[transcrição parcial do áudio — só os trechos citados pela newsletter, na ordem em que aparecem] O André Mendonça fez uma homenagem pra mim do caralho no aniversário. O Kassio, o Gonet, puta merda, enfim, foi bacana. […] O André quer te receber. Acho que eu dei uma balançada nele naquele assunto. […] O André Mendonça disse que quer te receber junto comigo, me pediu até pra levar o Otto. Ele sabe, soube da situação do Banco Central toda. Eu contei. Ele já sabia que o Cezinha, Cezinha já tinha falado com ele. […] Se quiser, eu passo no banco, a gente conversa.",
+      "content": "[transcrição do áudio] Dani, conte comigo para tudo cara, eu sei do momento que você está passando, estou brincando realmente, mas senti realmente, não vou mentir para você. Marcelo até falou \"eu falei com o Daniel Vorcaro e tal\", senti falta realmente porque é uma pessoa que eu gosto. O senador deu um show lá, cantou, rapaz perguntou de você, falou de você, foi bom pra caralho. Mas estamos juntos, deixa eu te falar, quando você puder me ligue com calma, para a gente trocar umas ideias que eu tenho com alguns assuntos acumulados com você. Porra, o André Mendonça fez uma homenagem para mim do caralho no aniversário, o Kassio, o Gonet, puta merda. Enfim, foi bacana, o André quer te receber, acho que eu dei uma balançada nele naquele assunto. Eu estou indo para Brasília amanhã com o Otto, vamos... Eu vou para Brasília e depois vou para São Paulo porque terça-feira eu vou me internar lá no Sírio, mas vou ver se você tiver algum tempo liberado amanhã em São Paulo para a gente conversar meia hora, só para ajeitar, porque o André Mendonça disse que quer te receber junto comigo, me pediu até para levar o Otto. Ele soube da situação do Banco Central toda, eu contei, ele já sabia que o Cezinha tinha falado com ele, enfim. Vamos marcar, se você tiver um tempinho amanhã, eu vou a Brasília com o Otto rápido, pra uma reunião, ele fica e eu vou para São Paulo. Se tiver 5 horas da tarde, 5 ou 6 horas da tarde, se quiser eu passo do banco e a gente conversa, se você puder.",
       "type": "audio",
       "is_edited": false,
       "attachment": null,
       "urls": [],
-      "source_cite": "Noites Húngaras, 02/09/2026",
+      "source_cite": "IPJ-A nº 3298613/2026 — Figura 5 (print do laudo; página a confirmar)",
       "duration": "01:39",
-      "timestamp_unknown": true
+      "source_detail_note": "Legenda do laudo: \"CIRO SOARES reforça a DANIEL VORCARO que o Ministro ANDRÉ MENDONÇA gostaria de recebê-lo junto com CIRO SOARES.\" Timestamp do print: 2025-02-16 18:44:11 -03:00.",
+      "transcription_note": "Transcrição integral conforme o laudo; substitui a versão parcial (só trechos citados) da newsletter Noites Húngaras, 02/09/2026, que omitiu o trecho inicial e o final.",
+      "also_published_by": "Noites Húngaras, 02/09/2026 (trechos)"
     },
     {
       "id": 94,
@@ -795,19 +811,46 @@
       "source_cite": "print 3 · Noites Húngaras, 02/09/2026"
     },
     {
-      "id": 98,
-      "timestamp": null,
+      "id": 118,
+      "timestamp": "2025-02-19T15:45:30",
       "date": "2025-02-19",
-      "time": null,
+      "time": "15:45:30",
       "sender": "Ciro Soares",
-      "content": "[transcrição do áudio] Ô, Dani, deixa eu te falar aqui, pede ao Bruno Bianco chegar aqui quatro e meia, pode ser? Que aí a gente faz uma apresentação aqui. Ou quatro e vinte",
+      "content": "Dani",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_cite": "IPJ-A nº 3298613/2026 — print de 19/02/2025 (laudo; página/figura a confirmar)"
+    },
+    {
+      "id": 119,
+      "timestamp": "2025-02-19T15:46:05",
+      "date": "2025-02-19",
+      "time": "15:46:05",
+      "sender": "Ciro Soares",
+      "content": "Pode falar?",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_cite": "IPJ-A nº 3298613/2026 — print de 19/02/2025 (laudo; página/figura a confirmar)"
+    },
+    {
+      "id": 98,
+      "timestamp": "2025-02-19T15:59:48",
+      "date": "2025-02-19",
+      "time": "15:59:48",
+      "sender": "Ciro Soares",
+      "content": "[transcrição do áudio] O Dani, deixa eu te falar aqui, pede ao Bruno Bianco chegar aqui quatro e meia, pode ser? Que aí faz uma apresentação aqui. Ou quatro e vinte, alguma coisa assim.",
       "type": "audio",
       "is_edited": false,
       "attachment": null,
       "urls": [],
-      "source_cite": "Noites Húngaras, 02/09/2026 (áudio publicado na matéria)",
+      "source_cite": "IPJ-A nº 3298613/2026 — print de 19/02/2025 (laudo; página/figura a confirmar)",
       "duration": "00:13",
-      "timestamp_unknown": true
+      "transcription_note": "Texto conforme o laudo. Na imagem a caixa de transcrição está cortada na borda (\"te fa…\", \"quatro…\", \"apresentag…\"); essas palavras foram completadas a partir da versão da newsletter Noites Húngaras. Variante da newsletter: \"Ô, Dani… Que aí a gente faz uma apresentação aqui. Ou quatro e vinte\".",
+      "also_published_by": "Noites Húngaras, 02/09/2026 (áudio publicado na matéria)"
     },
     {
       "id": 11,
@@ -1685,9 +1728,9 @@
       },
       {
         "date": "2025-02-16",
-        "message_count": 10,
+        "message_count": 11,
         "first_message_id": 84,
-        "last_message_id": 93
+        "last_message_id": 117
       },
       {
         "date": "2025-02-17",
@@ -1697,9 +1740,9 @@
       },
       {
         "date": "2025-02-19",
-        "message_count": 1,
+        "message_count": 3,
         "first_message_id": 98,
-        "last_message_id": 98
+        "last_message_id": 119
       },
       {
         "date": "2025-03-15",

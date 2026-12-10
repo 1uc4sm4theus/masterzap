@@ -7,17 +7,160 @@
     "saved_as": null,
     "phone": "5511999824806",
     "date_range": {
-      "start": "2024-03-28",
+      "start": "2024-03-27",
       "end": "2024-04-04"
     },
-    "total_messages": 20,
+    "total_messages": 29,
     "sources": [
       "IPJ-A nº 3298613/2026 — NADIP/DFIN/CGRC/DICOR/PF",
       "Informação de Polícia Judiciária nº 576/2026 — SAPJ/CINQ/DICOR/PF, item 4.4 ('Dos diálogos com o contato Marcio Conjur'), Figura 8 ('Marcio Conjur menciona André Mendonça')"
     ],
-    "note": "Trechos citados em relatórios policiais — a conversa completa não consta dos documentos. Os ids 9 e 10 (30/03/2024) vêm da Figura 8 da Informação de Polícia Judiciária nº 576/2026; os demais vêm do IPJ-A nº 3298613/2026. No print da Figura 8, o sobrenome e o telefone do contato estão tarjados; o telefone deste arquivo vem do outro relatório e não pôde ser confirmado no print novo. Os ids 9 e 10 mostram hora com segundos e fuso -03:00. A mensagem do id 9 está marcada como 'Encaminhada' no print (forwarded: true): o autor original não aparece. O relatório apresenta o trecho como menção a 'André Mendonça', mas o print não identifica o autor do texto encaminhado."
+    "note": "Trechos citados em relatórios policiais — a conversa completa não consta dos documentos. Os ids 9 e 10 (30/03/2024) vêm da Figura 8 da Informação de Polícia Judiciária nº 576/2026; os ids 21 a 29 (27 e 28/03/2024) vêm de dois prints de relatório policial, cuja origem exata (documento, página e figura) está a confirmar; os demais vêm do IPJ-A nº 3298613/2026. No print da Figura 8, o sobrenome e o telefone do contato estão tarjados. O rótulo do remetente no print de 28/03/2024 exibe 'Marcio Conjur (5511999824806)', número que coincide com o telefone deste arquivo. Os ids 9, 10 e 21 a 29 mostram hora com segundos e fuso -03:00. A mensagem do id 9 está marcada como 'Encaminhada' no print (forwarded: true): o autor original não aparece. O relatório apresenta o trecho como menção a 'André Mendonça', mas o print não identifica o autor do texto encaminhado. Nos prints de 27 e 28/03/2024, as mensagens à direita (balões verdes e o balão azul de chamada) foram atribuídas a DV e as à esquerda a Marcio Conjur. O topo do print de 28/03 tem um timestamp cortado e ilegível, de mensagem anterior à de 12:01:38, que não foi transcrita. Anexos (id 23 e 24) aparecem só como ícone e nome de arquivo; o conteúdo não consta dos prints."
   },
   "messages": [
+    {
+      "id": 21,
+      "timestamp": "2024-03-27T10:12:27-03:00",
+      "date": "2024-03-27",
+      "time": "10:12:27",
+      "sender": "Marcio Conjur",
+      "content": "Mister Master! Bom dia!\nDiga lá!",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_cite": "Relatório policial (print; origem e página/figura a confirmar)"
+    },
+    {
+      "id": 22,
+      "timestamp": "2024-03-27T17:41:01-03:00",
+      "date": "2024-03-27",
+      "time": "17:41:01",
+      "sender": "DV",
+      "content": "Opa tudo bem!",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_cite": "Relatório policial (print; origem e página/figura a confirmar)"
+    },
+    {
+      "id": 23,
+      "timestamp": "2024-03-27T21:04:04-03:00",
+      "date": "2024-03-27",
+      "time": "21:04:04",
+      "sender": "DV",
+      "content": "Programação Londres.docx",
+      "type": "document",
+      "is_edited": false,
+      "attachment": {
+        "name": "Programação Londres.docx",
+        "content_available": false
+      },
+      "urls": [],
+      "forwarded": true,
+      "quoted": null,
+      "source_cite": "Relatório policial (print; origem e página/figura a confirmar)"
+    },
+    {
+      "id": 24,
+      "timestamp": "2024-03-27T21:04:52-03:00",
+      "date": "2024-03-27",
+      "time": "21:04:52",
+      "sender": "DV",
+      "content": "Londres Institucional 0001",
+      "type": "document",
+      "is_edited": false,
+      "attachment": {
+        "name": "Londres Institucional 0001",
+        "content_available": false
+      },
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_cite": "Relatório policial (print; origem e página/figura a confirmar)",
+      "notes": "Anexo; o print mostra apenas o nome 'Londres Institucional 0001', sem extensão visível."
+    },
+    {
+      "id": 25,
+      "timestamp": "2024-03-27T21:05:03-03:00",
+      "date": "2024-03-27",
+      "time": "21:05:03",
+      "sender": "DV",
+      "content": "Chamada de voz perdida",
+      "type": "call",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_cite": "Relatório policial (print; origem e página/figura a confirmar)",
+      "notes": "Balão azul alinhado à direita (lado de DV); chamada de voz perdida."
+    },
+    {
+      "id": 26,
+      "timestamp": "2024-03-28T12:01:38-03:00",
+      "date": "2024-03-28",
+      "time": "12:01:38",
+      "sender": "Marcio Conjur",
+      "content": "Professor, boas tardes",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_cite": "Relatório policial (print; origem e página/figura a confirmar)"
+    },
+    {
+      "id": 27,
+      "timestamp": "2024-03-28T12:01:58-03:00",
+      "date": "2024-03-28",
+      "time": "12:01:58",
+      "sender": "Marcio Conjur",
+      "content": "Segue nosso plano de voo e proposta de trabalho",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_cite": "Relatório policial (print; origem e página/figura a confirmar)"
+    },
+    {
+      "id": 28,
+      "timestamp": "2024-03-28T12:02:00-03:00",
+      "date": "2024-03-28",
+      "time": "12:02:00",
+      "sender": "Marcio Conjur",
+      "content": "Caro, nosso plano de voo é o que se segue. Ficaremos encarregados das seguintes tarefas:\n\n— Tratar com cada ministros palestrantes horários da ida e volta, bem como hospedagem dos convidados.\n\n— Produção da agenda do evento (entrevistas prévias para antecipar a temática e as abordagens).\n\n— Gravação e edição de entrevistas rápidas com os 25 participantes do Fórum — com logomarca dos promotores e do patrocinador do evento.\n\n— Difusão das entrevistas pelo YouTube, Google, Linkedin e Instagram para o público-alvo do patrocinador.\n\n— Produção de textos sobre o evento.\n\nEm resumo, conduziremos os convites (abrimos a porta e as moças arrematam), anteciparemos a pauta para notícias (discretas, claro); faremos os vídeos; difundiremos as entrevistas e consolidaremos reportagem do que se tratou no Fórum.\n\nPor esses itens o valor dos serviços é de 350 mil reais, fora passagens/hotel para 3 pessoas (eu mesmo, cinegrafista e produtora). Contrataremos em Londres pessoal de apoio para entrevistas.\n\nO que lhe parece?",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_cite": "Relatório policial (print; origem e página/figura a confirmar)"
+    },
+    {
+      "id": 29,
+      "timestamp": "2024-03-28T12:07:15-03:00",
+      "date": "2024-03-28",
+      "time": "12:07:15",
+      "sender": "DV",
+      "content": "Pra mim esta ok!",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_cite": "Relatório policial (print; origem e página/figura a confirmar)"
+    },
     {
       "id": 1,
       "timestamp": "2024-03-28T12:07:18",
@@ -347,10 +490,16 @@
   "index": {
     "dates": [
       {
+        "date": "2024-03-27",
+        "message_count": 5,
+        "first_message_id": 21,
+        "last_message_id": 25
+      },
+      {
         "date": "2024-03-28",
-        "message_count": 8,
+        "message_count": 12,
         "first_message_id": 1,
-        "last_message_id": 8
+        "last_message_id": 29
       },
       {
         "date": "2024-03-30",

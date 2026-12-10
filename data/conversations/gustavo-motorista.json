@@ -5,11 +5,11 @@
     "phone": "5511942328664",
     "date_range": {
       "start": "2023-12-21",
-      "end": "2025-02-28"
+      "end": "2025-03-14"
     },
-    "total_messages": 19,
+    "total_messages": 25,
     "source": "IPJ-A nº 3298613/2026 — NADIP/DFIN/CGRC/DICOR/PF",
-    "note": "Trechos citados no relatório policial — a conversa completa não consta do documento. Mensagens 1 a 6 (2023-12-21) vêm do texto fornecido, com página e figura do relatório. Mensagens 7 a 19 (2025-02-28) foram transcritas de uma imagem de baixa resolução com 2 painéis; o painel direito repete as mensagens 13 a 17 do esquerdo e foi deduplicado. Mensagens à direita atribuídas a DV, à esquerda a Gustavo Motorista. O sobrenome e o telefone estão ocultos por tarja cinza no cabeçalho da imagem. Os horários de 2025 estão no fuso -03:00."
+    "note": "Trechos citados no relatório policial — a conversa completa não consta do documento. Mensagens 1 a 6 (2023-12-21) vêm do texto fornecido, com página e figura do relatório. Mensagens 7 a 19 (2025-02-28) foram transcritas de uma imagem de baixa resolução com 2 painéis; o painel direito repete as mensagens 13 a 17 do esquerdo e foi deduplicado. Mensagens à direita atribuídas a DV, à esquerda a Gustavo Motorista. O sobrenome e o telefone estão ocultos por tarja cinza no cabeçalho da imagem. Os horários de 2025 estão no fuso -03:00. Mensagens 20 a 25 (2025-03-14) foram transcritas de um print do laudo (página e figura a confirmar), com timestamps legíveis no próprio print (-03:00); a mensagem 20 é encaminhada e as marcas de leitura estão visíveis nas mensagens de DV."
   },
   "messages": [
     {"id": 1, "timestamp": "2023-12-21T08:16:44", "date": "2023-12-21", "time": "08:16:44", "sender": "DV", "content": "Descendo", "type": "text", "is_edited": false, "attachment": null, "urls": [], "source_page": 20, "source_figure": 15},
@@ -31,12 +31,20 @@
     {"id": 16, "timestamp": "2025-02-28T14:40:07-03:00", "date": "2025-02-28", "time": "14:40:07", "time_confidence": "média", "sender": "DV", "content": "Fusion preto", "type": "text", "attachment": null},
     {"id": 17, "timestamp": "2025-02-28T14:42:06-03:00", "date": "2025-02-28", "time": "14:42:06", "time_confidence": "média", "sender": "Gustavo Motorista", "content": "Ok", "type": "text", "attachment": null},
     {"id": 18, "timestamp": "2025-02-28T14:42:36-03:00", "date": "2025-02-28", "time": "14:42:36", "time_confidence": "média", "sender": "DV", "content": "Pega carro e recebe eles", "type": "text", "attachment": null},
-    {"id": 19, "timestamp": "2025-02-28T14:43:19-03:00", "date": "2025-02-28", "time": "14:43:19", "time_confidence": "média", "sender": "Gustavo Motorista", "content": "Ok, estamos aqui no terreo", "type": "text", "attachment": null}
+    {"id": 19, "timestamp": "2025-02-28T14:43:19-03:00", "date": "2025-02-28", "time": "14:43:19", "time_confidence": "média", "sender": "Gustavo Motorista", "content": "Ok, estamos aqui no terreo", "type": "text", "attachment": null},
+
+    {"id": 20, "timestamp": "2025-03-14T16:30:03-03:00", "date": "2025-03-14", "time": "16:30:03", "sender": "DV", "content": "Alameda Santos 647 andar 16º", "type": "text", "is_edited": false, "attachment": null, "urls": [], "forwarded": true, "source_cite": "IPJ-A nº 3298613/2026 — print do laudo (página/figura a confirmar)"},
+    {"id": 21, "timestamp": "2025-03-14T16:30:06-03:00", "date": "2025-03-14", "time": "16:30:06", "sender": "DV", "content": "Descendo", "type": "text", "is_edited": false, "attachment": null, "urls": [], "source_cite": "IPJ-A nº 3298613/2026 — print do laudo (página/figura a confirmar)"},
+    {"id": 22, "timestamp": "2025-03-14T16:30:21-03:00", "date": "2025-03-14", "time": "16:30:21", "sender": "DV", "content": "Vamos nesse endereço", "type": "text", "is_edited": false, "attachment": null, "urls": [], "source_cite": "IPJ-A nº 3298613/2026 — print do laudo (página/figura a confirmar)"},
+    {"id": 23, "timestamp": "2025-03-14T16:30:33-03:00", "date": "2025-03-14", "time": "16:30:33", "sender": "Gustavo Motorista", "content": "Ok dr", "type": "text", "is_edited": false, "attachment": null, "urls": [], "source_cite": "IPJ-A nº 3298613/2026 — print do laudo (página/figura a confirmar)"},
+    {"id": 24, "timestamp": "2025-03-14T18:40:10-03:00", "date": "2025-03-14", "time": "18:40:10", "sender": "DV", "content": "Saindo", "type": "text", "is_edited": false, "attachment": null, "urls": [], "source_cite": "IPJ-A nº 3298613/2026 — print do laudo (página/figura a confirmar)"},
+    {"id": 25, "timestamp": "2025-03-14T18:40:42-03:00", "date": "2025-03-14", "time": "18:40:42", "sender": "Gustavo Motorista", "content": "Ok dr", "type": "text", "is_edited": false, "attachment": null, "urls": [], "source_cite": "IPJ-A nº 3298613/2026 — print do laudo (página/figura a confirmar)"}
   ],
   "index": {
     "dates": [
       {"date": "2023-12-21", "message_count": 6, "first_message_id": 1, "last_message_id": 6},
-      {"date": "2025-02-28", "message_count": 13, "first_message_id": 7, "last_message_id": 19}
+      {"date": "2025-02-28", "message_count": 13, "first_message_id": 7, "last_message_id": 19},
+      {"date": "2025-03-14", "message_count": 6, "first_message_id": 20, "last_message_id": 25}
     ]
   }
 }
