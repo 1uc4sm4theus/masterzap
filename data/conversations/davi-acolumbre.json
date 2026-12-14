@@ -7,16 +7,31 @@
     "saved_as": null,
     "phone": null,
     "date_range": {
-      "start": "2025-02-01",
+      "start": "2023-10-16",
       "end": "2025-03-30"
     },
-    "total_messages": 10,
-    "source": "VEJA, 24–25/09/2026; Poder360 e CNN Brasil, 25/09/2026",
-    "note": "Trechos informados pelo usuário, atribuídos a Daniel Vorcaro e Davi Alcolumbre Presidente. Datas e horários conforme a transcrição fornecida; segundos preenchidos com :00 quando a fonte informa apenas o minuto."
+    "total_messages": 11,
+    "source": "VEJA, 24–25/09/2026; Poder360 e CNN Brasil, 25/09/2026; reportagem de 14/12/2026 (mensagem de 16/10/2023)",
+    "note": "Trechos informados pelo usuário, atribuídos a Daniel Vorcaro e Davi Alcolumbre Presidente. Datas e horários conforme a transcrição fornecida; segundos preenchidos com :00 quando a fonte informa apenas o minuto. A mensagem de 16/10/2023 vem da reportagem de 14/12/2026 e informa só a data (horário 00:00:00 é preenchimento; time_precision = date). IDs renumerados em ordem cronológica."
   },
   "messages": [
     {
       "id": 1,
+      "timestamp": "2023-10-16T00:00:00",
+      "date": "2023-10-16",
+      "time": "00:00:00",
+      "time_precision": "date",
+      "sender": "DV",
+      "content": "Me avisem a hora que chegam. Vao cedo. Traje todo preto pra festa",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_ref": "reportagem de 14/12/2026 (mesma notícia), item 3 'Daniel Vorcaro → Davi Alcolumbre'",
+      "notes": "Reportagem informa apenas a data (16/10/2023), sem horário; 00:00:00 é preenchimento."
+    },
+    {
+      "id": 2,
       "timestamp": "2025-02-01T15:25:00",
       "date": "2025-02-01",
       "time": "15:25:00",
@@ -28,7 +43,7 @@
       "urls": []
     },
     {
-      "id": 2,
+      "id": 3,
       "timestamp": "2025-02-02T14:09:00",
       "date": "2025-02-02",
       "time": "14:09:00",
@@ -40,7 +55,7 @@
       "urls": []
     },
     {
-      "id": 3,
+      "id": 4,
       "timestamp": "2025-02-02T14:09:00",
       "date": "2025-02-02",
       "time": "14:09:00",
@@ -52,7 +67,7 @@
       "urls": []
     },
     {
-      "id": 4,
+      "id": 5,
       "timestamp": "2025-02-02T14:09:00",
       "date": "2025-02-02",
       "time": "14:09:00",
@@ -64,7 +79,7 @@
       "urls": []
     },
     {
-      "id": 5,
+      "id": 6,
       "timestamp": "2025-02-02T14:09:00",
       "date": "2025-02-02",
       "time": "14:09:00",
@@ -76,7 +91,7 @@
       "urls": []
     },
     {
-      "id": 6,
+      "id": 7,
       "timestamp": "2025-03-30T17:52:00",
       "date": "2025-03-30",
       "time": "17:52:00",
@@ -88,7 +103,7 @@
       "urls": []
     },
     {
-      "id": 7,
+      "id": 8,
       "timestamp": "2025-03-30T17:52:00",
       "date": "2025-03-30",
       "time": "17:52:00",
@@ -100,7 +115,7 @@
       "urls": []
     },
     {
-      "id": 8,
+      "id": 9,
       "timestamp": "2025-03-30T17:52:00",
       "date": "2025-03-30",
       "time": "17:52:00",
@@ -112,7 +127,7 @@
       "urls": []
     },
     {
-      "id": 9,
+      "id": 10,
       "timestamp": "2025-03-30T17:52:00",
       "date": "2025-03-30",
       "time": "17:52:00",
@@ -124,7 +139,7 @@
       "urls": []
     },
     {
-      "id": 10,
+      "id": 11,
       "timestamp": "2025-03-30T17:52:00",
       "date": "2025-03-30",
       "time": "17:52:00",
@@ -139,22 +154,28 @@
   "index": {
     "dates": [
       {
-        "date": "2025-02-01",
+        "date": "2023-10-16",
         "message_count": 1,
         "first_message_id": 1,
         "last_message_id": 1
       },
       {
+        "date": "2025-02-01",
+        "message_count": 1,
+        "first_message_id": 2,
+        "last_message_id": 2
+      },
+      {
         "date": "2025-02-02",
         "message_count": 4,
-        "first_message_id": 2,
-        "last_message_id": 5
+        "first_message_id": 3,
+        "last_message_id": 6
       },
       {
         "date": "2025-03-30",
         "message_count": 5,
-        "first_message_id": 6,
-        "last_message_id": 10
+        "first_message_id": 7,
+        "last_message_id": 11
       }
     ]
   }
