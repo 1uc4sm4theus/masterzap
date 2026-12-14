@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "participants": [
+      "DV",
+      "Rodrigo Pacheco"
+    ],
+    "phone": null,
+    "date_range": {
+      "start": "2024-04-17",
+      "end": "2025-09-02"
+    },
+    "total_messages": 4,
+    "source": "Reportagem do UOL publicada em 2026-12-14: https://noticias.uol.com.br/colunas/cezar-feitoza/2026/12/14/vorcaro-combinou-com-moraes-e-encontro-com-rodrigo-e-davi-a-1-mes-da-prisao.htm",
+    "note": "Dados extraídos de reportagem, não de perícia ou capturas de tela. Contém apenas os 4 registros individualizados (2 mensagens de WhatsApp enviadas por DV, Daniel Vorcaro, e 2 ligações de voz registradas como originadas por Rodrigo Pacheco), não a totalidade das 62 interações e 19 ligações reportadas pela UOL entre 2024-04-17 e 2025-11-14. O conteúdo das ligações não foi divulgado. Durações convertidas de segundos para mm:ss (58s = 00:58; 135s = 02:15). Horários não informados na fonte, por isso timestamp e time são null. Ids originais da fonte (VP-001 a VP-004) citados em notes.",
+    "visible_date_headers_without_messages": []
+  },
+  "messages": [
+    {
+      "id": 1,
+      "timestamp": null,
+      "date": "2024-04-17",
+      "time": null,
+      "sender": "DV",
+      "content": "Convite para um drink informal mais tarde hoje.",
+      "type": "text",
+      "reply_to_id": null,
+      "is_forwarded": false,
+      "is_edited": false,
+      "attachment": null,
+      "reaction": null,
+      "urls": [],
+      "source": "Reportagem UOL 14/12/2026",
+      "verified": false,
+      "notes": "Id original VP-001. WhatsApp. Enviada por DV para Rodrigo Pacheco. Trecho divulgado pela reportagem (não é o texto literal completo).",
+      "source_page": null,
+      "source_figure": null,
+      "view_once": false
+    },
+    {
+      "id": 2,
+      "timestamp": null,
+      "date": "2025-09-02",
+      "time": null,
+      "sender": "DV",
+      "content": "Opa tudo bem? Quando puder falar rapidamente me avisa pra eu te chamar? Abs",
+      "type": "text",
+      "reply_to_id": null,
+      "is_forwarded": false,
+      "is_edited": false,
+      "attachment": null,
+      "reaction": null,
+      "urls": [],
+      "source": "Reportagem UOL 14/12/2026",
+      "verified": false,
+      "notes": "Id original VP-002. WhatsApp. Enviada por DV para Rodrigo Pacheco. Texto divulgado pela reportagem.",
+      "source_page": null,
+      "source_figure": null,
+      "view_once": false
+    },
+    {
+      "id": 3,
+      "timestamp": null,
+      "date": "2025-09-02",
+      "time": null,
+      "sender": "Rodrigo Pacheco",
+      "content": "Chamada de voz\nDuração: 00:58",
+      "type": "call",
+      "reply_to_id": null,
+      "is_forwarded": false,
+      "is_edited": false,
+      "attachment": null,
+      "reaction": null,
+      "urls": [],
+      "source": "Reportagem UOL 14/12/2026",
+      "verified": false,
+      "notes": "Id original VP-003. Duração: 58 segundos. Registro de chamada originada por Rodrigo Pacheco para DV, conforme a reportagem; conteúdo não divulgado.",
+      "source_page": null,
+      "source_figure": null,
+      "view_once": false
+    },
+    {
+      "id": 4,
+      "timestamp": null,
+      "date": "2025-09-02",
+      "time": null,
+      "sender": "Rodrigo Pacheco",
+      "content": "Chamada de voz\nDuração: 02:15",
+      "type": "call",
+      "reply_to_id": null,
+      "is_forwarded": false,
+      "is_edited": false,
+      "attachment": null,
+      "reaction": null,
+      "urls": [],
+      "source": "Reportagem UOL 14/12/2026",
+      "verified": false,
+      "notes": "Id original VP-004. Duração: 135 segundos. Registro de chamada originada por Rodrigo Pacheco para DV, conforme a reportagem; conteúdo não divulgado.",
+      "source_page": null,
+      "source_figure": null,
+      "view_once": false
+    }
+  ],
+  "index": {
+    "dates": [
+      {
+        "date": "2024-04-17",
+        "message_count": 1,
+        "first_message_id": 1,
+        "last_message_id": 1
+      },
+      {
+        "date": "2025-09-02",
+        "message_count": 3,
+        "first_message_id": 2,
+        "last_message_id": 4
+      }
+    ]
+  }
+}
