@@ -8,11 +8,11 @@
     "phone": null,
     "date_range": {
       "start": "2024-08-26",
-      "end": "2024-08-27"
+      "end": "2024-09-16"
     },
-    "total_messages": 3,
-    "source": "Captura de tela reconstruída pelo UOL a partir de mensagens do celular de Daniel Vorcaro, apreendido pela PF",
-    "note": "Trechos de captura anexada pelo usuário — a conversa completa não é pública. A captura traz apenas mensagens de André; nenhuma resposta de DV aparece. O contato aparece como 'André (jurídico do Master)', rótulo mantido como na fonte (sem sobrenome). Horários só em HH:MM (segundos não exibidos; preenchidos com :00, time_precision='minuto'). Texto transcrito como aparece, com quebras de linha (\\n) preservadas. Nomes citados no texto: Catende (processo), Dalide, Luiz, Ângelo e Félix."
+    "total_messages": 6,
+    "source": "Captura de tela reconstruída pelo UOL a partir de mensagens do celular de Daniel Vorcaro, apreendido pela PF (ids 1 a 3); print de relatório policial, com documento, página e figura a confirmar (ids 4 a 6)",
+    "note": "Trechos de captura anexada pelo usuário — a conversa completa não é pública. A captura traz apenas mensagens de André; nenhuma resposta de DV aparece (o mesmo vale para o print de 16/09/2024). O contato aparece como 'André (jurídico do Master)', rótulo mantido como na fonte (sem sobrenome). Mensagens 1 a 3: horários só em HH:MM (segundos não exibidos; preenchidos com :00, time_precision='minuto'). Texto transcrito como aparece, com quebras de linha (\\n) preservadas. Nomes citados no texto: Catende (processo), Dalide, Luiz, Ângelo e Félix. Mensagens 4 a 6 (16/09/2024): vêm de um print de relatório policial; o cabeçalho do print mostra o contato como 'Andre Banco Master' (sobrenome/telefone tarjados), registrado em sender_label_in_print. A identificação com o contato 'André (jurídico do Master)' das mensagens 1 a 3 é presumida pela continuidade do arquivo e deve ser confirmada. Horários com segundos, fuso -03:00. As três mensagens são encaminhadas e o autor original não aparece. A mensagem 4 é uma imagem exibida só como ícone. Nomes citados na mensagem 5: Destilaria Alcídia S.A. (grafada 'ALCIDIA' no print), ARE 1.327.995/DF, Tema 826/STF, e os ministros Edson Fachin, Dias Toffoli, André Mendonça, Gilmar Mendes e Nunes Marques."
   },
   "messages": [
     {
@@ -56,6 +56,55 @@
       "attachment": null,
       "urls": [],
       "source_cite": "Captura de tela anexada pelo usuário — reconstrução do UOL a partir de mensagens do celular de Daniel Vorcaro, apreendido pela PF"
+    },
+    {
+      "id": 4,
+      "timestamp": "2024-09-16T15:31:12-03:00",
+      "date": "2024-09-16",
+      "time": "15:31:12",
+      "time_precision": "segundo",
+      "sender": "André (jurídico do Master)",
+      "sender_label_in_print": "Andre Banco Master",
+      "content": "[imagem — foto encaminhada; só o ícone de imagem aparece no print, sem o conteúdo]",
+      "type": "image",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": true,
+      "source_cite": "Print de relatório policial (documento, página e figura a confirmar)"
+    },
+    {
+      "id": 5,
+      "timestamp": "2024-09-16T15:31:12-03:00",
+      "date": "2024-09-16",
+      "time": "15:31:12",
+      "time_precision": "segundo",
+      "sender": "André (jurídico do Master)",
+      "sender_label_in_print": "Andre Banco Master",
+      "content": "Resumo do ARE 1.327.995/DF - DESTILARIA ALCIDIA S.A.\n\nA UNIÃO interpôs recurso, Recurso Extraordinário, contra decisão do STJ que manteve o julgamento do TRF1. Ocorre que, o TRF1 deu ganho de causa à usina ALCIDIA, declarando ser desnecessário efetuar (nova) perícia para apurar os valores indenizatórios, tendo em vista que a UNIÃO alega ser necessário, em obediência ao Tema 826/STF.\nO RE da UNIÃO teve seu pleito negativo, sendo movido em seguida Agravo Regimental. Levado o recurso a julgamento, o Min. Edson Fachin votou pela negativa de provimento, que foi acompanhado pelo Min. Dias Toffoli. O Min. André Mendonça divergiu do relator (Min. Edson Fachin), que foi acompanhado pelo Min. Gilmar Mendes.\nPor fim, o Min. Nunes Marques que tinha se declarado impedido, informou que o fez por equívoco, estando apto a votar.\nPortanto, apenas está faltando o voto do Min. Nunes Marques.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": true,
+      "source_cite": "Print de relatório policial (documento, página e figura a confirmar)",
+      "notes": "Mensagem encaminhada; autor original não identificado no print. O balão e o ícone de imagem anterior (id 4) têm o mesmo horário, 15:31:12."
+    },
+    {
+      "id": 6,
+      "timestamp": "2024-09-16T15:31:13-03:00",
+      "date": "2024-09-16",
+      "time": "15:31:13",
+      "time_precision": "segundo",
+      "sender": "André (jurídico do Master)",
+      "sender_label_in_print": "Andre Banco Master",
+      "content": "É importante ! Serve de paradigma para nossos casos.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": true,
+      "source_cite": "Print de relatório policial (documento, página e figura a confirmar)"
     }
   ],
   "index": {
@@ -71,6 +120,12 @@
         "message_count": 1,
         "first_message_id": 3,
         "last_message_id": 3
+      },
+      {
+        "date": "2024-09-16",
+        "message_count": 3,
+        "first_message_id": 4,
+        "last_message_id": 6
       }
     ]
   }

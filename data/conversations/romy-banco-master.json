@@ -8,11 +8,11 @@
     "phone": "5511914794467",
     "date_range": {
       "start": "2023-12-22",
-      "end": "2025-06-27"
+      "end": "2025-07-15"
     },
-    "total_messages": 32,
-    "source": "IPJ-A nº 3298613/2026 — NADIP/DFIN/CGRC/DICOR/PF + Representação da PF — RioPrevidência e Cláudio Castro (Pet 15.497), publicada pelo Poder360 em 13/09/2026 (Arkanto/VorcaZap)",
-    "note": "Trechos citados em documentos da PF — a conversa completa não é pública. Mensagens de 15/03/2024 vêm do laudo IPJ-A nº 3298613/2026 (source_page/source_figure); as demais (22/12/2023 a 27/06/2025) vêm da representação da PF sobre o RioPrevidência e Cláudio Castro (Pet 15.497), publicada pelo Poder360 em 13/09/2026 (source_cite; also_in = outra página do mesmo documento que reproduz o trecho). Horários com fuso -03:00. IDs renumerados em ordem cronológica."
+    "total_messages": 40,
+    "source": "IPJ-A nº 3298613/2026 — NADIP/DFIN/CGRC/DICOR/PF + Representação da PF — RioPrevidência e Cláudio Castro (Pet 15.497), publicada pelo Poder360 em 13/09/2026 (Arkanto/VorcaZap) + capturas de tela 'Reconstrução a partir de mensagens do celular de Daniel Vorcaro, apreendido pela PF e obtido pelo UOL' (13/02/2025 a 15/07/2025)",
+    "note": "Trechos citados em documentos da PF — a conversa completa não é pública. Mensagens de 15/03/2024 vêm do laudo IPJ-A nº 3298613/2026 (source_page/source_figure); as demais de 22/12/2023 a 27/06/2025 vêm da representação da PF sobre o RioPrevidência e Cláudio Castro (Pet 15.497), publicada pelo Poder360 em 13/09/2026 (source_cite; also_in = outra página do mesmo documento que reproduz o trecho). Horários com fuso -03:00. Mensagens de 13/02/2025, 09/06/2025, 16/06/2025, 17/06/2025 e 15/07/2025 vêm de capturas de tela do UOL (source_ref): horários apenas em HH:MM (segundos preenchidos com :00, time_precision = minute), sem fuso explícito; rótulo 'Romy (tesouraria do Master)' normalizado para 'Romy Banco Master' e 'Daniel Vorcaro' para 'DV'. Citações (quoted) refletem as respostas com citação visíveis nas capturas. IDs renumerados em ordem cronológica."
   },
   "messages": [
     {
@@ -74,8 +74,8 @@
       "is_edited": false,
       "attachment": null,
       "urls": [],
-      "source_cite": "PF, representação RioPrevidência, p. 45",
       "quoted": "Pode fazer",
+      "source_cite": "PF, representação RioPrevidência, p. 45",
       "also_in": [
         "PF, representação RioPrevidência, p. 109"
       ]
@@ -365,6 +365,120 @@
     },
     {
       "id": 26,
+      "timestamp": "2025-02-13T16:20:00",
+      "date": "2025-02-13",
+      "time": "16:20:00",
+      "time_precision": "minute",
+      "sender": "Romy Banco Master",
+      "content": "Temos uma contas a pagar para a Nanook Participações S/A de 12mm - ref. captação RPPS",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 27,
+      "timestamp": "2025-02-13T16:39:00",
+      "date": "2025-02-13",
+      "time": "16:39:00",
+      "time_precision": "minute",
+      "sender": "DV",
+      "content": "Ok",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 28,
+      "timestamp": "2025-06-09T11:18:00",
+      "date": "2025-06-09",
+      "time": "11:18:00",
+      "time_precision": "minute",
+      "sender": "Romy Banco Master",
+      "content": "Temos uma nota do Contas a Pagar para a Nanook Participações de 11,6mm ref. acordo de parceria comercial RPPS. Augusto pediu o pagto. Posso liberar?",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 29,
+      "timestamp": "2025-06-16T10:46:00",
+      "date": "2025-06-16",
+      "time": "10:46:00",
+      "time_precision": "minute",
+      "sender": "Romy Banco Master",
+      "content": "Temos pendente de contas a pagar: 8,1mm Nanook Participações",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 30,
+      "timestamp": "2025-06-16T16:16:00",
+      "date": "2025-06-16",
+      "time": "16:16:00",
+      "time_precision": "minute",
+      "sender": "Romy Banco Master",
+      "content": "posso liberar essa nota? Augusto solicitou o pagto",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "quoted": "Temos pendente de contas a pagar: 8,1mm Nanook Participações",
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 31,
+      "timestamp": "2025-06-17T15:58:00",
+      "date": "2025-06-17",
+      "time": "15:58:00",
+      "time_precision": "minute",
+      "sender": "Romy Banco Master",
+      "content": "posso pagar essa nota da Nanook?",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "quoted": "Temos pendente de contas a pagar: 8,1mm Nanook Participações",
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 32,
+      "timestamp": "2025-06-17T16:28:00",
+      "date": "2025-06-17",
+      "time": "16:28:00",
+      "time_precision": "minute",
+      "sender": "DV",
+      "content": "Ok",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 33,
       "timestamp": "2025-06-27T16:41:57-03:00",
       "date": "2025-06-27",
       "time": "16:41:57",
@@ -377,7 +491,7 @@
       "source_cite": "PF, representação RioPrevidência, p. 74"
     },
     {
-      "id": 27,
+      "id": 34,
       "timestamp": "2025-06-27T16:42:21-03:00",
       "date": "2025-06-27",
       "time": "16:42:21",
@@ -390,7 +504,7 @@
       "source_cite": "PF, representação RioPrevidência, p. 74"
     },
     {
-      "id": 28,
+      "id": 35,
       "timestamp": "2025-06-27T16:43:03-03:00",
       "date": "2025-06-27",
       "time": "16:43:03",
@@ -403,7 +517,7 @@
       "source_cite": "PF, representação RioPrevidência, p. 74"
     },
     {
-      "id": 29,
+      "id": 36,
       "timestamp": "2025-06-27T16:43:41-03:00",
       "date": "2025-06-27",
       "time": "16:43:41",
@@ -416,7 +530,7 @@
       "source_cite": "PF, representação RioPrevidência, p. 74"
     },
     {
-      "id": 30,
+      "id": 37,
       "timestamp": "2025-06-27T16:45:01-03:00",
       "date": "2025-06-27",
       "time": "16:45:01",
@@ -429,7 +543,7 @@
       "source_cite": "PF, representação RioPrevidência, p. 74"
     },
     {
-      "id": 31,
+      "id": 38,
       "timestamp": "2025-06-27T16:45:19-03:00",
       "date": "2025-06-27",
       "time": "16:45:19",
@@ -442,7 +556,7 @@
       "source_cite": "PF, representação RioPrevidência, p. 74"
     },
     {
-      "id": 32,
+      "id": 39,
       "timestamp": "2025-06-27T16:45:37-03:00",
       "date": "2025-06-27",
       "time": "16:45:37",
@@ -453,6 +567,22 @@
       "attachment": null,
       "urls": [],
       "source_cite": "PF, representação RioPrevidência, p. 74"
+    },
+    {
+      "id": 40,
+      "timestamp": "2025-07-15T10:06:00",
+      "date": "2025-07-15",
+      "time": "10:06:00",
+      "time_precision": "minute",
+      "sender": "Romy Banco Master",
+      "content": "Tem um CP pra pagar para a Nanook Participações de 5mm que Felix pediu pra liberar a pedido do Augusto.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
     }
   ],
   "index": {
@@ -512,10 +642,40 @@
         "last_message_id": 25
       },
       {
+        "date": "2025-02-13",
+        "message_count": 2,
+        "first_message_id": 26,
+        "last_message_id": 27
+      },
+      {
+        "date": "2025-06-09",
+        "message_count": 1,
+        "first_message_id": 28,
+        "last_message_id": 28
+      },
+      {
+        "date": "2025-06-16",
+        "message_count": 2,
+        "first_message_id": 29,
+        "last_message_id": 30
+      },
+      {
+        "date": "2025-06-17",
+        "message_count": 2,
+        "first_message_id": 31,
+        "last_message_id": 32
+      },
+      {
         "date": "2025-06-27",
         "message_count": 7,
-        "first_message_id": 26,
-        "last_message_id": 32
+        "first_message_id": 33,
+        "last_message_id": 39
+      },
+      {
+        "date": "2025-07-15",
+        "message_count": 1,
+        "first_message_id": 40,
+        "last_message_id": 40
       }
     ]
   }

@@ -1,4 +1,3 @@
-
 {
   "metadata": {
     "participants": [
@@ -9,11 +8,11 @@
     "phone": null,
     "date_range": {
       "start": "2022-05-20",
-      "end": "2025-09-25"
+      "end": "2025-11-12"
     },
-    "total_messages": 19,
-    "source": "CNN Brasil — Gustavo Uribe: https://www.cnnbrasil.com.br/blogs/gustavo-uribe/politica/em-mensagem-doria-se-diz-preocupado-com-vorcaro-e-pede-conversa-reservada/ | UOL — reconstrução a partir de mensagens do celular de Daniel Vorcaro, apreendido pela PF | Poder360 (Instagram): capturas de mensagens de 08/01/2024 e 21/10/2024",
-    "note": "Mensagens de 2022 transcritas de capturas de tela da reconstrução publicada pelo UOL (celular de Daniel Vorcaro, apreendido pela PF). Mensagens de 2025 publicadas pela CNN Brasil; o horário de 14:15 foi informado para a mensagem de João Doria. Segundos não constam nas fontes (:00 por padrão). Corrigido date_range.end, que estava 2056-09-25 por erro de digitação. Mensagens de 2024 transcritas de capturas publicadas pelo Poder360 no Instagram (horários com segundos, fuso -03:00; trechos ocultados na imagem original); 'Vanos' na mensagem de 21/10/2024 está como no original."
+    "total_messages": 21,
+    "source": "CNN Brasil — Gustavo Uribe: https://www.cnnbrasil.com.br/blogs/gustavo-uribe/politica/em-mensagem-doria-se-diz-preocupado-com-vorcaro-e-pede-conversa-reservada/ | UOL — reconstrução a partir de mensagens do celular de Daniel Vorcaro, apreendido pela PF | Poder360 (Instagram): capturas de mensagens de 08/01/2024 e 21/10/2024 | Print de relatório policial (documento, página e figura a confirmar): mensagens de 11 e 12/11/2025",
+    "note": "Mensagens de 2022 transcritas de capturas de tela da reconstrução publicada pelo UOL (celular de Daniel Vorcaro, apreendido pela PF). Mensagens de 2025 publicadas pela CNN Brasil; o horário de 14:15 foi informado para a mensagem de João Doria. Segundos não constam nas fontes (:00 por padrão). Corrigido date_range.end, que estava 2056-09-25 por erro de digitação. Mensagens de 2024 transcritas de capturas publicadas pelo Poder360 no Instagram (horários com segundos, fuso -03:00; trechos ocultados na imagem original); 'Vanos' na mensagem de 21/10/2024 está como no original. Mensagens 20 e 21 (11 e 12/11/2025) transcritas de um print de relatório policial, com documento, página e figura ainda a confirmar; horários com segundos (-03:00) lidos diretamente do print. Ambas são legendas de fotos, que aparecem só como ícone de imagem. Os dois balões mostram as letras 'B R' em azul, transcritas como a bandeira do Brasil (🇧🇷). A seta vermelha ao lado do balão de 12/11/2025 indica uma anotação fora do recorte, não transcrita. O print traz o separador de data '2025-11-12' entre as duas mensagens."
   },
   "messages": [
     {
@@ -262,6 +261,40 @@
       "attachment": null,
       "urls": [],
       "source": "CNN Brasil — Gustavo Uribe"
+    },
+    {
+      "id": 20,
+      "timestamp": "2025-11-11T10:29:50",
+      "date": "2025-11-11",
+      "time": "10:29:50",
+      "sender": "João Doria",
+      "content": "Ao lado da combativa Senadora Eliziane Gama, também participando do Summit das Mulheres Líderes, em Brasília. Mais de 300 mulheres empreendedoras na vida pública e privada estão participando deste evento promovido pelo LIDE, na Capital Federal. 🇧🇷",
+      "type": "image",
+      "is_edited": false,
+      "attachment": {
+        "content_available": false,
+        "note": "foto exibida só como ícone de imagem no print"
+      },
+      "urls": [],
+      "source": "Print de relatório policial (documento, página e figura a confirmar)",
+      "notes": "O topo do print está cortado: o cabeçalho do remetente não aparece, e a mensagem foi atribuída a João Doria por estar alinhada à esquerda, no chat com ele. O texto é a legenda de uma imagem. As letras 'B R' em azul no fim do texto são a bandeira do Brasil (indicadores regionais), grafada 🇧🇷."
+    },
+    {
+      "id": 21,
+      "timestamp": "2025-11-12T08:12:34",
+      "date": "2025-11-12",
+      "time": "08:12:34",
+      "sender": "João Doria",
+      "content": "O LIDE vai realizar, no próximo dia 17 de novembro, segunda-feira, no Hotel W, em São Paulo, Almoço-Empresarial com o Ministro do STF, André Mendonça.\nO evento terá a presença de mais de 350 empresários. Prova do prestígio do Ministro André Mendonça.\nÉ o LIDE mais uma vez promovendo debates pelo diálogo e entendimento no País. 🇧🇷",
+      "type": "image",
+      "is_edited": false,
+      "attachment": {
+        "content_available": false,
+        "note": "foto exibida só como ícone de imagem no print"
+      },
+      "urls": [],
+      "source": "Print de relatório policial (documento, página e figura a confirmar)",
+      "notes": "Legenda de uma imagem. No print há uma seta vermelha à direita do balão, que aponta para uma anotação fora do recorte, não transcrita. As letras 'B R' em azul são a bandeira 🇧🇷."
     }
   ],
   "index": {
@@ -313,7 +346,19 @@
         "message_count": 2,
         "first_message_id": 18,
         "last_message_id": 19
+      },
+      {
+        "date": "2025-11-11",
+        "message_count": 1,
+        "first_message_id": 20,
+        "last_message_id": 20
+      },
+      {
+        "date": "2025-11-12",
+        "message_count": 1,
+        "first_message_id": 21,
+        "last_message_id": 21
       }
     ]
   }
-      }
+}

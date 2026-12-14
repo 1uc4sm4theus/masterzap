@@ -10,11 +10,11 @@
       "start": "2024-04-17",
       "end": "2024-04-17"
     },
-    "total_messages": 9,
+    "total_messages": 17,
     "sources": [
       "Capturas de tela do usuário — WhatsApp Chat - Marcus Vinicius Adv (17/04/2024)"
     ],
-    "note": "Conversa entre DV e contato salvo como 'Marcus Vinicius Adv'. Número redatado nas capturas. Todas as mensagens em 17/04/2024."
+    "note": "Conversa entre DV e contato salvo como 'Marcus Vinicius Adv'. Número redatado nas capturas. Todas as mensagens transcritas são de 17/04/2024. Mensagens 10 a 17 vêm da imagem 3, que repete as mensagens 1 a 9 e continua até a noite. O topo da imagem 3 mostra o fim de uma mensagem anterior com timestamp 2024-04-16 21:44:13 -03:00 (conteúdo cortado, não transcrito). A última mensagem (id 17) está cortada na borda inferior, sem horário legível. O cabeçalho do print grafa o contato como 'Marcus Vinicius Adv'; o rótulo 'Marcus Vinicius Adv' foi mantido como no print."
   },
   "messages": [
     {
@@ -155,15 +155,137 @@
       "forwarded": false,
       "quoted": null,
       "source_ref": "Captura de tela do usuário (imagem 2 — 17/04/2024)"
+    },
+    {
+      "id": 10,
+      "timestamp": "2024-04-17T15:44:04-03:00",
+      "date": "2024-04-17",
+      "time": "15:44:04",
+      "sender": "Marcus Vinicius Adv",
+      "content": "As 18 hs em\nSeu escritório",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (imagem 3 — 17/04/2024)"
+    },
+    {
+      "id": 11,
+      "timestamp": "2024-04-17T15:44:06-03:00",
+      "date": "2024-04-17",
+      "time": "15:44:06",
+      "sender": "Marcus Vinicius Adv",
+      "content": "Combinado",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (imagem 3 — 17/04/2024)"
+    },
+    {
+      "id": 12,
+      "timestamp": "2024-04-17T16:42:54-03:00",
+      "date": "2024-04-17",
+      "time": "16:42:54",
+      "sender": "DV",
+      "content": "Opa",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (imagem 3 — 17/04/2024)"
+    },
+    {
+      "id": 13,
+      "timestamp": "2024-04-17T16:42:57-03:00",
+      "date": "2024-04-17",
+      "time": "16:42:57",
+      "sender": "DV",
+      "content": "Ja me liberei",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (imagem 3 — 17/04/2024)"
+    },
+    {
+      "id": 14,
+      "timestamp": "2024-04-17T16:43:09-03:00",
+      "date": "2024-04-17",
+      "time": "16:43:09",
+      "sender": "DV",
+      "content": "Se quiser vir 17 ou quando liberar",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (imagem 3 — 17/04/2024)"
+    },
+    {
+      "id": 15,
+      "timestamp": "2024-04-17T16:43:30-03:00",
+      "date": "2024-04-17",
+      "time": "16:43:30",
+      "sender": "DV",
+      "content": "SHIS QI 26 CHÁCARA 7 CASA A",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (imagem 3 — 17/04/2024)"
+    },
+    {
+      "id": 16,
+      "timestamp": "2024-04-17T16:46:35-03:00",
+      "date": "2024-04-17",
+      "time": "16:46:35",
+      "sender": "Marcus Vinicius Adv",
+      "content": "Indo",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (imagem 3 — 17/04/2024)"
+    },
+    {
+      "id": 17,
+      "timestamp": null,
+      "date": "2024-04-17",
+      "time": null,
+      "sender": "Marcus Vinicius Adv",
+      "content": "Estou na porta",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (imagem 3 — 17/04/2024)",
+      "notes": "Balão cortado na borda inferior do print: o horário não aparece e o texto está parcialmente visível; transcrição por leitura do trecho visível. Posição após o id 16 pela ordem no print.",
+      "timestamp_unknown": true
     }
   ],
   "index": {
     "dates": [
       {
         "date": "2024-04-17",
-        "message_count": 9,
+        "message_count": 17,
         "first_message_id": 1,
-        "last_message_id": 9
+        "last_message_id": 17
       }
     ]
   }

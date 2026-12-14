@@ -7,10 +7,10 @@
     "saved_as": null,
     "phone": "5511994881612",
     "date_range": {
-      "start": "2024-12-13",
+      "start": "2024-07-18",
       "end": "2025-10-01"
     },
-    "total_messages": 24,
+    "total_messages": 32,
     "source": "IPJ-A nº 3298613/2026 — NADIP/DFIN/CGRC/DICOR/PF",
     "sources": [
       {
@@ -27,13 +27,148 @@
           "2024-12-13"
         ],
         "note": "Horários apenas em HH:MM (segundos não exibidos; preenchidos com :00). Ordem preservada conforme a captura. Nomes na captura: 'Alberto Félix' e 'Daniel Vorcaro', normalizados para os rótulos já usados no arquivo."
+      },
+      {
+        "ref": "Captura de tela — 'Alberto Felix (tesouraria do Master) — conversa com Daniel Vorcaro' — 'Reconstrução a partir de mensagens do celular de Daniel Vorcaro, apreendido pela PF e obtido pelo UOL.'",
+        "covers": [
+          "2024-07-18"
+        ],
+        "note": "Horários apenas em HH:MM (segundos preenchidos com :00; time_precision = minute). Ordem preservada conforme a captura. Rótulos 'Alberto Felix (tesouraria do Master)' e 'Daniel Vorcaro' normalizados para 'Alberto Felix' e 'DV'. A primeira mensagem (12:50) tem três linhas na mesma bolha."
       }
     ],
-    "note": "Trechos citados em fontes distintas — a conversa completa não consta dos documentos."
+    "note": "Trechos citados em fontes distintas — a conversa completa não consta dos documentos. IDs renumerados em ordem cronológica."
   },
   "messages": [
     {
       "id": 1,
+      "timestamp": "2024-07-18T12:50:00",
+      "date": "2024-07-18",
+      "time": "12:50:00",
+      "time_precision": "minute",
+      "sender": "Alberto Felix",
+      "content": "Amapa prev, aquela comissão da consultoria do ricardo/raphael, sera de 0,5%?\nDeu 8,9mm\nJa pediram para pagar",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 2,
+      "timestamp": "2024-07-18T12:51:00",
+      "date": "2024-07-18",
+      "time": "12:51:00",
+      "time_precision": "minute",
+      "sender": "DV",
+      "content": "0,5?",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 3,
+      "timestamp": "2024-07-18T12:51:00",
+      "date": "2024-07-18",
+      "time": "12:51:00",
+      "time_precision": "minute",
+      "sender": "Alberto Felix",
+      "content": "0,5% a.a",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 4,
+      "timestamp": "2024-07-18T15:56:00",
+      "date": "2024-07-18",
+      "time": "15:56:00",
+      "time_precision": "minute",
+      "sender": "Alberto Felix",
+      "content": "Paga hj?",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 5,
+      "timestamp": "2024-07-18T15:56:00",
+      "date": "2024-07-18",
+      "time": "15:56:00",
+      "time_precision": "minute",
+      "sender": "Alberto Felix",
+      "content": "Se tiver ok, ja pago",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 6,
+      "timestamp": "2024-07-18T15:57:00",
+      "date": "2024-07-18",
+      "time": "15:57:00",
+      "time_precision": "minute",
+      "sender": "Alberto Felix",
+      "content": "To so batendo pra ver se esta p % acordado",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 7,
+      "timestamp": "2024-07-18T15:57:00",
+      "date": "2024-07-18",
+      "time": "15:57:00",
+      "time_precision": "minute",
+      "sender": "Alberto Felix",
+      "content": "Depois tem 10% que ai vamos pagar tb",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 8,
+      "timestamp": "2024-07-18T15:57:00",
+      "date": "2024-07-18",
+      "time": "15:57:00",
+      "time_precision": "minute",
+      "sender": "Alberto Felix",
+      "content": "Seria esse da consultoria + 10%",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_page": null,
+      "source_figure": null,
+      "source_ref": "captura UOL (reconstrução)"
+    },
+    {
+      "id": 9,
       "timestamp": "2024-12-13T14:27:00",
       "date": "2024-12-13",
       "time": "14:27:00",
@@ -49,7 +184,7 @@
       "source_ref": "captura UOL (reconstrução)"
     },
     {
-      "id": 2,
+      "id": 10,
       "timestamp": "2024-12-13T14:30:00",
       "date": "2024-12-13",
       "time": "14:30:00",
@@ -65,7 +200,7 @@
       "source_ref": "captura UOL (reconstrução)"
     },
     {
-      "id": 3,
+      "id": 11,
       "timestamp": "2024-12-13T14:30:00",
       "date": "2024-12-13",
       "time": "14:30:00",
@@ -81,7 +216,7 @@
       "source_ref": "captura UOL (reconstrução)"
     },
     {
-      "id": 4,
+      "id": 12,
       "timestamp": "2024-12-13T14:32:00",
       "date": "2024-12-13",
       "time": "14:32:00",
@@ -97,7 +232,7 @@
       "source_ref": "captura UOL (reconstrução)"
     },
     {
-      "id": 5,
+      "id": 13,
       "timestamp": "2024-12-13T14:32:00",
       "date": "2024-12-13",
       "time": "14:32:00",
@@ -113,7 +248,7 @@
       "source_ref": "captura UOL (reconstrução)"
     },
     {
-      "id": 6,
+      "id": 14,
       "timestamp": "2024-12-13T16:14:00",
       "date": "2024-12-13",
       "time": "16:14:00",
@@ -129,7 +264,7 @@
       "source_ref": "captura UOL (reconstrução)"
     },
     {
-      "id": 7,
+      "id": 15,
       "timestamp": "2024-12-13T16:15:00",
       "date": "2024-12-13",
       "time": "16:15:00",
@@ -145,7 +280,7 @@
       "source_ref": "captura UOL (reconstrução)"
     },
     {
-      "id": 8,
+      "id": 16,
       "timestamp": "2024-12-13T16:15:00",
       "date": "2024-12-13",
       "time": "16:15:00",
@@ -161,7 +296,7 @@
       "source_ref": "captura UOL (reconstrução)"
     },
     {
-      "id": 9,
+      "id": 17,
       "timestamp": "2024-12-13T17:11:00",
       "date": "2024-12-13",
       "time": "17:11:00",
@@ -177,7 +312,7 @@
       "source_ref": "captura UOL (reconstrução)"
     },
     {
-      "id": 10,
+      "id": 18,
       "timestamp": "2024-12-13T17:11:00",
       "date": "2024-12-13",
       "time": "17:11:00",
@@ -193,7 +328,7 @@
       "source_ref": "captura UOL (reconstrução)"
     },
     {
-      "id": 11,
+      "id": 19,
       "timestamp": "2025-07-14T16:49:05",
       "date": "2025-07-14",
       "time": "16:49:05",
@@ -207,7 +342,7 @@
       "source_figure": 155
     },
     {
-      "id": 12,
+      "id": 20,
       "timestamp": "2025-07-14T16:49:16",
       "date": "2025-07-14",
       "time": "16:49:16",
@@ -221,7 +356,7 @@
       "source_figure": 155
     },
     {
-      "id": 13,
+      "id": 21,
       "timestamp": "2025-07-14T16:50:09",
       "date": "2025-07-14",
       "time": "16:50:09",
@@ -235,7 +370,7 @@
       "source_figure": 155
     },
     {
-      "id": 14,
+      "id": 22,
       "timestamp": "2025-07-14T16:51:19",
       "date": "2025-07-14",
       "time": "16:51:19",
@@ -250,7 +385,7 @@
       "source_figure": 155
     },
     {
-      "id": 15,
+      "id": 23,
       "timestamp": "2025-07-14T16:54:41",
       "date": "2025-07-14",
       "time": "16:54:41",
@@ -264,7 +399,7 @@
       "source_figure": 155
     },
     {
-      "id": 16,
+      "id": 24,
       "timestamp": "2025-07-14T16:54:50",
       "date": "2025-07-14",
       "time": "16:54:50",
@@ -278,7 +413,7 @@
       "source_figure": 155
     },
     {
-      "id": 17,
+      "id": 25,
       "timestamp": "2025-07-14T16:54:52",
       "date": "2025-07-14",
       "time": "16:54:52",
@@ -292,7 +427,7 @@
       "source_figure": 155
     },
     {
-      "id": 18,
+      "id": 26,
       "timestamp": "2025-10-01T21:01:03",
       "date": "2025-10-01",
       "time": "21:01:03",
@@ -306,7 +441,7 @@
       "source_figure": 156
     },
     {
-      "id": 19,
+      "id": 27,
       "timestamp": "2025-10-01T21:35:19",
       "date": "2025-10-01",
       "time": "21:35:19",
@@ -320,7 +455,7 @@
       "source_figure": 156
     },
     {
-      "id": 20,
+      "id": 28,
       "timestamp": "2025-10-01T21:42:23",
       "date": "2025-10-01",
       "time": "21:42:23",
@@ -334,7 +469,7 @@
       "source_figure": 156
     },
     {
-      "id": 21,
+      "id": 29,
       "timestamp": "2025-10-01T21:42:25",
       "date": "2025-10-01",
       "time": "21:42:25",
@@ -348,7 +483,7 @@
       "source_figure": 156
     },
     {
-      "id": 22,
+      "id": 30,
       "timestamp": "2025-10-01T21:42:46",
       "date": "2025-10-01",
       "time": "21:42:46",
@@ -362,7 +497,7 @@
       "source_figure": 156
     },
     {
-      "id": 23,
+      "id": 31,
       "timestamp": "2025-10-01T21:44:41",
       "date": "2025-10-01",
       "time": "21:44:41",
@@ -376,7 +511,7 @@
       "source_figure": 156
     },
     {
-      "id": 24,
+      "id": 32,
       "timestamp": "2025-10-01T21:46:48",
       "date": "2025-10-01",
       "time": "21:46:48",
@@ -393,22 +528,28 @@
   "index": {
     "dates": [
       {
+        "date": "2024-07-18",
+        "message_count": 8,
+        "first_message_id": 1,
+        "last_message_id": 8
+      },
+      {
         "date": "2024-12-13",
         "message_count": 10,
-        "first_message_id": 1,
-        "last_message_id": 10
+        "first_message_id": 9,
+        "last_message_id": 18
       },
       {
         "date": "2025-07-14",
         "message_count": 7,
-        "first_message_id": 11,
-        "last_message_id": 17
+        "first_message_id": 19,
+        "last_message_id": 25
       },
       {
         "date": "2025-10-01",
         "message_count": 7,
-        "first_message_id": 18,
-        "last_message_id": 24
+        "first_message_id": 26,
+        "last_message_id": 32
       }
     ]
   }

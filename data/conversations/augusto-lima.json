@@ -10,11 +10,60 @@
       "start": "2024-10-01",
       "end": "2025-04-16"
     },
-    "total_messages": 43,
+    "total_messages": 46,
     "source": "Mensagens extraídas pela PF do celular de Vorcaro, conforme reportagens da imprensa (CNN Brasil via Brasil 247; FOCO MT; Veja), trecho fornecido pelo usuário e Arkanto/VorcaZap (representação da PF — RioPrevidência e Cláudio Castro, Pet 15.497, via Poder360, 13/09/2026). Não são transcrições integrais.",
-    "note": "Registro parcial reconstruído de relatos jornalísticos, de captura de tela fornecida pelo usuário e do export do Arkanto/VorcaZap (prints da extração reproduzidos na representação da PF sobre o RioPrevidência e Cláudio Castro, Pet 15.497, publicada pelo Poder360 em 13/09/2026). Mensagens de 01 e 02/10/2024 e de 16/04/2025 vêm do Arkanto (horários exatos, fuso -03:00; cada uma cita página do documento em source_ref). Mensagens de 17/12/2024 e fev/2025: data aproximada, sem horário. Mensagens de 03/04/2025: horários exatos conforme a captura; grafia da mensagem 'materia' preservada como no print. Na captura, o contato aparece como 'Augusto Ebal'; mantido como 'Augusto Lima' nos participantes. A chamada de 03/04/2025 vem de relato da imprensa (~6 min após o link), mas a captura mostra só uma chamada perdida às 08:16:58, sem rótulo de quem ligou; por isso está sem horário. Mensagens 'Está queimado…' (fev/2025): trecho mantido como publicado pela Veja, incluindo 'par a' e '(sic)'. Mensagens do Arkanto marcadas como 'forwarded' são as exibidas como encaminhadas nos prints. Trechos citados em documentos da PF — a conversa completa não é pública."
+    "note": "Registro parcial reconstruído de relatos jornalísticos, de captura de tela fornecida pelo usuário e do export do Arkanto/VorcaZap (prints da extração reproduzidos na representação da PF sobre o RioPrevidência e Cláudio Castro, Pet 15.497, publicada pelo Poder360 em 13/09/2026). Mensagens de 01 e 02/10/2024 e de 16/04/2025 vêm do Arkanto (horários exatos, fuso -03:00; cada uma cita página do documento em source_ref). Mensagens de 17/12/2024 e fev/2025: data aproximada, sem horário. Mensagens de 03/04/2025: horários exatos conforme a captura; grafia da mensagem 'materia' preservada como no print. Na captura, o contato aparece como 'Augusto Ebal'; mantido como 'Augusto Lima' nos participantes. A chamada de 03/04/2025 vem de relato da imprensa (~6 min após o link), mas a captura mostra só uma chamada perdida às 08:16:58, sem rótulo de quem ligou; por isso está sem horário. Mensagens 'Está queimado…' (fev/2025): trecho mantido como publicado pela Veja, incluindo 'par a' e '(sic)'. Mensagens do Arkanto marcadas como 'forwarded' são as exibidas como encaminhadas nos prints. Trechos citados em documentos da PF — a conversa completa não é pública. Mensagens 44 a 46 (01/10/2024, 16:59:54 a 17:23:39) foram transcritas de um print do relatório da PF cujo documento, página e figura ainda estão a confirmar; horários legíveis no print (-03:00), exceto os segundos da mensagem 45, lidos com confiança média. Acima da mensagem 44 o print mostra o fim de um balão azul de chamada de voz ('Duração: 02:3…/02:5…', horário cortado e ilegível), que não foi transcrito. A mensagem 44 é encaminhada e o autor original não aparece."
   },
   "messages": [
+    {
+      "id": 44,
+      "timestamp": "2024-10-01T16:59:54-03:00",
+      "date": "2024-10-01",
+      "date_precision": "exact",
+      "time": "16:59:54",
+      "sender": "DV",
+      "content": "Boa tarde.\n\nSegue resultado do julgamento do ARE 1327995, de interesse das usinas, que discute a aplicabilidade do Tema 826:\n\nA Segunda Turma do STF, por maioria, negou provimento ao Agravo da União.\nA tese vencedora foi a de que o Tema 826 não se aplica aos processos em fase de execução, devendo ser observada a perícia realizada na fase de conhecimento.\n\nO placar ficou 3x2 (os Ministros Nunes Marques, Edson Fachin e Dias Toffoli negaram provimento ao ARE da União. Foram vencidos os Ministros Gilmar Mendes e André Mendonça)",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_ref": "Print do relatório da PF (documento, página e figura a confirmar)",
+      "is_forwarded": true,
+      "notes": "Mensagem encaminhada (marcada como 'Encaminhada' no print); autor original não identificado. No print, a linha 'Segue resultado do julgamento do ARE 1327995, de interesse das usinas, que discute a aplicabilidade do Tema 826:' aparece em negrito."
+    },
+    {
+      "id": 45,
+      "timestamp": "2024-10-01T17:01:02-03:00",
+      "date": "2024-10-01",
+      "date_precision": "exact",
+      "time": "17:01:02",
+      "sender": "DV",
+      "content": "👊🏼👊🏼",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_ref": "Print do relatório da PF (documento, página e figura a confirmar)",
+      "is_forwarded": false,
+      "time_confidence": "média",
+      "notes": "Dois emojis de punho (tom de pele claro). Segundos do horário de difícil leitura no print."
+    },
+    {
+      "id": 46,
+      "timestamp": "2024-10-01T17:23:39-03:00",
+      "date": "2024-10-01",
+      "date_precision": "exact",
+      "time": "17:23:39",
+      "sender": "Augusto Ebal",
+      "content": "🏆🏆🏆🏆🚀🚀🚀🚀🚀",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "source_ref": "Print do relatório da PF (documento, página e figura a confirmar)",
+      "is_forwarded": false,
+      "notes": "Quantidade de emojis (4 troféus e 5 foguetes) conforme leitura do print; pode haver variação."
+    },
     {
       "id": 1,
       "timestamp": "2024-10-01T20:42:12-03:00",
@@ -541,8 +590,8 @@
       "urls": [],
       "call_type": "voice_call",
       "duration": null,
-      "source_ref": "Brasil 247 / FOCO MT",
       "context": "Imprensa relata ligação ~6 min após o link; a captura mostra chamada perdida às 08:16:58 sem identificar quem ligou. Conferir.",
+      "source_ref": "Brasil 247 / FOCO MT",
       "is_forwarded": false
     },
     {
@@ -709,9 +758,9 @@
     "dates": [
       {
         "date": "2024-10-01",
-        "message_count": 14,
+        "message_count": 17,
         "first_message_id": 1,
-        "last_message_id": 14
+        "last_message_id": 46
       },
       {
         "date": "2024-10-02",
