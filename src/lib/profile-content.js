@@ -679,6 +679,16 @@ export const OTHER_PROFILES = {
 export const CONTACT_PROFILES = {
   'martha-graeff': MARTHA_PROFILE,
   'alexandre-de-moraes': MORAES_PROFILE,
+  'guilherme-sodre': {
+    about: '"Guiga"',
+    sections: [{
+      title: 'Guilherme Sodré',
+      paragraphs: [
+        { text: 'Para a PF, Guilherme Sodré é um operador e pessoa de confiança do senador Jaques Wagner. Em agosto de 2024, escreveu a Vorcaro pedindo um contato com possível brevidade e solicitando sigilo sobre um tema importante.' },
+        { text: 'A conversa de 7 de agosto inclui uma chamada de voz de 3 minutos e 50 segundos e uma mensagem sobre um encontro em Brasília. Em 12 de agosto, após outra chamada, Sodré compartilhou o contato de Jaques Wagner com Vorcaro.' },
+      ],
+    }],
+  },
   'mkt-aninomo': {
     sections: [{
       title: 'Sobre a conversa',
