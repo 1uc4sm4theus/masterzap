@@ -32,6 +32,26 @@ export const PAYMENTS = [
   ['Fabiano Zettel', 'Fundo Leal', '08/07/2024', 'R$ 15 milhões'],
   ['Fabiano Zettel', 'Fundo Arleen', '10/02/2025', 'R$ 14.521.851,17'],
   ['Fabiano Zettel', 'Igreja Batista da Lagoinha Belvedere', '24/12/2024 – 08/12/2025', 'R$ 19,205 milhões'],
+  // Infográfico UOL "Pagamentos a laranjas" (fontes: mensagens do celular de Daniel Vorcaro, PF/UOL; Dirf do Banco Master; TCE-RJ).
+  // Valores mensais pagos pelo Banco Master a Utter, Telure e Nanook, em contexto de captação de recursos de RPPS (regimes próprios de previdência).
+  ['Banco Master', 'Utter', 'Jan/2024', 'R$ 2,4 milhões'],
+  ['Banco Master', 'Utter', 'Fev/2024', 'R$ 13 milhões'],
+  ['Banco Master', 'Utter', 'Mar/2024', 'R$ 22,3 milhões'],
+  ['Banco Master', 'Utter', 'Abr/2024', 'R$ 4,7 milhões'],
+  // Abr/2024 — 24/4: "LF Planner, combinado é 12% bruto? para dar os 10%?"; 25/4 Vorcaro: "Pode pagar os 12 nesse caso da planner"
+  ['Banco Master', 'Telure', 'Abr/2024', 'R$ 13 milhões'],
+  // Mai/2024 — 17/5: "Tem uma nota Telure de 6,5mm/ Captação 80mm planner"
+  ['Banco Master', 'Telure', 'Mai/2024', 'R$ 15,8 milhões'],
+  // Jun/2024 — 18/6: "Teve 8mm nota Telure, captação 70mm"
+  ['Banco Master', 'Telure', 'Jun/2024', 'R$ 31,9 milhões'],
+  // Jul/2024 — 25/7: "Teve 8mm nota Telure para pagar/ Comissão lf Rio 70mm"
+  ['Banco Master', 'Telure', 'Jul/2024', 'R$ 29,4 milhões'],
+  ['Banco Master', 'Telure', 'Ago/2024', 'R$ 20,6 milhões'],
+  ['Banco Master', 'Nanook Participações', 'Set/2024', 'R$ 41,2 milhões'],
+  ['Banco Master', 'Nanook Participações', '2025 (acumulado)', 'Total = R$ 51,6 milhões'],
+  // Mensagens de tesouraria (Romy) a Daniel Vorcaro, capturas UOL
+  ['Banco Master (Contas a Pagar)', 'Nanook Participações S/A — ref. captação RPPS', '13/02/2025', 'R$ 12 milhões'],
+  ['Banco Master (Contas a Pagar)', 'Nanook Participações — ref. acordo de parceria comercial RPPS (Augusto pediu o pagamento)', '09/06/2025', 'R$ 11,6 milhões'],
   // Aniversário no Rosewood (Sra. Yasmin) — orçamento enviado por Thatiane Prime em 29/05/2024; DV autorizou "Pode seguir" em 31/05/2024
   ['Daniel Vorcaro (aporte via Thatiane Prime)', 'Rosewood — aniversário (Sra. Yasmin)', 'Até 29/05/2024', 'R$ 690.036,00 (PAGO)'],
   ['Daniel Vorcaro (aporte via Thatiane Prime)', 'Decoração — aniversário Rosewood', '29/05/2024 (orçamento)', 'R$ 176.600,00 + 13% NF + R$ 14.000,00 (montagem) ≈ R$ 215.378,00'],
