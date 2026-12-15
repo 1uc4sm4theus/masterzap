@@ -106,6 +106,23 @@ export const PAYMENTS = [
   ['Origem não especificada no resumo', 'Viagem a Lisboa', '', 'Mais de R$ 1,2 milhão'],
   ['Daniel Vorcaro', 'José Maria Meira — chef e consultor de eventos de luxo', 'Fev/2023', 'R$ 300.000'],
   ['Daniel Vorcaro', "L'épicerie Produções Culinárias — buffet", 'Abr/2023', 'R$ 89.100'],
+  // Proposta de colaboração de Vorcaro — ALEGAÇÕES dele, não comprovadas (não avançou por falta de provas na época)
+  ['Daniel Vorcaro (alegação na proposta de colaboração)', 'Ibaneis Rocha — propina alegada para viabilizar a compra do Master pelo BRB', 'Negociação com o BRB', 'R$ 400 milhões (alegado)'],
+  ['Daniel Vorcaro (alegação na proposta de colaboração)', 'Ibaneis Rocha — parcela em dinheiro vivo', 'Negociação com o BRB', 'R$ 200 milhões (alegado)'],
+  ['Daniel Vorcaro (alegação na proposta de colaboração)', 'Ibaneis Rocha — contrato fictício com escritório de advocacia indicado', 'Negociação com o BRB', 'R$ 200 milhões (alegado)'],
+  ['Daniel Vorcaro (alegação na proposta de colaboração)', 'Ibaneis Rocha — 5% do banco resultante, via empresa de fachada', 'Negociação com o BRB', '5% de participação (alegado)'],
+  ['Daniel Vorcaro (motorista, em espécie)', 'Leonardo Nogueira Valverde de Morais ("Léo" / "Dr. Léo") — Brasília', 'Negociação com o BRB', 'Cerca de R$ 80 milhões adiantados (alegado)'],
+  // Estrutura reconstruída pela PF e parecer da PGR (esquema 2023–2025)
+  ['Vorcaro (dinheiro vivo via estrutura do "Mineiro")', 'Joalheria Sunil Gope Daswani — 11 compras de joias', '2023–2025', 'Valor total não individualizado'],
+  ['Vorcaro (dinheiro vivo via "Mineiro")', 'Joalheiro — duas malas em espécie', '18/10/2024', 'Cerca de R$ 4 milhões'],
+  ['Motorista de Vorcaro', 'Léo / Dr. Léo (Valverde) — pelo menos 10 entregas de "encomendas" (malas, sacolas, caixas)', 'Nov/2024 – Ago/2025', 'Valor não individualizado'],
+  ['Motorista de Vorcaro', 'Dr. Paulo (associado a Paulo Henrique Costa, ex-presidente do BRB) — entregas mencionadas', 'Nov/2024 – Ago/2025', 'Valor não individualizado'],
+  ['Cactus Assessoria / lotéricas / Grupo Entrepay (Antônio Carlos Freixo Júnior, "Mineiro")', 'Movimentação apontada em RIF (créditos e débitos)', 'Jan/2019 – Fev/2026', 'Mais de R$ 2,1 bilhões'],
+  // Apreensões da operação de 15/12/2026 (11 mandados)
+  ['Operação de 15/12/2026 (apreensão)', 'Dinheiro em espécie (reais) + dólares ainda não contabilizados', '15/12/2026', 'Cerca de R$ 407 mil + US$ a contabilizar'],
+  ['Operação de 15/12/2026 (apreensão)', '22 relógios de luxo', '15/12/2026', 'Valor não informado'],
+  ['Operação de 15/12/2026 (apreensão)', 'Joias (incluindo peças atribuídas a Ibaneis)', '15/12/2026', 'Valor não informado'],
+  ['Operação de 15/12/2026 (apreensão)', '4 automóveis', '15/12/2026', 'Valor não informado'],
 ].map(([origin, recipient, date, amount]) => ({ origin, recipient, date, amount }));
 
 const MONTHS = {
@@ -166,13 +183,15 @@ function paymentLabels(payment) {
   const text = `${origin} ${recipient} ${date} ${amount}`.toLocaleLowerCase('pt-BR');
   const labels = [];
 
-  if (/orçamento/.test(text)) labels.push('Orçamento');
+  if (/apreensão/.test(text)) labels.push('Apreensão');
+  else if (/orçamento/.test(text)) labels.push('Orçamento');
   else if (/saldo/.test(text)) labels.push('Saldo identificado');
   else if (/us\$|eua|cayman|exterior|remessa internacional/.test(text)) labels.push('Remessa internacional');
-  else if (/despesa|evento|festa|jantar|suíte|restaurante|viagem|voos|aeronaves particulares|apartamento|joalheria|concessionária|embarcações|bicicletas|revendedoras|hermès|saint laurent|bvlgari|yves saint laurent|ermenegildo zegna/.test(text)) labels.push('Despesa ou evento');
+  else if (/despesa|evento|festa|jantar|suíte|restaurante|viagem|voos|aeronaves particulares|apartamento|joalheria|joalheiro|joias|relógios|concessionária|embarcações|bicicletas|revendedoras|hermès|saint laurent|bvlgari|yves saint laurent|ermenegildo zegna/.test(text)) labels.push('Despesa ou evento');
   else labels.push('Transferência e pagamento');
 
   if (/fundo|fund\b|fundos/.test(text)) labels.push('Fundo');
+  if (/alegad|alegação/.test(text)) labels.push('Alegação');
   if (/comprovantes\s*=|total\s+\d+\s+remessas|total\s*=/i.test(amount)) labels.push('Consolidado');
   if (/~|≈|estimativa|a confirmar|mais de|cerca de/i.test(amount)) labels.push('Estimativa');
   return labels;
