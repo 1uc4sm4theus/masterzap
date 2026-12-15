@@ -30,7 +30,7 @@
       "Mensagem fornecida pelo usuário em 26/11/2026 — 28/03/2024 10:20:41 ('Ou no banco'); fonte original não identificada",
       "Reportagem colada pelo usuário em 15/12/2026 — mensagens extraídas pela PF do celular de Vorcaro (conversa com Fábio Faria sobre a revista piauí: 'Seria legal a Vivi assinar', 'Não sei se o Alexandre autorizaria', 'o que merece é um aperto do Alexandre'); veículo não identificado"
     ],
-    "note": "Trechos citados em relatório policial e reportagens — a conversa completa não consta dos documentos. Mensagens de 24–31/10/2023 e de 09–19/02/2024 não têm horário publicado. Paráfrases da reportagem ([teor: ...]) foram removidas; restam apenas mensagens literais. Atualização de 15/11/2026: acrescentadas 27 mensagens literais da reportagem e do infográfico da piauí (nov/2023, 29/03/2024, abr/2024, jun/2024, 14/08/2024, 26/08/2024 e set/2024); ids renumerados e as novas trazem o campo 'notes'. Datas parciais ('2023-11', '2024-04', '2024-06', '2024-09') têm timestamp e time nulos; as de 13/11 e 15/11/2023 têm data inferida pela ordem da reportagem. Os ids 'Matou a gente.', 'Comecei a suar.', 'Pqp.' não têm data na reportagem; o mês 2024-09 é estimativa baseada em fontes externas (ver notes) e ficaram no fim do arquivo. As mensagens de 23/07/2024 mantêm os caracteres '?' da captura original. Atualização de 20/11/2026: acrescentadas 8 mensagens literais de 28/03/2024 (captura de tela do WhatsApp, com horário e fuso); ids renumerados. Atualização de 20/11/2026 (2ª rodada): corrigidas e expandidas mensagens de 09/02/2024 (encaminhadas DV, chamadas, 'Qual?', chamada 02:36, imagem+ADC 81, Ok — conforme capturas IPJ-A 576/2026 e imagem 3 do usuário); acrescentadas 13 mensagens de 28/03/2024 (imagens 1 e 2 do usuário); ids renumerados sequencialmente; index atualizado. Atualização de 23/11/2026: acrescentadas 2 mensagens literais de 16/07/2024 (Vorcaro: 'bolsominion'/casa em Orlando; Faria: 'Tem que meter ele no bolo'), sem horário, posicionadas antes das mensagens com horário do mesmo dia; a pergunta de Faria ('de quem se tratava') é paráfrase e foi omitida; ids renumerados. Atualização de 24/11/2026: acrescentadas 9 mensagens literais de 07/04/2024 (captura de tela do WhatsApp, com horário e sem fuso: rascunho em inglês dirigido a 'Elon' e a troca com Vorcaro, 13:05–13:25), posicionadas entre 06/04 e 17/04; ids renumerados sequencialmente; index atualizado. Atualização de 24/11/2026 (2ª rodada): acrescentadas 16 mensagens — 8 de 06/04/2024 (≈20h, da coluna de Fábio Serapião/UOL de 29/09/2026: respostas de Faria 'Claro né'…'Pediu pra eu falar c ele', 'Vc unico (sic)', 'Pra resolver isso', trecho parcial '1 bi'/'EUA pode falar tudo' e 'É mas tem que mostrar outro lado pro Elon', esta de Vorcaro, conforme a matéria) e 8 de 07/04/2024 (2ª captura do WhatsApp, 13:25–15:09, incluindo a versão revisada do texto a Elon às 13:38); paráfrases da matéria omitidas; ids renumerados sequencialmente; index atualizado. Atualização de 26/11/2026: acrescentadas 8 mensagens literais fornecidas pelo usuário — 1 de 28/03/2024 às 10:20:41 (Faria: 'Ou no banco'), posicionada após a das 10:20:04; 1 de março de 2024 sem dia nem horário (Vorcaro: 'Turma não tá de brincadeira pqp'), com data parcial '2024-03', posicionada no início do bloco de março; e 6 de setembro de 2024 sem dia nem horário (Faria: 'Me ligou maluco' … 'Fui pra cima do André com tudo'), com data parcial '2024-09', posicionadas no fim do arquivo, após as três mensagens de 2024-09 já existentes, na ordem fornecida (ordem relativa entre os dois grupos desconhecida). Veículo das reportagens não identificado. Ids renumerados sequencialmente; index atualizado. Atualização de 15/12/2026: acrescentadas 3 mensagens literais de Faria (ids 285–287) da reportagem sobre as mensagens extraídas pela PF do celular de Vorcaro ('Seria legal a Vivi assinar'; 'Não sei se o Alexandre autorizaria'; trecho parcial '... o que merece é um aperto do Alexandre ... o recado pro Itaú'). A reportagem não informa data nem horário: time e timestamp ficam nulos e date recebe o valor provisório '2024-09' (mês herdado do último bloco do arquivo, não confirmado pela reportagem), para evitar data nula ou só de ano nos scripts; as mensagens ficam no fim do arquivo e entram no mesmo bloco de index de 2024-09. Paráfrases omitidas; ids anteriores inalterados; index e total_messages atualizados."
+    "note": "Trechos citados em relatório policial e reportagens — a conversa completa não consta dos documentos. Mensagens de 24–31/10/2023 e de 09–19/02/2024 não têm horário publicado. Paráfrases da reportagem ([teor: ...]) foram removidas; restam apenas mensagens literais. Atualização de 15/11/2026: acrescentadas 27 mensagens literais da reportagem e do infográfico da piauí (nov/2023, 29/03/2024, abr/2024, jun/2024, 14/08/2024, 26/08/2024 e set/2024); ids renumerados e as novas trazem o campo 'notes'. Datas parciais ('2023-11', '2024-04', '2024-06', '2024-09') têm timestamp e time nulos; as de 13/11 e 15/11/2023 têm data inferida pela ordem da reportagem. Os ids 'Matou a gente.', 'Comecei a suar.', 'Pqp.' não têm data na reportagem; o mês 2024-09 é estimativa baseada em fontes externas (ver notes) e ficaram no fim do arquivo. As mensagens de 23/07/2024 mantêm os caracteres '?' da captura original. Atualização de 20/11/2026: acrescentadas 8 mensagens literais de 28/03/2024 (captura de tela do WhatsApp, com horário e fuso); ids renumerados. Atualização de 20/11/2026 (2ª rodada): corrigidas e expandidas mensagens de 09/02/2024 (encaminhadas DV, chamadas, 'Qual?', chamada 02:36, imagem+ADC 81, Ok — conforme capturas IPJ-A 576/2026 e imagem 3 do usuário); acrescentadas 13 mensagens de 28/03/2024 (imagens 1 e 2 do usuário); ids renumerados sequencialmente; index atualizado. Atualização de 23/11/2026: acrescentadas 2 mensagens literais de 16/07/2024 (Vorcaro: 'bolsominion'/casa em Orlando; Faria: 'Tem que meter ele no bolo'), sem horário, posicionadas antes das mensagens com horário do mesmo dia; a pergunta de Faria ('de quem se tratava') é paráfrase e foi omitida; ids renumerados. Atualização de 24/11/2026: acrescentadas 9 mensagens literais de 07/04/2024 (captura de tela do WhatsApp, com horário e sem fuso: rascunho em inglês dirigido a 'Elon' e a troca com Vorcaro, 13:05–13:25), posicionadas entre 06/04 e 17/04; ids renumerados sequencialmente; index atualizado. Atualização de 24/11/2026 (2ª rodada): acrescentadas 16 mensagens — 8 de 06/04/2024 (≈20h, da coluna de Fábio Serapião/UOL de 29/09/2026: respostas de Faria 'Claro né'…'Pediu pra eu falar c ele', 'Vc unico (sic)', 'Pra resolver isso', trecho parcial '1 bi'/'EUA pode falar tudo' e 'É mas tem que mostrar outro lado pro Elon', esta de Vorcaro, conforme a matéria) e 8 de 07/04/2024 (2ª captura do WhatsApp, 13:25–15:09, incluindo a versão revisada do texto a Elon às 13:38); paráfrases da matéria omitidas; ids renumerados sequencialmente; index atualizado. Atualização de 26/11/2026: acrescentadas 8 mensagens literais fornecidas pelo usuário — 1 de 28/03/2024 às 10:20:41 (Faria: 'Ou no banco'), posicionada após a das 10:20:04; 1 de março de 2024 sem dia nem horário (Vorcaro: 'Turma não tá de brincadeira pqp'), com data parcial '2024-03', posicionada no início do bloco de março; e 6 de setembro de 2024 sem dia nem horário (Faria: 'Me ligou maluco' … 'Fui pra cima do André com tudo'), com data parcial '2024-09', posicionadas no fim do arquivo, após as três mensagens de 2024-09 já existentes, na ordem fornecida (ordem relativa entre os dois grupos desconhecida). Veículo das reportagens não identificado. Ids renumerados sequencialmente; index atualizado. Atualização de 15/12/2026: acrescentadas 3 mensagens literais de Faria (ids 285–287) da reportagem sobre as mensagens extraídas pela PF do celular de Vorcaro ('Seria legal a Vivi assinar'; 'Não sei se o Alexandre autorizaria'; trecho parcial '... o que merece é um aperto do Alexandre ... o recado pro Itaú'). A reportagem não informa data nem horário: timestamp e time ficam nulos, date recebe 'sem-data' e timestamp_unknown é true, sem data inventada ou inferida; as mensagens ficam no fim do arquivo, em bloco próprio no index com date 'sem-data'. Paráfrases omitidas; ids anteriores inalterados; index e total_messages atualizados."
   },
   "messages": [
     {
@@ -4615,8 +4615,9 @@
     {
       "id": 285,
       "timestamp": null,
-      "date": "2024-09",
+      "date": "sem-data",
       "time": null,
+      "timestamp_unknown": true,
       "sender": "Fábio Faria",
       "content": "Seria legal a Vivi assinar",
       "type": "text",
@@ -4626,13 +4627,14 @@
       "forwarded": false,
       "quoted": null,
       "source_ref": "Reportagem colada pelo usuário em 15/12/2026 — mensagens extraídas pela PF do celular de Vorcaro (conversa com Fábio Faria sobre a revista piauí); veículo original não identificado",
-      "notes": "Data e horário não informados na reportagem; date '2024-09' é valor PROVISÓRIO (mês herdado do último bloco do arquivo, não confirmado) só para os scripts não quebrarem com data nula ou parcial só de ano. Contexto, segundo a reportagem: Vorcaro e Faria discutem acionar a Justiça contra a revista piauí, que Vorcaro acreditava atuar para prejudicar o Master; Faria sugere que Viviane Barci de Moraes assine a eventual ação. Posicionada no fim do arquivo."
+      "notes": "Data e horário não informados na reportagem; date 'sem-data' e timestamp_unknown true: a reportagem não informa data nem horário e nenhuma data foi inferida. Contexto, segundo a reportagem: Vorcaro e Faria discutem acionar a Justiça contra a revista piauí, que Vorcaro acreditava atuar para prejudicar o Master; Faria sugere que Viviane Barci de Moraes assine a eventual ação. Posicionada no fim do arquivo."
     },
     {
       "id": 286,
       "timestamp": null,
-      "date": "2024-09",
+      "date": "sem-data",
       "time": null,
+      "timestamp_unknown": true,
       "sender": "Fábio Faria",
       "content": "Não sei se o Alexandre autorizaria",
       "type": "text",
@@ -4642,13 +4644,14 @@
       "forwarded": false,
       "quoted": null,
       "source_ref": "Reportagem colada pelo usuário em 15/12/2026 — mensagens extraídas pela PF do celular de Vorcaro (conversa com Fábio Faria sobre a revista piauí); veículo original não identificado",
-      "notes": "Escrita por Faria logo em seguida à anterior, conforme a reportagem ('Em seguida, ponderou'). A identificação de 'Alexandre' como Alexandre de Moraes é atribuição da PF segundo a reportagem. Data e horário não informados; date '2024-09' é valor provisório (ver id 285)."
+      "notes": "Escrita por Faria logo em seguida à anterior, conforme a reportagem ('Em seguida, ponderou'). A identificação de 'Alexandre' como Alexandre de Moraes é atribuição da PF segundo a reportagem. Data e horário não informados; date 'sem-data' (ver id 285)."
     },
     {
       "id": 287,
       "timestamp": null,
-      "date": "2024-09",
+      "date": "sem-data",
       "time": null,
+      "timestamp_unknown": true,
       "sender": "Fábio Faria",
       "content": "... o que merece é um aperto do Alexandre ... o recado pro Itaú",
       "type": "text",
@@ -4658,7 +4661,7 @@
       "forwarded": false,
       "quoted": null,
       "source_ref": "Reportagem colada pelo usuário em 15/12/2026 — mensagens extraídas pela PF do celular de Vorcaro (conversa com Fábio Faria sobre a revista piauí); veículo original não identificado",
-      "notes": "TRECHO PARCIAL literal: apenas os fragmentos 'o que merece é um aperto do Alexandre' e 'o recado pro Itaú' (entre aspas na reportagem); as reticências marcam o texto omitido. Segundo a reportagem, Faria discordou da sugestão de Vorcaro de que 'Ciro' conversasse com Maia e escreveu isso para que Maia levasse o recado ao Itaú; para a PF, 'Ciro' seria o senador Ciro Nogueira (PP-PI) e Maia seria Rodrigo Maia, então presidente da Confederação Nacional das Instituições Financeiras. O restante é paráfrase e foi omitido (envio de reportagem da piauí a 'Alexandre' com pedido de encaminhamento a 'Rodrigo'; resposta de Vorcaro de que achava difícil Moraes pressionar alguém). Data e horário não informados; date '2024-09' é valor provisório (ver id 285); ordem em relação às anteriores segue a da reportagem."
+      "notes": "TRECHO PARCIAL literal: apenas os fragmentos 'o que merece é um aperto do Alexandre' e 'o recado pro Itaú' (entre aspas na reportagem); as reticências marcam o texto omitido. Segundo a reportagem, Faria discordou da sugestão de Vorcaro de que 'Ciro' conversasse com Maia e escreveu isso para que Maia levasse o recado ao Itaú; para a PF, 'Ciro' seria o senador Ciro Nogueira (PP-PI) e Maia seria Rodrigo Maia, então presidente da Confederação Nacional das Instituições Financeiras. O restante é paráfrase e foi omitido (envio de reportagem da piauí a 'Alexandre' com pedido de encaminhamento a 'Rodrigo'; resposta de Vorcaro de que achava difícil Moraes pressionar alguém). Data e horário não informados; date 'sem-data' (ver id 285); ordem em relação às anteriores segue a da reportagem."
     }
   ],
   "index": {
@@ -4881,8 +4884,14 @@
       },
       {
         "date": "2024-09",
-        "message_count": 12,
+        "message_count": 9,
         "first_message_id": 276,
+        "last_message_id": 284
+      },
+      {
+        "date": "sem-data",
+        "message_count": 3,
+        "first_message_id": 285,
         "last_message_id": 287
       }
     ]

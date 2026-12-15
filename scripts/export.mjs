@@ -32,8 +32,6 @@ const entries = loadEntries();
 // Highlights point at messages; resolved once here, for every file below.
 const resolve = createResolver(entries);
 const hrefFor = createLocator(entries);
-const monthFmt = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' });
-const monthName = (ym) => monthFmt.format(new Date(`${ym}-15T12:00:00`));
 const md = (text, context) => linksToMarkdown(text, { resolve, context, hrefFor });
 
 // ── text helpers ───────────────────────────────────────────────────────────
@@ -111,9 +109,9 @@ function conversationMarkdown(entry, messages, { standalone = true, month = null
   const sub = standalone ? '##' : '###';
   const out = [];
 
-  out.push(`${heading} Daniel Vorcaro ↔ ${contact}${month ? ` — ${monthName(month)}` : ''}`, '');
+  out.push(`${heading} Daniel Vorcaro ↔ ${contact}${month ? ` — ${longDate(month)}` : ''}`, '');
   if (standalone) {
-    out.push(`> Exportado de [MasterWhats](${SITE}/#/chat/${entry.id}) em ${generatedAt.slice(0, 10)}.${month ? ` Só ${monthName(month)} (${messages.length} mensagens); a conversa inteira está em masterwhats-${entry.id}.md.` : ''} Código e dados: ${REPO}.`, '');
+    out.push(`> Exportado de [MasterWhats](${SITE}/#/chat/${entry.id}) em ${generatedAt.slice(0, 10)}.${month ? ` Só ${longDate(month)} (${messages.length} mensagens); a conversa inteira está em masterwhats-${entry.id}.md.` : ''} Código e dados: ${REPO}.`, '');
   }
 
   out.push(`${sub} Proveniência`, '', '| | |', '|---|---|');
