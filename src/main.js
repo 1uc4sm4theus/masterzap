@@ -124,6 +124,8 @@ async function init() {
     'dias-toffoli': '/assets/avatar-dias-toffoli.jpeg',
     'daniel-lima': '/assets/avatar-daniel-lima.jpeg',
 
+    'paulo-henrique-brb': '/assets/avatar-paulo-henrique-brb.jpg',
+
 
 
 
