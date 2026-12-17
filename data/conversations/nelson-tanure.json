@@ -8,11 +8,11 @@
     "phone": null,
     "date_range": {
       "start": "2024-03-23",
-      "end": "2025-02-18"
+      "end": "2025-09-19"
     },
-    "total_messages": 25,
-    "source": "Mensagens extraídas pela PF do celular de Vorcaro, conforme duas colunas do blog do Lauro Jardim (O Globo, out/2026): 'O carinho especial de Vorcaro e Tanure com o Itaú' e 'Da CVC à Eletrobras, os negócios de Vorcaro e Tanure que não foram adiante'. Não são transcrições integrais. Atualização 25/10/2026: ids 9-17 vêm de duas capturas de tela fornecidas pelo usuário (sem matéria de origem informada). Atualização 19/11/2026: ids 18-25 vêm da coluna de Natália Portinari no UOL, 'Mensagens mostram ofensiva de Vorcaro contra gestor que denunciou o Master' (19/11/2026), com mensagens obtidas pelo UOL.",
-    "note": "Trechos citados na imprensa — a conversa completa não é pública. Ids 1-8 são citações de reportagem (source 'press', verified false): hora não informada, por isso timestamp traz só a data e time é null; sem prints correspondentes. Datas aproximadas estão marcadas em date_precision. Grafias preservadas como publicadas. Nelson Tanure é descrito pela reportagem como sócio de Vorcaro em vários negócios; a defesa de Tanure afirma que ele 'jamais estabeleceu qualquer relação societária' com o Banco Master, do qual diz ter sido apenas cliente (UOL, 19/11/2026). Ids 9-17 (source 'screenshot', verified true): transcritos literalmente de duas capturas de iPhone com o contato salvo como 'Nelson Tanure' (balões verdes = DV, brancos = Tanure). Os prints mostram só HH:MM e rótulos relativos ('Friday', 'Today'), sem data absoluta nem fuso: por isso date = 'sem-data', timestamp null, os segundos foram preenchidos com :00 e o rótulo original está em date_label. A ordem dentro de cada captura é a do print; não há como encaixar as capturas na cronologia dos ids 1-8 nem 18-25, nem uma em relação à outra. O ponto de partida dos horários de cada captura é a barra de status do print (22:12 na captura A; 15:38 na B), indicando que as mensagens 'Today' foram enviadas no mesmo dia da captura. Ids 18-25 (source 'press', verified false): citações da coluna do UOL, acrescentadas ao final sem renumerar os ids anteriores, por isso a ordem do array não é cronológica; a cronologia está em date/time e no index. Quando a matéria só parafraseia a mensagem, o conteúdo vem entre colchetes. Segundo o UOL, as mensagens do período em que Tanure fala do caso Timerman tratam de outro assunto que não o das mensagens de 2024-09 a 2025-02 (CVC, Itaú, Eletrobras).",
+    "total_messages": 30,
+    "source": "Mensagens extraídas pela PF do celular de Vorcaro, conforme duas colunas do blog do Lauro Jardim (O Globo, out/2026): 'O carinho especial de Vorcaro e Tanure com o Itaú' e 'Da CVC à Eletrobras, os negócios de Vorcaro e Tanure que não foram adiante'. Não são transcrições integrais. Atualização 25/10/2026: ids 9-17 vêm de duas capturas de tela fornecidas pelo usuário (sem matéria de origem informada). Atualização 19/11/2026: ids 18-25 vêm da coluna de Natália Portinari no UOL, 'Mensagens mostram ofensiva de Vorcaro contra gestor que denunciou o Master' (19/11/2026), com mensagens obtidas pelo UOL. Atualização 17/12/2026: ids 26-30 vêm da coluna de Malu Gaspar no O Globo, 'Em conversas com Vorcaro, Tanure admite ser sócio do Master e discute aportes em empresas' (17/12/2026), com mensagens extraídas pela PF do celular de Vorcaro.",
+    "note": "Trechos citados na imprensa — a conversa completa não é pública. Ids 1-8 são citações de reportagem (source 'press', verified false): hora não informada, por isso timestamp traz só a data e time é null; sem prints correspondentes. Datas aproximadas estão marcadas em date_precision. Grafias preservadas como publicadas. Nelson Tanure é descrito pela reportagem como sócio de Vorcaro em vários negócios; a defesa de Tanure afirma que ele 'jamais estabeleceu qualquer relação societária' com o Banco Master, do qual diz ter sido apenas cliente (UOL, 19/11/2026). Ids 9-17 (source 'screenshot', verified true): transcritos literalmente de duas capturas de iPhone com o contato salvo como 'Nelson Tanure' (balões verdes = DV, brancos = Tanure). Os prints mostram só HH:MM e rótulos relativos ('Friday', 'Today'), sem data absoluta nem fuso: por isso date = 'sem-data', timestamp null, os segundos foram preenchidos com :00 e o rótulo original está em date_label. A ordem dentro de cada captura é a do print; não há como encaixar as capturas na cronologia dos ids 1-8 nem 18-25, nem uma em relação à outra. O ponto de partida dos horários de cada captura é a barra de status do print (22:12 na captura A; 15:38 na B), indicando que as mensagens 'Today' foram enviadas no mesmo dia da captura. Ids 18-25 (source 'press', verified false): citações da coluna do UOL, acrescentadas ao final sem renumerar os ids anteriores, por isso a ordem do array não é cronológica; a cronologia está em date/time e no index. Quando a matéria só parafraseia a mensagem, o conteúdo vem entre colchetes. Segundo o UOL, as mensagens do período em que Tanure fala do caso Timerman tratam de outro assunto que não o das mensagens de 2024-09 a 2025-02 (CVC, Itaú, Eletrobras). Ids 26-30 (source 'press', verified false): citações da coluna de Malu Gaspar (O Globo, 17/12/2026), também acrescentadas ao final sem renumerar; a ordem do array continua não cronológica. Segundo a matéria, a defesa de Tanure reafirma que ele 'jamais estabeleceu qualquer relação de natureza societária, direta ou indireta' com o Master (cliente do banco; relação 'amistosa' com Vorcaro; orientações sobre governança e conflitos; debêntures da Banvox 'não conversíveis em ações') e repudia 'qualquer conotação inapropriada' de trechos selecionados. A defesa de Vorcaro, por sua vez, 'não reconhece a integridade das mensagens' extraídas do celular apreendido em 17/11/2025, alegando perícia que aponta arquivos criados/alterados sob custódia da PF (incluindo o banco de dados do WhatsApp em 18/11/2025) e pedindo desde 19/02/2026 os arquivos originais e hashes. O que a matéria chama de admissão de sociedade é a leitura do jornal e da PF/MPF; as defesas contestam.",
     "visible_date_headers_without_messages": []
   },
   "messages": [
@@ -526,6 +526,108 @@
       "verified": false,
       "source_ref": "UOL — coluna de Natália Portinari (19/11/2026)",
       "notes": "A matéria diz apenas 'na terça' após a primeira reportagem (segunda-feira seguinte à busca de 29/11/2024); a data 03/12/2024 é derivada. Conteúdo é paráfrase da matéria, sem texto literal."
+    },
+    {
+      "id": 26,
+      "timestamp": "2024-07-04",
+      "date": "2024-07-04",
+      "date_precision": "day",
+      "time": null,
+      "sender": "Nelson Tanure",
+      "content": "Quanto ao banco e nossa sociedade, eu quero te pedir e insistir muito, que você encontre um meio termo entre o que o Mauricio gostaria ter da holding e o que você gostaria ter. E que ambos fiquem felizes. Fechem e sacramentem esse acordo o mais rápido possível, tornando isso público e também dando informação ao mercado da saída do Augusto. VAI SER MUITO BOM. O Mauricio tem sido um fiel, dedicado, discreto e honesto sócio e tem um valor imensurável. Outro sócio como esse você não vai encontrar, haja visto o pesadelo do Augusto",
+      "type": "text",
+      "reply_to_id": null,
+      "is_forwarded": false,
+      "is_edited": false,
+      "attachment": null,
+      "reaction": null,
+      "urls": [],
+      "source": "press",
+      "verified": false,
+      "source_ref": "O Globo — coluna de Malu Gaspar (17/12/2026)",
+      "notes": "Data 04/07/2024 informada pela matéria como a 'primeira mensagem' em que a sociedade fica evidente. Contexto: divergências entre Vorcaro, Maurício Quadrado e Augusto Lima, que resultariam em divisão de ativos (Voiter/investimentos para Vorcaro e Quadrado; Master para Vorcaro e Lima). Hora não informada. Atenção: no mesmo texto a matéria diz que Lima encerrou formalmente a sociedade 'no mês seguinte' a abril de 2024, o que não bate com uma mensagem de 04/07/2024 pedindo que a saída dele seja informada ao mercado; a data foi mantida como publicada."
+    },
+    {
+      "id": 27,
+      "timestamp": "2024-07-04",
+      "date": "2024-07-04",
+      "date_precision": "day",
+      "time": null,
+      "sender": "Nelson Tanure",
+      "content": "Quanto a mim, mesmo sendo muito mais vantajoso economicamente ficar na Holding, eu prefiro ficar com 1/3 apenas do BI [banco de investimentos]\nDesse 1/3, eu pretendo ficar com 20% e fazer uma partnership com todos os executivos do BI",
+      "type": "text",
+      "reply_to_id": null,
+      "is_forwarded": false,
+      "is_edited": false,
+      "attachment": null,
+      "reaction": null,
+      "urls": [],
+      "source": "press",
+      "verified": false,
+      "source_ref": "O Globo — coluna de Malu Gaspar (17/12/2026)",
+      "elided": true,
+      "notes": "A matéria cita 'no diálogo' (o mesmo de 04/07/2024) duas frases em sequência, a segunda introduzida por 'para depois completar': podem ser mensagens distintas, aqui agrupadas e separadas por quebra de linha. O colchete '[banco de investimentos]' é acréscimo editorial da matéria. Segundo a matéria, Tanure diz que seria sócio no banco mas não pretendia constar do quadro societário da DV Holding."
+    },
+    {
+      "id": 28,
+      "timestamp": null,
+      "date": "sem-data",
+      "date_precision": "none",
+      "time": null,
+      "sender": "Nelson Tanure",
+      "content": "é mais que necessário, é mandatório, que vocês implementem urgente, rígidas regras de gestão, organização e método, com governança e disciplina no banco. Também no balanço e demonstrações financeiras fidedignas, (eu recomendo fazer um stress-test no banco), senão essa espetacular oportunidade que você está cavando, pode não ser concretizada, e o que é pior, será motivo de desconfiança no mercado e no BC [Banco Central], a razão da não concretização",
+      "type": "text",
+      "reply_to_id": null,
+      "is_forwarded": false,
+      "is_edited": false,
+      "attachment": null,
+      "reaction": null,
+      "urls": [],
+      "source": "press",
+      "verified": false,
+      "source_ref": "O Globo — coluna de Malu Gaspar (17/12/2026)",
+      "date_label": "dois dias depois de um jantar com Vorcaro",
+      "notes": "A matéria não informa a data, só que a mensagem foi escrita 'dois dias depois de um jantar com Vorcaro', no contexto da incorporação do novo banco ao grupo do Master. O colchete '[Banco Central]' é acréscimo editorial da matéria."
+    },
+    {
+      "id": 29,
+      "timestamp": "2025-09-19",
+      "date": "2025-09-19",
+      "date_precision": "day",
+      "time": null,
+      "sender": "Nelson Tanure",
+      "content": null,
+      "type": "image",
+      "reply_to_id": null,
+      "is_forwarded": false,
+      "is_edited": false,
+      "attachment": "imagem (foto: reprodução) com lista de ativos de Tanure que somariam mais de R$ 3 bilhões, incluindo participações em empreendimentos na Gafisa e na Oncoclínicas (imagem não incluída; conteúdo detalhado não publicado no texto)",
+      "reaction": null,
+      "urls": [],
+      "source": "press",
+      "verified": false,
+      "source_ref": "O Globo — coluna de Malu Gaspar (17/12/2026)",
+      "notes": "Legenda da matéria: 'Ativos listados pelo empresário Nelson Tanure em mensagem enviada a Daniel Vorcaro pelo WhatsApp'. Data 19/09/2025, 'pouco mais de duas semanas após o Banco Central vetar a tentativa de compra do Master pelo BRB'. Posição antes do id 30 assumida pela narrativa da matéria; hora não informada. A matéria descreve o rearranjo como 'aparente'."
+    },
+    {
+      "id": 30,
+      "timestamp": "2025-09-19",
+      "date": "2025-09-19",
+      "date_precision": "day",
+      "time": null,
+      "sender": "Nelson Tanure",
+      "content": "Todo o lucro que eu obter com a venda de participações nessas empresas, será dividido em 33% para mim, para o Daniel e para o Mauricio, respectivamente. Se isso for ao encontro do interesse de vocês, vamos implementar",
+      "type": "text",
+      "reply_to_id": null,
+      "is_forwarded": false,
+      "is_edited": false,
+      "attachment": null,
+      "reaction": null,
+      "urls": [],
+      "source": "press",
+      "verified": false,
+      "source_ref": "O Globo — coluna de Malu Gaspar (17/12/2026)",
+      "notes": "Proposta feita na conversa de 19/09/2025 com Vorcaro; hora não informada. A matéria interpreta que Quadrado manteve a parceria com Vorcaro e Tanure mesmo depois de deixar formalmente a sociedade no Master em 2024."
     }
   ],
   "reported_patterns": [
@@ -553,6 +655,21 @@
       "topic": "Gafisa / honorários",
       "description": "Em jan/2023, segundo mensagem de Vorcaro ao advogado Walfrido Warde (fora desta conversa), Tanure teria dito que 'o que eu fechar tá ótimo' sobre os honorários da disputa da Gafisa, e os dois dividiriam o custo. Relato indireto, sem mensagem direta de Tanure; Vorcaro afirmou na mesma conversa que não estava na Gafisa.",
       "source_ref": "UOL — coluna de Natália Portinari (19/11/2026)"
+    },
+    {
+      "topic": "Sociedade no Master / reestruturação do banco (jul/2024)",
+      "description": "Em 04/07/2024 Tanure fala em 'o banco e nossa sociedade', pede que Vorcaro e Maurício Quadrado fechem o acordo e tornem pública a saída de Augusto Lima, diz preferir 1/3 do BI (banco de investimentos) em vez de ficar na DV Holding e quer 20% desse terço para uma partnership com os executivos do BI; dias após um jantar, recomenda regras rígidas de governança, balanço fidedigno e stress-test no banco. A matéria lê isso como sociedade; a defesa de Tanure nega e diz que ele apenas orientava um amigo sobre governança e conflitos.",
+      "source_ref": "O Globo — coluna de Malu Gaspar (17/12/2026)"
+    },
+    {
+      "topic": "Aportes e rearranjo (set/2025)",
+      "description": "Em 19/09/2025, pouco mais de duas semanas após o BC vetar a compra do Master pelo BRB, Tanure lista ativos (Gafisa, Oncoclínicas etc.) que somariam mais de R$ 3 bilhões e propõe dividir todo o lucro da venda dessas participações em 33% para ele, Vorcaro e Quadrado. Contexto da matéria: a holding Banvox (formalmente controlada por Quadrado, 22% do Master) injetou R$ 2,5 bi no Master entre 2020 e 2024 via debêntures detidas por fundos que a PF/MPF associam a Tanure (Aventti, Estocolmo); a defesa de Tanure diz que as debêntures não eram conversíveis em ações e que ele nunca foi acionista do Voiter.",
+      "source_ref": "O Globo — coluna de Malu Gaspar (17/12/2026)"
+    },
+    {
+      "topic": "Mensagens de 'NT' repassadas por Quadrado",
+      "description": "Em abril de 2024, Quadrado encaminha a Vorcaro mensagens atribuídas a 'NT' (nome do banco: 'BANK ONE'/BIO; arranjo 50/50 na Emae com 10% de preferência no Voiter). Estão na conversa DV–Maurício Quadrado (arquivo à parte), não nesta.",
+      "source_ref": "O Globo — coluna de Malu Gaspar (17/12/2026)"
     }
   ],
   "index": {
@@ -562,6 +679,12 @@
         "message_count": 1,
         "first_message_id": 18,
         "last_message_id": 18
+      },
+      {
+        "date": "2024-07-04",
+        "message_count": 2,
+        "first_message_id": 26,
+        "last_message_id": 27
       },
       {
         "date": "2024-09-12",
@@ -614,11 +737,24 @@
         "last_message_id": 8
       },
       {
+        "date": "2025-09-19",
+        "message_count": 2,
+        "first_message_id": 29,
+        "last_message_id": 30
+      },
+      {
         "date": "sem-data",
         "message_count": 9,
         "first_message_id": 9,
         "last_message_id": 17,
         "note": "Mensagens de capturas de tela sem data absoluta (só rótulos relativos 'Friday'/'Today')."
+      },
+      {
+        "date": "sem-data",
+        "message_count": 1,
+        "first_message_id": 28,
+        "last_message_id": 28,
+        "note": "Mensagem de matéria sem data publicada: 'dois dias depois de um jantar com Vorcaro'."
       }
     ]
   }

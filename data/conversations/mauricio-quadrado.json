@@ -11,7 +11,7 @@
       "start": "2024-02-20",
       "end": "2024-05"
     },
-    "total_messages": 22,
+    "total_messages": 31,
     "source": "Representação da PF — RioPrevidência e Cláudio Castro (Pet 15.497), publicada pelo Poder360 em 13/09/2026",
     "source_detail": {
       "kind": "police-filing",
@@ -28,10 +28,17 @@
           "url": "https://noticias.uol.com.br/colunas/natalia-portinari/2026/11/13/relatorio-rejeitado-por-cupula-da-pf-cita-suspeita-de-moraes-antecipar-voto.htm",
           "made_public": "2026-11-13",
           "how": "Trechos citados na reportagem; partes resumidas marcadas como [teor: ...]."
+        },
+        {
+          "kind": "press-report",
+          "label": "O Globo — coluna de Malu Gaspar, 17/12/2026 — 'Em conversas com Vorcaro, Tanure admite ser sócio do Master e discute aportes em empresas'",
+          "url": "https://oglobo.globo.com/blogs/malu-gaspar/post/2026/12/em-conversas-com-vorcaro-tanure-admite-ser-socio-do-master-e-discute-aportes-em-empresas.ghtml",
+          "made_public": "2026-12-17",
+          "how": "Trechos citados na reportagem (ids 23-31); partes resumidas aparecem entre colchetes. Mensagens de abril/2024 sobre o nome do banco e a Emae, incluindo respostas de Tanure ('NT') repassadas por Quadrado."
         }
       ]
     },
-    "note": "Trechos citados em documentos da PF — a conversa completa não é pública. Atualizado com trechos citados pela UOL (13/11/2026); ids renumerados; mensagem de maio/2024 sem dia exato (date_precision: month).",
+    "note": "Trechos citados em documentos da PF — a conversa completa não é pública. Atualizado com trechos citados pela UOL (13/11/2026); ids renumerados; mensagem de maio/2024 sem dia exato (date_precision: month). Atualização 17/12/2026: ids 23-31 vêm da coluna de Malu Gaspar (O Globo), todos de abril/2024 sem dia nem hora (date_precision: month); a ordem entre eles segue a narrativa da matéria, e o array continua não cronológico em relação aos ids 1-22. Segundo a defesa de Vorcaro (citada na mesma matéria), a integridade das mensagens extraídas do celular dele não é reconhecida, com alegação de alterações na cadeia de custódia; a defesa de Tanure nega qualquer relação societária com o Master.",
     "editorial_notes": [
       {
         "message_id": 18,
@@ -44,6 +51,20 @@
       {
         "context_for_date": "2024-02-20",
         "note": "Segundo a UOL, Quadrado descreveu o placar de 3 a 3: Gilmar Mendes determinou o seguimento da norma e foi seguido por Fux e Toffoli; Fachin e Rosa Weber divergiram parcialmente; André Mendonça seguiu a divergência; Moraes 'parece que está do nosso lado'; faltavam Zanin e Nunes Marques (literal não publicado; cf. mensagem 14)."
+      },
+      {
+        "message_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "note": "Bloco de abril/2024 (O Globo, 17/12/2026): sugestão de 'NT' (Tanure) para o nome do banco (BIO / BANK ONE) e arranjo 50/50 na Emae. Mensagens 23, 24 e 29 têm autoria original de Tanure ou resposta a ele, repassadas por Quadrado. Contradição na matéria: ela diz que Augusto Lima encerrou a sociedade 'no mês seguinte' (maio/2024), mas a conversa Tanure–DV citada como de 04/07/2024 ainda trata da saída dele; ver o arquivo da conversa Nelson Tanure."
       }
     ]
   },
@@ -326,6 +347,143 @@
       "attachment": null,
       "urls": [],
       "source_cite": "UOL — Natália Portinari, 13/11/2026 — relatório rejeitado pela cúpula da PF"
+    },
+    {
+      "id": 23,
+      "timestamp": null,
+      "date": "2024-04",
+      "time": null,
+      "sender": "Mauricio Quadrado",
+      "content": "'BANK ONE. BIO- Banco de investimentos ONE'. Bio é vida, saúde financeira, modernidade, etc",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "date_precision": "month",
+      "source_cite": "O Globo — coluna de Malu Gaspar, 17/12/2026",
+      "forwarded": true,
+      "notes": "Matéria: em abril de 2024, 'dois meses após o anúncio da compra do Voiter', Quadrado encaminha a Vorcaro 'uma série de mensagens' escritas por 'NT' (como o grupo se referia a Nelson Tanure), sugerindo rebatizar o banco como Banco de Investimentos One (BIO). Só este trecho é citado; aspas simples e pontuação como publicadas. Dia e hora não informados."
+    },
+    {
+      "id": 24,
+      "timestamp": null,
+      "date": "2024-04",
+      "time": null,
+      "sender": "Mauricio Quadrado",
+      "content": "Puxa ficou ótimo. O ponto é que não é só Banco de Investimento",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "date_precision": "month",
+      "source_cite": "O Globo — coluna de Malu Gaspar, 17/12/2026",
+      "notes": "Resposta de Quadrado a Tanure, compartilhada por ele com Vorcaro na mesma sequência (segundo a matéria). Ordem em relação ao id 23 segue a narrativa; horário não informado."
+    },
+    {
+      "id": 25,
+      "timestamp": null,
+      "date": "2024-04",
+      "time": null,
+      "sender": "DV",
+      "content": "BIO parece banco de carbono e meio ambiente, não gosto muito",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "date_precision": "month",
+      "source_cite": "O Globo — coluna de Malu Gaspar, 17/12/2026",
+      "notes": "Dia e hora não informados."
+    },
+    {
+      "id": 26,
+      "timestamp": null,
+      "date": "2024-04",
+      "time": null,
+      "sender": "Mauricio Quadrado",
+      "content": "Para te falar a verdade não estou gostando de nada. One vai parecer que está falando 'UAN'",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "date_precision": "month",
+      "source_cite": "O Globo — coluna de Malu Gaspar, 17/12/2026",
+      "notes": "A matéria diz que Quadrado reproduz a sonoridade da palavra em inglês. Dia e hora não informados."
+    },
+    {
+      "id": 27,
+      "timestamp": null,
+      "date": "2024-04",
+      "time": null,
+      "sender": "DV",
+      "content": "[reagiu com uma risada e concordou; disse que preferia Titan, Onix ou manter o nome Voiter]",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "date_precision": "month",
+      "source_cite": "O Globo — coluna de Malu Gaspar, 17/12/2026",
+      "notes": "Paráfrase da matéria (sem texto literal). Segundo ela, a sugestão 'BIO' foi motivo de piada entre Quadrado e Vorcaro."
+    },
+    {
+      "id": 28,
+      "timestamp": null,
+      "date": "2024-04",
+      "time": null,
+      "sender": "DV",
+      "content": "[pediu a Quadrado para sondar com Tanure se ele toparia um arranjo \"50/50\" na Emae]",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "date_precision": "month",
+      "source_cite": "O Globo — coluna de Malu Gaspar, 17/12/2026",
+      "notes": "Matéria: 'após discutirem os possíveis novos nomes do Voiter'. Só '50/50' é literal; o resto é paráfrase. Emae = Empresa Metropolitana de Águas e Energia."
+    },
+    {
+      "id": 29,
+      "timestamp": null,
+      "date": "2024-04",
+      "time": null,
+      "sender": "Mauricio Quadrado",
+      "content": "Mauricio, eu acho excelente, sempre estamos trabalhando com 10%, seja na Alliança, Ligga [operadora telefônica controlada por Tanure], e meu pedido no novo Bsnco Voiter [sic]. Vamos combinar sim, o importante é a sociedade e parceria",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "date_precision": "month",
+      "source_cite": "O Globo — coluna de Malu Gaspar, 17/12/2026",
+      "forwarded": true,
+      "notes": "Resposta de 'NT' (Tanure) à sondagem, repassada por Quadrado a Vorcaro. O colchete '[operadora telefônica controlada por Tanure]' e o '[sic]' são da matéria; grafia 'Bsnco' como publicada. Autoria original é de Tanure, mas a mensagem aparece nesta conversa enviada por Quadrado."
+    },
+    {
+      "id": 30,
+      "timestamp": null,
+      "date": "2024-04",
+      "time": null,
+      "sender": "DV",
+      "content": "[disse que não entendeu a posição de Tanure]",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "date_precision": "month",
+      "source_cite": "O Globo — coluna de Malu Gaspar, 17/12/2026",
+      "notes": "Paráfrase da matéria (sem texto literal)."
+    },
+    {
+      "id": 31,
+      "timestamp": null,
+      "date": "2024-04",
+      "time": null,
+      "sender": "Mauricio Quadrado",
+      "content": "Ele quer 10% de pref [preferência] do Voiter. O resto é o que nós tínhamos combinado. Ou seja, ele topa a Emae meio a meio",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "date_precision": "month",
+      "source_cite": "O Globo — coluna de Malu Gaspar, 17/12/2026",
+      "notes": "O colchete '[preferência]' é acréscimo editorial da matéria. Dia e hora não informados."
     }
   ],
   "index": {
@@ -341,6 +499,14 @@
         "message_count": 12,
         "first_message_id": 1,
         "last_message_id": 12
+      },
+      {
+        "date": "2024-04",
+        "message_count": 9,
+        "first_message_id": 23,
+        "last_message_id": 31,
+        "precision": "month",
+        "note": "Mensagens de abril/2024 sem dia exato (O Globo, 17/12/2026)."
       },
       {
         "date": "2024-05",
