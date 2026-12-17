@@ -7,18 +7,163 @@
     "saved_as": null,
     "phone": null,
     "date_range": {
-      "start": "2024-10-12",
+      "start": "2024-07-03",
       "end": "2024-12-22"
     },
-    "total_messages": 18,
+    "total_messages": 27,
     "sources": [
-      "Capturas de tela do usuário — WhatsApp Chat - Paulo Henrique PH BRB (imagens 1–5: 22/12/2024, 31/10/2024, sem data, 20/10/2024, 12/10/2024); arquivos HZqaTi5XgAAqeND.jpeg, HZqaTQSXAAAqPSr.jpeg, HZqaS4PW8AAfTN6.jpeg, HZqaSl3XkAAKcme.jpeg, HZqaSPHWEAApRZz.jpeg; veículo original não identificado"
+      "Capturas de tela do usuário — WhatsApp Chat - Paulo Henrique PH BRB (imagens 1–5: 22/12/2024, 31/10/2024, sem data, 20/10/2024, 12/10/2024); arquivos HZqaTi5XgAAqeND.jpeg, HZqaTQSXAAAqPSr.jpeg, HZqaS4PW8AAfTN6.jpeg, HZqaSl3XkAAKcme.jpeg, HZqaSPHWEAApRZz.jpeg; veículo original não identificado",
+      "UOL — reconstrução gráfica de trechos da conversa (3 e 8/07/2024), a partir de mensagens do celular de Daniel Vorcaro apreendido pela PF e obtido pelo UOL; arquivo 'conversa-entre-daniel-vorcaro-e-paulo-henrique-costa-entao-presidente-do-brb-em-julho-de-2024-1797514637377_v2_750x1.png'; reportagem de origem não identificada"
     ],
-    "note": "Mensagens literais transcritas de 5 capturas de tela do WhatsApp (fuso -03:00); a conversa completa não consta. O número de telefone não aparece nas capturas (tarja/omitido) e fica nulo. O rótulo do contato é 'Paulo Henrique PH BRB', conforme a captura; nenhuma identificação adicional foi acrescentada. Remetente 'DV' = balões verdes (enviados), com o nome 'DV' na captura quando visível; as demais mensagens são do contato. Ordem cronológica: 12/10, 20/10, 31/10 e 22/12/2024. A mensagem da imagem 3 não tem data nem horário nas capturas: date 'sem-data', timestamp_unknown true, no fim do arquivo e em bloco próprio no index. Datas e horários completos nas demais (segundos e fuso conforme as capturas). Sem paráfrases."
+    "note": "Mensagens literais transcritas de 5 capturas de tela do WhatsApp (fuso -03:00); a conversa completa não consta. O número de telefone não aparece nas capturas (tarja/omitido) e fica nulo. O rótulo do contato é 'Paulo Henrique PH BRB', conforme a captura; nenhuma identificação adicional foi acrescentada. Remetente 'DV' = balões verdes (enviados), com o nome 'DV' na captura quando visível; as demais mensagens são do contato. Ordem cronológica: 12/10, 20/10, 31/10 e 22/12/2024. A mensagem da imagem 3 não tem data nem horário nas capturas: date 'sem-data', timestamp_unknown true, no fim do arquivo e em bloco próprio no index. Datas e horários completos nas demais (segundos e fuso conforme as capturas). Sem paráfrases. Atualização 17/12/2026: ids 1-9 (03 e 08/07/2024) vêm de uma imagem de reconstrução gráfica do UOL (rodapé: 'Reconstrução de trechos da conversa, a partir de mensagens do celular de Daniel Vorcaro, apreendido pela PF e obtido pelo UOL'), não de captura de tela; mostra só HH:MM, então segundos :00 e fuso -03:00 foram assumidos. A imagem rotula o contato como 'Paulo Henrique Costa' e Vorcaro como 'Daniel Vorcaro'; foram mantidos os rótulos deste arquivo ('Paulo Henrique PH BRB' e 'DV') e a identificação do contato como o mesmo das capturas é premissa, não confirmada pelas fontes. Por isso os ids anteriores foram renumerados (+9; antigos 1-18 viraram 10-27); nenhum campo 'quoted' depende de id."
   },
   "messages": [
     {
       "id": 1,
+      "timestamp": "2024-07-03T18:46:00-03:00",
+      "date": "2024-07-03",
+      "time": "18:46:00",
+      "sender": "DV",
+      "content": "Opa",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Reconstrução gráfica da conversa 'Paulo Henrique Costa — conversa com Daniel Vorcaro' (imagem 'conversa-entre-daniel-vorcaro-e-paulo-henrique-costa-entao-presidente-do-brb-em-julho-de-2024'), UOL, a partir do celular de Vorcaro apreendido pela PF",
+      "notes": "Reconstrução gráfica (não é captura de tela): imagem mostra só HH:MM; segundos :00 e fuso -03:00 assumidos."
+    },
+    {
+      "id": 2,
+      "timestamp": "2024-07-03T18:46:00-03:00",
+      "date": "2024-07-03",
+      "time": "18:46:00",
+      "sender": "DV",
+      "content": "Daniel Vorcaro",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Reconstrução gráfica da conversa 'Paulo Henrique Costa — conversa com Daniel Vorcaro' (imagem 'conversa-entre-daniel-vorcaro-e-paulo-henrique-costa-entao-presidente-do-brb-em-julho-de-2024'), UOL, a partir do celular de Vorcaro apreendido pela PF",
+      "notes": "Reconstrução gráfica (não é captura de tela): imagem mostra só HH:MM; segundos :00 e fuso -03:00 assumidos. O balão contém apenas o nome 'Daniel Vorcaro' (sem rótulo de remetente por ser sequência de balões do mesmo remetente); a imagem não indica se é um contato compartilhado."
+    },
+    {
+      "id": 3,
+      "timestamp": "2024-07-03T18:46:00-03:00",
+      "date": "2024-07-03",
+      "time": "18:46:00",
+      "sender": "Paulo Henrique PH BRB",
+      "content": "Fechado.",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Reconstrução gráfica da conversa 'Paulo Henrique Costa — conversa com Daniel Vorcaro' (imagem 'conversa-entre-daniel-vorcaro-e-paulo-henrique-costa-entao-presidente-do-brb-em-julho-de-2024'), UOL, a partir do celular de Vorcaro apreendido pela PF",
+      "notes": "Reconstrução gráfica (não é captura de tela): imagem mostra só HH:MM; segundos :00 e fuso -03:00 assumidos."
+    },
+    {
+      "id": 4,
+      "timestamp": "2024-07-03T20:14:00-03:00",
+      "date": "2024-07-03",
+      "time": "20:14:00",
+      "sender": "Paulo Henrique PH BRB",
+      "content": "Temos muita coisa para construir",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Reconstrução gráfica da conversa 'Paulo Henrique Costa — conversa com Daniel Vorcaro' (imagem 'conversa-entre-daniel-vorcaro-e-paulo-henrique-costa-entao-presidente-do-brb-em-julho-de-2024'), UOL, a partir do celular de Vorcaro apreendido pela PF",
+      "notes": "Reconstrução gráfica (não é captura de tela): imagem mostra só HH:MM; segundos :00 e fuso -03:00 assumidos."
+    },
+    {
+      "id": 5,
+      "timestamp": "2024-07-03T20:14:00-03:00",
+      "date": "2024-07-03",
+      "time": "20:14:00",
+      "sender": "Paulo Henrique PH BRB",
+      "content": "Fiquei bem animado com a conversa",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Reconstrução gráfica da conversa 'Paulo Henrique Costa — conversa com Daniel Vorcaro' (imagem 'conversa-entre-daniel-vorcaro-e-paulo-henrique-costa-entao-presidente-do-brb-em-julho-de-2024'), UOL, a partir do celular de Vorcaro apreendido pela PF",
+      "notes": "Reconstrução gráfica (não é captura de tela): imagem mostra só HH:MM; segundos :00 e fuso -03:00 assumidos."
+    },
+    {
+      "id": 6,
+      "timestamp": "2024-07-03T20:17:00-03:00",
+      "date": "2024-07-03",
+      "time": "20:17:00",
+      "sender": "DV",
+      "content": "Tambem estou demais! Vai ser porrada essa parceria",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Reconstrução gráfica da conversa 'Paulo Henrique Costa — conversa com Daniel Vorcaro' (imagem 'conversa-entre-daniel-vorcaro-e-paulo-henrique-costa-entao-presidente-do-brb-em-julho-de-2024'), UOL, a partir do celular de Vorcaro apreendido pela PF",
+      "notes": "Reconstrução gráfica (não é captura de tela): imagem mostra só HH:MM; segundos :00 e fuso -03:00 assumidos."
+    },
+    {
+      "id": 7,
+      "timestamp": "2024-07-08T20:04:00-03:00",
+      "date": "2024-07-08",
+      "time": "20:04:00",
+      "sender": "Paulo Henrique PH BRB",
+      "content": "Seja bem vindo ao Banco BRB!",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Reconstrução gráfica da conversa 'Paulo Henrique Costa — conversa com Daniel Vorcaro' (imagem 'conversa-entre-daniel-vorcaro-e-paulo-henrique-costa-entao-presidente-do-brb-em-julho-de-2024'), UOL, a partir do celular de Vorcaro apreendido pela PF",
+      "notes": "Reconstrução gráfica (não é captura de tela): imagem mostra só HH:MM; segundos :00 e fuso -03:00 assumidos."
+    },
+    {
+      "id": 8,
+      "timestamp": "2024-07-08T20:04:00-03:00",
+      "date": "2024-07-08",
+      "time": "20:04:00",
+      "sender": "Paulo Henrique PH BRB",
+      "content": "Parabéns por tudo",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Reconstrução gráfica da conversa 'Paulo Henrique Costa — conversa com Daniel Vorcaro' (imagem 'conversa-entre-daniel-vorcaro-e-paulo-henrique-costa-entao-presidente-do-brb-em-julho-de-2024'), UOL, a partir do celular de Vorcaro apreendido pela PF",
+      "notes": "Reconstrução gráfica (não é captura de tela): imagem mostra só HH:MM; segundos :00 e fuso -03:00 assumidos."
+    },
+    {
+      "id": 9,
+      "timestamp": "2024-07-08T20:24:00-03:00",
+      "date": "2024-07-08",
+      "time": "20:24:00",
+      "sender": "DV",
+      "content": "Boaaa",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Reconstrução gráfica da conversa 'Paulo Henrique Costa — conversa com Daniel Vorcaro' (imagem 'conversa-entre-daniel-vorcaro-e-paulo-henrique-costa-entao-presidente-do-brb-em-julho-de-2024'), UOL, a partir do celular de Vorcaro apreendido pela PF",
+      "notes": "Reconstrução gráfica (não é captura de tela): imagem mostra só HH:MM; segundos :00 e fuso -03:00 assumidos."
+    },
+    {
+      "id": 10,
       "timestamp": "2024-10-12T11:56:20-03:00",
       "date": "2024-10-12",
       "time": "11:56:20",
@@ -34,7 +179,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00)."
     },
     {
-      "id": 2,
+      "id": 11,
       "timestamp": "2024-10-12T12:06:37-03:00",
       "date": "2024-10-12",
       "time": "12:06:37",
@@ -50,7 +195,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00)."
     },
     {
-      "id": 3,
+      "id": 12,
       "timestamp": "2024-10-12T12:22:53-03:00",
       "date": "2024-10-12",
       "time": "12:22:53",
@@ -66,7 +211,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00). Resposta com citação da mensagem das 11:56:20. Duplo check azul (lida)."
     },
     {
-      "id": 4,
+      "id": 13,
       "timestamp": "2024-10-12T13:40:46-03:00",
       "date": "2024-10-12",
       "time": "13:40:46",
@@ -82,7 +227,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00). Emoji (aperto de mãos)."
     },
     {
-      "id": 5,
+      "id": 14,
       "timestamp": "2024-10-20T11:56:32-03:00",
       "date": "2024-10-20",
       "time": "11:56:32",
@@ -98,7 +243,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00)."
     },
     {
-      "id": 6,
+      "id": 15,
       "timestamp": "2024-10-20T11:56:47-03:00",
       "date": "2024-10-20",
       "time": "11:56:47",
@@ -114,7 +259,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00)."
     },
     {
-      "id": 7,
+      "id": 16,
       "timestamp": "2024-10-20T11:56:58-03:00",
       "date": "2024-10-20",
       "time": "11:56:58",
@@ -130,7 +275,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00)."
     },
     {
-      "id": 8,
+      "id": 17,
       "timestamp": "2024-10-20T11:57:30-03:00",
       "date": "2024-10-20",
       "time": "11:57:30",
@@ -146,7 +291,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00). Duplo check azul (lida)."
     },
     {
-      "id": 9,
+      "id": 18,
       "timestamp": "2024-10-31T08:43:33-03:00",
       "date": "2024-10-31",
       "time": "08:43:33",
@@ -162,7 +307,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00). Mensagem única (balão verde, enviada por DV; o nome do remetente não aparece na captura). Os espaços entre linhas foram reproduzidos conforme a captura; há um espaço maior após 'Diferenca = 1.241'. Duplo check azul (lida)."
     },
     {
-      "id": 10,
+      "id": 19,
       "timestamp": "2024-12-22T19:14:15-03:00",
       "date": "2024-12-22",
       "time": "19:14:15",
@@ -178,7 +323,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00). A borda de um balão anterior aparece cortada no topo da captura; não transcrito."
     },
     {
-      "id": 11,
+      "id": 20,
       "timestamp": "2024-12-22T19:14:30-03:00",
       "date": "2024-12-22",
       "time": "19:14:30",
@@ -194,7 +339,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00)."
     },
     {
-      "id": 12,
+      "id": 21,
       "timestamp": "2024-12-22T19:15:14-03:00",
       "date": "2024-12-22",
       "time": "19:15:14",
@@ -210,7 +355,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00)."
     },
     {
-      "id": 13,
+      "id": 22,
       "timestamp": "2024-12-22T19:15:43-03:00",
       "date": "2024-12-22",
       "time": "19:15:43",
@@ -226,7 +371,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00)."
     },
     {
-      "id": 14,
+      "id": 23,
       "timestamp": "2024-12-22T19:16:32-03:00",
       "date": "2024-12-22",
       "time": "19:16:32",
@@ -242,7 +387,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00)."
     },
     {
-      "id": 15,
+      "id": 24,
       "timestamp": "2024-12-22T19:17:05-03:00",
       "date": "2024-12-22",
       "time": "19:17:05",
@@ -258,7 +403,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00)."
     },
     {
-      "id": 16,
+      "id": 25,
       "timestamp": "2024-12-22T19:17:31-03:00",
       "date": "2024-12-22",
       "time": "19:17:31",
@@ -274,7 +419,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00)."
     },
     {
-      "id": 17,
+      "id": 26,
       "timestamp": "2024-12-22T19:18:08-03:00",
       "date": "2024-12-22",
       "time": "19:18:08",
@@ -290,7 +435,7 @@
       "notes": "Captura de tela do WhatsApp (fuso -03:00). Grafia conforme a captura ('para ano aí e aqui')."
     },
     {
-      "id": 18,
+      "id": 27,
       "timestamp": null,
       "date": "sem-data",
       "time": null,
@@ -310,34 +455,46 @@
   "index": {
     "dates": [
       {
+        "date": "2024-07-03",
+        "message_count": 6,
+        "first_message_id": 1,
+        "last_message_id": 6
+      },
+      {
+        "date": "2024-07-08",
+        "message_count": 3,
+        "first_message_id": 7,
+        "last_message_id": 9
+      },
+      {
         "date": "2024-10-12",
         "message_count": 4,
-        "first_message_id": 1,
-        "last_message_id": 4
+        "first_message_id": 10,
+        "last_message_id": 13
       },
       {
         "date": "2024-10-20",
         "message_count": 4,
-        "first_message_id": 5,
-        "last_message_id": 8
+        "first_message_id": 14,
+        "last_message_id": 17
       },
       {
         "date": "2024-10-31",
         "message_count": 1,
-        "first_message_id": 9,
-        "last_message_id": 9
+        "first_message_id": 18,
+        "last_message_id": 18
       },
       {
         "date": "2024-12-22",
         "message_count": 8,
-        "first_message_id": 10,
-        "last_message_id": 17
+        "first_message_id": 19,
+        "last_message_id": 26
       },
       {
         "date": "sem-data",
         "message_count": 1,
-        "first_message_id": 18,
-        "last_message_id": 18
+        "first_message_id": 27,
+        "last_message_id": 27
       }
     ]
   }
