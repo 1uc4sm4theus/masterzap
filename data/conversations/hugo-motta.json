@@ -10,9 +10,9 @@
       "start": "2024-03-09",
       "end": "2025-08"
     },
-    "total_messages": 69,
-    "source": "Poder360 (prints com marca d'água 'PODER 360', material extraído pela Polícia Federal do celular de Daniel Vorcaro); Folha de S.Paulo — Constança Rezende: https://www1.folha.uol.com.br/poder/2026/09/mensagens-de-motta-com-vorcaro-citam-sociedade-em-negocio-e-discussao-sobre-projeto-de-lei-na-camara.shtml; Folha de S.Paulo — José Marques e Constança Rezende (proximidade / Mônaco / camarote); O Globo — Sarah Teófilo e Pepita Ortega, 29/09/2026; CNN Brasil — Matheus Teixeira, 29/09/2026; Fatos Online (primeira divulgação do recorte de 2024). Atualização 18/10/2026: ids 23-37 (15/05/2024) vêm de 1 captura de tela de reprodução editorial, sem marca d'água do Poder360 e sem matéria de origem informada.",
-    "note": "Apenas a conversa entre DV (Daniel Vorcaro) e Hugo Motta; a conversa de DV com o motorista Sidney foi removida. 'original_id' aponta para o id no JSON completo. Mensagens com source='screenshot' foram transcritas literalmente dos prints (grafia e pontuação originais preservadas; horários em -03:00). Mensagens com source='press' vêm de trechos publicados pela imprensa, sem print disponível, e não foram verificadas contra imagem; as marcadas type='summary' são resumos jornalísticos, não citações. Números de telefone e parte dos nomes de contato estão tarjados nos prints originais. Atualização 18/10/2026: foram inseridas 15 mensagens de 15/05/2024 (ids 23-37, original_id null, pois não constam do JSON completo de origem). Por isso os ids das mensagens seguintes foram renumerados (+15; antigos 23-54 viraram 38-69) e os reply_to_id foram remapeados; original_id foi preservado. Os ids 1-22 não mudaram. No print novo só aparece HH:MM (segundos :00) e o fuso -03:00 foi assumido, embora o cabeçalho cite Nova York."
+    "total_messages": 71,
+    "source": "Poder360 (prints com marca d'água 'PODER 360', material extraído pela Polícia Federal do celular de Daniel Vorcaro); Folha de S.Paulo — Constança Rezende: https://www1.folha.uol.com.br/poder/2026/09/mensagens-de-motta-com-vorcaro-citam-sociedade-em-negocio-e-discussao-sobre-projeto-de-lei-na-camara.shtml; Folha de S.Paulo — José Marques e Constança Rezende (proximidade / Mônaco / camarote); O Globo — Sarah Teófilo e Pepita Ortega, 29/09/2026; CNN Brasil — Matheus Teixeira, 29/09/2026; Fatos Online (primeira divulgação do recorte de 2024). Atualização 18/10/2026: ids 23-37 (15/05/2024) vêm de 1 captura de tela de reprodução editorial, sem marca d'água do Poder360 e sem matéria de origem informada. Atualização 17/12/2026: ids 69-70 (17/07/2025) vêm de trecho de matéria colado pelo usuário (links da BNews; matéria de origem e data de publicação não informadas).",
+    "note": "Apenas a conversa entre DV (Daniel Vorcaro) e Hugo Motta; a conversa de DV com o motorista Sidney foi removida. 'original_id' aponta para o id no JSON completo. Mensagens com source='screenshot' foram transcritas literalmente dos prints (grafia e pontuação originais preservadas; horários em -03:00). Mensagens com source='press' vêm de trechos publicados pela imprensa, sem print disponível, e não foram verificadas contra imagem; as marcadas type='summary' são resumos jornalísticos, não citações. Números de telefone e parte dos nomes de contato estão tarjados nos prints originais. Atualização 18/10/2026: foram inseridas 15 mensagens de 15/05/2024 (ids 23-37, original_id null, pois não constam do JSON completo de origem). Por isso os ids das mensagens seguintes foram renumerados (+15; antigos 23-54 viraram 38-69) e os reply_to_id foram remapeados; original_id foi preservado. Os ids 1-22 não mudaram. No print novo só aparece HH:MM (segundos :00) e o fuso -03:00 foi assumido, embora o cabeçalho cite Nova York. Atualização 17/12/2026: foram inseridas 2 mensagens de 17/07/2025 (ids 69-70, original_id null, source 'press', verified false); a antiga id 69 (resumo de 2025-08, original_id 55) virou id 71. Os ids 1-68 não mudaram e nenhum reply_to_id é afetado."
   },
   "messages": [
     {
@@ -1309,6 +1309,44 @@
     },
     {
       "id": 69,
+      "original_id": null,
+      "timestamp": "2025-07-17T20:56:00-03:00",
+      "date": "2025-07-17",
+      "time": "20:56:00",
+      "sender": "Hugo Motta",
+      "content": "Galípolo ficou de ir lá para casa de Davi quando encerrase a reunião. Eu tava decolando quando Davi me ligou para dizer isso",
+      "type": "text",
+      "reply_to_id": null,
+      "is_forwarded": false,
+      "is_edited": false,
+      "attachment": null,
+      "reaction": null,
+      "urls": [],
+      "source": "press",
+      "verified": false,
+      "notes": "Trecho citado em matéria que menciona, como contexto, os presidentes da Câmara (Hugo Motta) e do Senado (Davi Alcolumbre) e Galípolo (presidente do Banco Central); a matéria diz que Motta mencionou a Vorcaro 'um possível encontro entre Alcolumbre e Galípolo'. Hora 20h56 informada pela reportagem (segundos preenchidos com :00; fuso -03:00 assumido). Grafia 'encerrase' como publicada. 'Davi' = Davi Alcolumbre segundo o contexto da matéria. Sem print disponível; a matéria de origem não foi informada (só links da BNews no trecho colado); não verificado contra imagem. Trecho possivelmente parte de mensagem maior."
+    },
+    {
+      "id": 70,
+      "original_id": null,
+      "timestamp": "2025-07-17",
+      "date": "2025-07-17",
+      "time": null,
+      "sender": "Hugo Motta",
+      "content": "[disse que mandou mensagem para os dois]",
+      "type": "summary",
+      "reply_to_id": null,
+      "is_forwarded": false,
+      "is_edited": false,
+      "attachment": null,
+      "reaction": null,
+      "urls": [],
+      "source": "press",
+      "verified": false,
+      "notes": "Paráfrase da matéria: 'cerca de 20 minutos depois' da mensagem das 20h56 (id 69), ou seja, por volta de 21h16, Motta afirma que mandou mensagem 'para os dois'; a matéria não explicita quem são (provavelmente Alcolumbre e Galípolo, pelo contexto). Hora aproximada não gravada em time. Resumo jornalístico, não é citação literal; sem print disponível."
+    },
+    {
+      "id": 71,
       "original_id": 55,
       "timestamp": "2025-08",
       "date": "2025-08",
@@ -1402,10 +1440,16 @@
         "last_message_id": 68
       },
       {
+        "date": "2025-07-17",
+        "message_count": 2,
+        "first_message_id": 69,
+        "last_message_id": 70
+      },
+      {
         "date": "2025-08",
         "message_count": 1,
-        "first_message_id": 69,
-        "last_message_id": 69
+        "first_message_id": 71,
+        "last_message_id": 71
       }
     ]
   }
