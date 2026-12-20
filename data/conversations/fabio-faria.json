@@ -10,7 +10,7 @@
       "start": "2023-10-24",
       "end": "2024-10"
     },
-    "total_messages": 314,
+    "total_messages": 322,
     "sources": [
       "IPJ-A nº 3298613/2026 — NADIP/DFIN/CGRC/DICOR/PF",
       "Relatório da PF citado pela piauí em 10–11/09/2026",
@@ -29,9 +29,10 @@
       "Reportagem fornecida pelo usuário em 26/11/2026 — mensagens de mar/2024 ('Turma não tá de brincadeira pqp') e set/2024 ('Me ligou maluco' … 'Fui pra cima do André com tudo'); veículo não identificado",
       "Mensagem fornecida pelo usuário em 26/11/2026 — 28/03/2024 10:20:41 ('Ou no banco'); fonte original não identificada",
       "Reportagem colada pelo usuário em 15/12/2026 — mensagens extraídas pela PF do celular de Vorcaro (conversa com Fábio Faria sobre a revista piauí: 'Seria legal a Vivi assinar', 'Não sei se o Alexandre autorizaria', 'o que merece é um aperto do Alexandre'); veículo não identificado",
-      "Capturas de tela do usuário — WhatsApp Chat - Fábio Faria (03/10/2024, 13:32–14:41, -03:00): 3 imagens"
+      "Capturas de tela do usuário — WhatsApp Chat - Fábio Faria (03/10/2024, 13:32–14:41, -03:00): 3 imagens",
+      "Captura de tela do usuário (22/05/2024) — WhatsApp Chat - Fábio Faria"
     ],
-    "note": "Trechos citados em relatório policial e reportagens — a conversa completa não consta dos documentos. Mensagens de 24–31/10/2023 e de 09–19/02/2024 não têm horário publicado. Paráfrases da reportagem ([teor: ...]) foram removidas; restam apenas mensagens literais. Atualização de 15/11/2026: acrescentadas 27 mensagens literais da reportagem e do infográfico da piauí (nov/2023, 29/03/2024, abr/2024, jun/2024, 14/08/2024, 26/08/2024 e set/2024); ids renumerados e as novas trazem o campo 'notes'. Datas parciais ('2023-11', '2024-04', '2024-06', '2024-09') têm timestamp e time nulos; as de 13/11 e 15/11/2023 têm data inferida pela ordem da reportagem. Os ids 'Matou a gente.', 'Comecei a suar.', 'Pqp.' não têm data na reportagem; o mês 2024-09 é estimativa baseada em fontes externas (ver notes) e ficaram no fim do arquivo. As mensagens de 23/07/2024 mantêm os caracteres '?' da captura original. Atualização de 20/11/2026: acrescentadas 8 mensagens literais de 28/03/2024 (captura de tela do WhatsApp, com horário e fuso); ids renumerados. Atualização de 20/11/2026 (2ª rodada): corrigidas e expandidas mensagens de 09/02/2024 (encaminhadas DV, chamadas, 'Qual?', chamada 02:36, imagem+ADC 81, Ok — conforme capturas IPJ-A 576/2026 e imagem 3 do usuário); acrescentadas 13 mensagens de 28/03/2024 (imagens 1 e 2 do usuário); ids renumerados sequencialmente; index atualizado. Atualização de 23/11/2026: acrescentadas 2 mensagens literais de 16/07/2024 (Vorcaro: 'bolsominion'/casa em Orlando; Faria: 'Tem que meter ele no bolo'), sem horário, posicionadas antes das mensagens com horário do mesmo dia; a pergunta de Faria ('de quem se tratava') é paráfrase e foi omitida; ids renumerados. Atualização de 24/11/2026: acrescentadas 9 mensagens literais de 07/04/2024 (captura de tela do WhatsApp, com horário e sem fuso: rascunho em inglês dirigido a 'Elon' e a troca com Vorcaro, 13:05–13:25), posicionadas entre 06/04 e 17/04; ids renumerados sequencialmente; index atualizado. Atualização de 24/11/2026 (2ª rodada): acrescentadas 16 mensagens — 8 de 06/04/2024 (≈20h, da coluna de Fábio Serapião/UOL de 29/09/2026: respostas de Faria 'Claro né'…'Pediu pra eu falar c ele', 'Vc unico (sic)', 'Pra resolver isso', trecho parcial '1 bi'/'EUA pode falar tudo' e 'É mas tem que mostrar outro lado pro Elon', esta de Vorcaro, conforme a matéria) e 8 de 07/04/2024 (2ª captura do WhatsApp, 13:25–15:09, incluindo a versão revisada do texto a Elon às 13:38); paráfrases da matéria omitidas; ids renumerados sequencialmente; index atualizado. Atualização de 26/11/2026: acrescentadas 8 mensagens literais fornecidas pelo usuário — 1 de 28/03/2024 às 10:20:41 (Faria: 'Ou no banco'), posicionada após a das 10:20:04; 1 de março de 2024 sem dia nem horário (Vorcaro: 'Turma não tá de brincadeira pqp'), com data parcial '2024-03', posicionada no início do bloco de março; e 6 de setembro de 2024 sem dia nem horário (Faria: 'Me ligou maluco' … 'Fui pra cima do André com tudo'), com data parcial '2024-09', posicionadas no fim do arquivo, após as três mensagens de 2024-09 já existentes, na ordem fornecida (ordem relativa entre os dois grupos desconhecida). Veículo das reportagens não identificado. Ids renumerados sequencialmente; index atualizado. Atualização de 15/12/2026: acrescentadas 3 mensagens literais de Faria (ids 285–287) da reportagem sobre as mensagens extraídas pela PF do celular de Vorcaro ('Seria legal a Vivi assinar'; 'Não sei se o Alexandre autorizaria'; trecho parcial '... o que merece é um aperto do Alexandre ... o recado pro Itaú'). A reportagem não informa data nem horário: timestamp e time ficam nulos, date recebe 'sem-data' e timestamp_unknown é true, sem data inventada ou inferida; as mensagens ficam no fim do arquivo, em bloco próprio no index com date 'sem-data'. Paráfrases omitidas; ids anteriores inalterados; index e total_messages atualizados. Atualização de 16/12/2026: acrescentadas 27 mensagens literais de 03/10/2024 (3 capturas de tela, com horário e fuso -03:00, 13:32:31–14:41:52) e datadas as ids 285-286 ('Seria legal a Vivi assinar', 'Não sei se o Alexandre autorizaria'), antes 'sem-data'; o trecho parcial da antiga id 287 passou a 03/10/2024 com data inferida e horário desconhecido. Bloco de 03/10/2024 = ids 285-314, posicionado após 2024-09. A primeira bolha da imagem 2 (13:32:31, DV, conteúdo cortado) não foi transcrita. Ids anteriores inalterados; index e total_messages atualizados."
+    "note": "Trechos citados em relatório policial e reportagens — a conversa completa não consta dos documentos. Mensagens de 24–31/10/2023 e de 09–19/02/2024 não têm horário publicado. Paráfrases da reportagem ([teor: ...]) foram removidas; restam apenas mensagens literais. Atualização de 15/11/2026: acrescentadas 27 mensagens literais da reportagem e do infográfico da piauí (nov/2023, 29/03/2024, abr/2024, jun/2024, 14/08/2024, 26/08/2024 e set/2024); ids renumerados e as novas trazem o campo 'notes'. Datas parciais ('2023-11', '2024-04', '2024-06', '2024-09') têm timestamp e time nulos; as de 13/11 e 15/11/2023 têm data inferida pela ordem da reportagem. Os ids 'Matou a gente.', 'Comecei a suar.', 'Pqp.' não têm data na reportagem; o mês 2024-09 é estimativa baseada em fontes externas (ver notes) e ficaram no fim do arquivo. As mensagens de 23/07/2024 mantêm os caracteres '?' da captura original. Atualização de 20/11/2026: acrescentadas 8 mensagens literais de 28/03/2024 (captura de tela do WhatsApp, com horário e fuso); ids renumerados. Atualização de 20/11/2026 (2ª rodada): corrigidas e expandidas mensagens de 09/02/2024 (encaminhadas DV, chamadas, 'Qual?', chamada 02:36, imagem+ADC 81, Ok — conforme capturas IPJ-A 576/2026 e imagem 3 do usuário); acrescentadas 13 mensagens de 28/03/2024 (imagens 1 e 2 do usuário); ids renumerados sequencialmente; index atualizado. Atualização de 23/11/2026: acrescentadas 2 mensagens literais de 16/07/2024 (Vorcaro: 'bolsominion'/casa em Orlando; Faria: 'Tem que meter ele no bolo'), sem horário, posicionadas antes das mensagens com horário do mesmo dia; a pergunta de Faria ('de quem se tratava') é paráfrase e foi omitida; ids renumerados. Atualização de 24/11/2026: acrescentadas 9 mensagens literais de 07/04/2024 (captura de tela do WhatsApp, com horário e sem fuso: rascunho em inglês dirigido a 'Elon' e a troca com Vorcaro, 13:05–13:25), posicionadas entre 06/04 e 17/04; ids renumerados sequencialmente; index atualizado. Atualização de 24/11/2026 (2ª rodada): acrescentadas 16 mensagens — 8 de 06/04/2024 (≈20h, da coluna de Fábio Serapião/UOL de 29/09/2026: respostas de Faria 'Claro né'…'Pediu pra eu falar c ele', 'Vc unico (sic)', 'Pra resolver isso', trecho parcial '1 bi'/'EUA pode falar tudo' e 'É mas tem que mostrar outro lado pro Elon', esta de Vorcaro, conforme a matéria) e 8 de 07/04/2024 (2ª captura do WhatsApp, 13:25–15:09, incluindo a versão revisada do texto a Elon às 13:38); paráfrases da matéria omitidas; ids renumerados sequencialmente; index atualizado. Atualização de 26/11/2026: acrescentadas 8 mensagens literais fornecidas pelo usuário — 1 de 28/03/2024 às 10:20:41 (Faria: 'Ou no banco'), posicionada após a das 10:20:04; 1 de março de 2024 sem dia nem horário (Vorcaro: 'Turma não tá de brincadeira pqp'), com data parcial '2024-03', posicionada no início do bloco de março; e 6 de setembro de 2024 sem dia nem horário (Faria: 'Me ligou maluco' … 'Fui pra cima do André com tudo'), com data parcial '2024-09', posicionadas no fim do arquivo, após as três mensagens de 2024-09 já existentes, na ordem fornecida (ordem relativa entre os dois grupos desconhecida). Veículo das reportagens não identificado. Ids renumerados sequencialmente; index atualizado. Atualização de 15/12/2026: acrescentadas 3 mensagens literais de Faria (ids 285–287) da reportagem sobre as mensagens extraídas pela PF do celular de Vorcaro ('Seria legal a Vivi assinar'; 'Não sei se o Alexandre autorizaria'; trecho parcial '... o que merece é um aperto do Alexandre ... o recado pro Itaú'). A reportagem não informa data nem horário: timestamp e time ficam nulos, date recebe 'sem-data' e timestamp_unknown é true, sem data inventada ou inferida; as mensagens ficam no fim do arquivo, em bloco próprio no index com date 'sem-data'. Paráfrases omitidas; ids anteriores inalterados; index e total_messages atualizados. Atualização de 16/12/2026: acrescentadas 27 mensagens literais de 03/10/2024 (3 capturas de tela, com horário e fuso -03:00, 13:32:31–14:41:52) e datadas as ids 285-286 ('Seria legal a Vivi assinar', 'Não sei se o Alexandre autorizaria'), antes 'sem-data'; o trecho parcial da antiga id 287 passou a 03/10/2024 com data inferida e horário desconhecido. Bloco de 03/10/2024 = ids 285-314, posicionado após 2024-09. A primeira bolha da imagem 2 (13:32:31, DV, conteúdo cortado) não foi transcrita. Ids anteriores inalterados; index e total_messages atualizados. Atualização de 20/12/2026: acrescentadas 8 mensagens literais de 22/05/2024 (captura de tela do WhatsApp, com horário e fuso -03:00, 10:39:57–10:46:03), posicionadas entre 25/04/2024 e 2024-06; ids renumerados sequencialmente; index e total_messages atualizados."
   },
   "messages": [
     {
@@ -4014,6 +4015,134 @@
     },
     {
       "id": 245,
+      "timestamp": "2024-05-22T10:39:57-03:00",
+      "date": "2024-05-22",
+      "time": "10:39:57",
+      "sender": "DV",
+      "content": "Acm foi la em casa",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (22/05/2024) — WhatsApp Chat - Fábio Faria",
+      "notes": "Captura de tela do WhatsApp (22/05/2024, fuso -03:00)."
+    },
+    {
+      "id": 246,
+      "timestamp": "2024-05-22T10:40:02-03:00",
+      "date": "2024-05-22",
+      "time": "10:40:02",
+      "sender": "Fábio Faria",
+      "content": "Bom demais",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (22/05/2024) — WhatsApp Chat - Fábio Faria",
+      "notes": "Captura de tela do WhatsApp (22/05/2024, fuso -03:00)."
+    },
+    {
+      "id": 247,
+      "timestamp": "2024-05-22T10:40:04-03:00",
+      "date": "2024-05-22",
+      "time": "10:40:04",
+      "sender": "DV",
+      "content": "Dando apoio total",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (22/05/2024) — WhatsApp Chat - Fábio Faria",
+      "notes": "Captura de tela do WhatsApp (22/05/2024, fuso -03:00)."
+    },
+    {
+      "id": 248,
+      "timestamp": "2024-05-22T10:40:16-03:00",
+      "date": "2024-05-22",
+      "time": "10:40:16",
+      "sender": "Fábio Faria",
+      "content": "Ele eh tranquilo",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": "Acm foi la em casa",
+      "source_ref": "Captura de tela do usuário (22/05/2024) — WhatsApp Chat - Fábio Faria",
+      "notes": "Captura de tela do WhatsApp (22/05/2024, fuso -03:00). Resposta citando a mensagem de DV das 10:39:57 ('Acm foi la em casa'). 'Acm' não identificado na captura."
+    },
+    {
+      "id": 249,
+      "timestamp": "2024-05-22T10:40:24-03:00",
+      "date": "2024-05-22",
+      "time": "10:40:24",
+      "sender": "Fábio Faria",
+      "content": "Agora eh aproximar o PT da Bahia",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (22/05/2024) — WhatsApp Chat - Fábio Faria",
+      "notes": "Captura de tela do WhatsApp (22/05/2024, fuso -03:00)."
+    },
+    {
+      "id": 250,
+      "timestamp": "2024-05-22T10:40:35-03:00",
+      "date": "2024-05-22",
+      "time": "10:40:35",
+      "sender": "Fábio Faria",
+      "content": "Mas isso não será problema",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (22/05/2024) — WhatsApp Chat - Fábio Faria",
+      "notes": "Captura de tela do WhatsApp (22/05/2024, fuso -03:00)."
+    },
+    {
+      "id": 251,
+      "timestamp": "2024-05-22T10:40:40-03:00",
+      "date": "2024-05-22",
+      "time": "10:40:40",
+      "sender": "Fábio Faria",
+      "content": "O ideal eh sair bem",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (22/05/2024) — WhatsApp Chat - Fábio Faria",
+      "notes": "Captura de tela do WhatsApp (22/05/2024, fuso -03:00)."
+    },
+    {
+      "id": 252,
+      "timestamp": "2024-05-22T10:46:03-03:00",
+      "date": "2024-05-22",
+      "time": "10:46:03",
+      "sender": "Fábio Faria",
+      "content": "Vai dar tudo certo.\nSe tiver algo solto a gente fecha em 24h",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "forwarded": false,
+      "quoted": null,
+      "source_ref": "Captura de tela do usuário (22/05/2024) — WhatsApp Chat - Fábio Faria",
+      "notes": "Captura de tela do WhatsApp (22/05/2024, fuso -03:00)."
+    },
+    {
+      "id": 253,
       "timestamp": null,
       "date": "2024-06",
       "time": null,
@@ -4029,7 +4158,7 @@
       "notes": "Dia não informado (jun/2024). Reação de Vorcaro, segundo a matéria, à selfie de Alberto Leite com Toffoli no camarote da final da Liga dos Campeões, em Londres; Vorcaro não estava na cena. Horário não informado."
     },
     {
-      "id": 246,
+      "id": 254,
       "timestamp": null,
       "date": "2024-06",
       "time": null,
@@ -4045,7 +4174,7 @@
       "notes": "Resposta de Faria à mensagem anterior. Para a matéria, a frase pressupõe hábito. Horário não informado."
     },
     {
-      "id": 247,
+      "id": 255,
       "timestamp": null,
       "date": "2024-07-16",
       "time": null,
@@ -4061,7 +4190,7 @@
       "notes": "Data 16/07/2024 vem da reportagem; horário não informado. Vorcaro reclama de vídeos de um influenciador que, segundo ele, fazia acusações sobre uma casa em Orlando (EUA) e dizia que ele teria roubado a Caixa. '(sic)' conforme a matéria. Posicionada antes das mensagens com horário do mesmo dia."
     },
     {
-      "id": 248,
+      "id": 256,
       "timestamp": null,
       "date": "2024-07-16",
       "time": null,
@@ -4077,7 +4206,7 @@
       "notes": "Resposta de Faria, após perguntar de quem se tratava (pergunta não transcrita literalmente na matéria, por isso omitida). Horário não informado."
     },
     {
-      "id": 249,
+      "id": 257,
       "timestamp": "2024-07-16T21:12:35",
       "date": "2024-07-16",
       "time": "21:12:35",
@@ -4094,7 +4223,7 @@
       "source_ref": "IPJ-A nº 3298613/2026 — NADIP/DFIN/CGRC/DICOR/PF"
     },
     {
-      "id": 250,
+      "id": 258,
       "timestamp": "2024-07-16T21:12:36",
       "date": "2024-07-16",
       "time": "21:12:36",
@@ -4111,7 +4240,7 @@
       "source_ref": "IPJ-A nº 3298613/2026 — NADIP/DFIN/CGRC/DICOR/PF"
     },
     {
-      "id": 251,
+      "id": 259,
       "timestamp": "2024-07-16T21:12:42",
       "date": "2024-07-16",
       "time": "21:12:42",
@@ -4128,7 +4257,7 @@
       "source_ref": "IPJ-A nº 3298613/2026 — NADIP/DFIN/CGRC/DICOR/PF"
     },
     {
-      "id": 252,
+      "id": 260,
       "timestamp": "2024-07-16T21:12:46",
       "date": "2024-07-16",
       "time": "21:12:46",
@@ -4145,7 +4274,7 @@
       "source_ref": "IPJ-A nº 3298613/2026 — NADIP/DFIN/CGRC/DICOR/PF"
     },
     {
-      "id": 253,
+      "id": 261,
       "timestamp": "2024-07-17T09:55:15",
       "date": "2024-07-17",
       "time": "09:55:15",
@@ -4162,7 +4291,7 @@
       "source_ref": "IPJ-A nº 3298613/2026 — NADIP/DFIN/CGRC/DICOR/PF"
     },
     {
-      "id": 254,
+      "id": 262,
       "timestamp": "2024-07-17T09:55:20",
       "date": "2024-07-17",
       "time": "09:55:20",
@@ -4179,7 +4308,7 @@
       "source_ref": "IPJ-A nº 3298613/2026 — NADIP/DFIN/CGRC/DICOR/PF"
     },
     {
-      "id": 255,
+      "id": 263,
       "timestamp": "2024-07-23T15:36:14-03:00",
       "date": "2024-07-23",
       "time": "15:36:14",
@@ -4192,7 +4321,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 256,
+      "id": 264,
       "timestamp": "2024-07-23T21:12:10-03:00",
       "date": "2024-07-23",
       "time": "21:12:10",
@@ -4205,7 +4334,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 257,
+      "id": 265,
       "timestamp": "2024-07-23T21:12:14-03:00",
       "date": "2024-07-23",
       "time": "21:12:14",
@@ -4218,7 +4347,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 258,
+      "id": 266,
       "timestamp": "2024-07-23T21:13:18-03:00",
       "date": "2024-07-23",
       "time": "21:13:18",
@@ -4231,7 +4360,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 259,
+      "id": 267,
       "timestamp": "2024-07-23T21:13:25-03:00",
       "date": "2024-07-23",
       "time": "21:13:25",
@@ -4244,7 +4373,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 260,
+      "id": 268,
       "timestamp": "2024-07-23T21:13:45-03:00",
       "date": "2024-07-23",
       "time": "21:13:45",
@@ -4257,7 +4386,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 261,
+      "id": 269,
       "timestamp": "2024-07-23T21:15:17-03:00",
       "date": "2024-07-23",
       "time": "21:15:17",
@@ -4270,7 +4399,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 262,
+      "id": 270,
       "timestamp": "2024-07-23T21:20:00-03:00",
       "date": "2024-07-23",
       "time": "21:20:00",
@@ -4283,7 +4412,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 263,
+      "id": 271,
       "timestamp": "2024-07-23T22:59:24-03:00",
       "date": "2024-07-23",
       "time": "22:59:24",
@@ -4296,7 +4425,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 264,
+      "id": 272,
       "timestamp": "2024-07-23T22:59:30-03:00",
       "date": "2024-07-23",
       "time": "22:59:30",
@@ -4309,7 +4438,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 265,
+      "id": 273,
       "timestamp": "2024-07-23T22:59:35-03:00",
       "date": "2024-07-23",
       "time": "22:59:35",
@@ -4322,7 +4451,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 266,
+      "id": 274,
       "timestamp": "2024-07-23T23:00:16-03:00",
       "date": "2024-07-23",
       "time": "23:00:16",
@@ -4335,7 +4464,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 267,
+      "id": 275,
       "timestamp": "2024-07-23T23:00:22-03:00",
       "date": "2024-07-23",
       "time": "23:00:22",
@@ -4348,7 +4477,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 268,
+      "id": 276,
       "timestamp": "2024-07-23T23:00:36-03:00",
       "date": "2024-07-23",
       "time": "23:00:36",
@@ -4361,7 +4490,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 269,
+      "id": 277,
       "timestamp": "2024-07-23T23:00:48-03:00",
       "date": "2024-07-23",
       "time": "23:00:48",
@@ -4374,7 +4503,7 @@
       "source_ref": "Captura de tela anexada pelo usuário"
     },
     {
-      "id": 270,
+      "id": 278,
       "timestamp": "2024-08-14T08:28:00",
       "date": "2024-08-14",
       "time": "08:28:00",
@@ -4390,7 +4519,7 @@
       "notes": "Segundo a matéria, Faria liga a Vorcaro às 8h28 e falam por sete minutos; o conteúdo da conversa é desconhecido. Segundos e duração exata não informados (':00' é preenchimento)."
     },
     {
-      "id": 271,
+      "id": 279,
       "timestamp": "2024-08-14T08:41:00",
       "date": "2024-08-14",
       "time": "08:41:00",
@@ -4406,7 +4535,7 @@
       "notes": "Horário do infográfico (08:41); segundos não informados. Grafia conforme o infográfico; a reportagem traz 'Toffoli'. Data 14/08/2024 vem da reportagem. Vorcaro avisa Faria antes de escrever a Toffoli."
     },
     {
-      "id": 272,
+      "id": 280,
       "timestamp": "2024-08-14T08:41:00",
       "date": "2024-08-14",
       "time": "08:41:00",
@@ -4422,7 +4551,7 @@
       "notes": "Grafia conforme o infográfico; a reportagem traz 'aí'. Segundo a matéria, dita ao constatar que o pagamento ligado ao Tayayá foi feito mas não chegou ao destino final."
     },
     {
-      "id": 273,
+      "id": 281,
       "timestamp": "2024-08-14T09:02:00",
       "date": "2024-08-14",
       "time": "09:02:00",
@@ -4438,7 +4567,7 @@
       "notes": "Conteúdo do áudio não disponível. Horário do infográfico (09:02)."
     },
     {
-      "id": 274,
+      "id": 282,
       "timestamp": "2024-08-14T09:02:00",
       "date": "2024-08-14",
       "time": "09:02:00",
@@ -4454,7 +4583,7 @@
       "notes": "Horário do infográfico (09:02). O infográfico não identifica 'Bianco' nem 'T'. A matéria diz que Faria pede a Vorcaro que resolva o assunto até o dia seguinte."
     },
     {
-      "id": 275,
+      "id": 283,
       "timestamp": null,
       "date": "2024-08-26",
       "time": null,
@@ -4470,7 +4599,7 @@
       "notes": "Horário não informado. Segundo a matéria, Vorcaro respondeu que tinha compromisso e sugeriu o fim da tarde, e Faria disse que confirmaria (paráfrases omitidas). Sem registro do desfecho."
     },
     {
-      "id": 276,
+      "id": 284,
       "timestamp": null,
       "date": "2024-09",
       "time": null,
@@ -4486,7 +4615,7 @@
       "notes": "Sem data na reportagem da piauí, que situa a mensagem 'dias antes' do julgamento original da Alcídia, depois da virada de voto de Toffoli. O mês 2024-09 é ESTIMATIVA a partir de fontes externas: o julgamento da Raízen (ARE 1312127), em que a União venceu, foi concluído em 16/09/2024, e o da Alcídia, adiado após vista de Kassio Nunes Marques, foi retomado e concluído em 01/10/2024. Dia e horário desconhecidos. Destinatário: Vorcaro, conforme Diário de Pernambuco e O Globo (11/09/2026). Posicionada no fim do arquivo."
     },
     {
-      "id": 277,
+      "id": 285,
       "timestamp": null,
       "date": "2024-09",
       "time": null,
@@ -4502,7 +4631,7 @@
       "notes": "Mesma situação da mensagem anterior (mês estimado, dia e horário desconhecidos)."
     },
     {
-      "id": 278,
+      "id": 286,
       "timestamp": null,
       "date": "2024-09",
       "time": null,
@@ -4518,7 +4647,7 @@
       "notes": "Mesma situação da mensagem anterior (mês estimado, dia e horário desconhecidos)."
     },
     {
-      "id": 279,
+      "id": 287,
       "timestamp": null,
       "date": "2024-09",
       "time": null,
@@ -4534,7 +4663,7 @@
       "notes": "Data parcial: a reportagem informa setembro de 2024, sem dia nem horário. Posicionada após as três mensagens de 2024-09 já existentes ('Matou a gente.', 'Comecei a suar.', 'Pqp.'), cuja data é estimativa; a ordem relativa entre os dois grupos é desconhecida. Primeira de seis mensagens seguidas de Faria, na ordem fornecida. Quem ligou não é identificado no trecho."
     },
     {
-      "id": 280,
+      "id": 288,
       "timestamp": null,
       "date": "2024-09",
       "time": null,
@@ -4550,7 +4679,7 @@
       "notes": "Mesma situação da mensagem anterior (setembro de 2024, dia e horário não informados). 'Ele' não é identificado no trecho."
     },
     {
-      "id": 281,
+      "id": 289,
       "timestamp": null,
       "date": "2024-09",
       "time": null,
@@ -4566,7 +4695,7 @@
       "notes": "Mesma situação da mensagem anterior. 'Kassio' não identificado no trecho."
     },
     {
-      "id": 282,
+      "id": 290,
       "timestamp": null,
       "date": "2024-09",
       "time": null,
@@ -4582,7 +4711,7 @@
       "notes": "Mesma situação da mensagem anterior. 'Esteves' e 'Gilmar' não identificados no trecho; 'Esteves' também aparece na mensagem de 03/04/2024 ('Seu amigo Esteves vai dar pulos de raiva rsrs')."
     },
     {
-      "id": 283,
+      "id": 291,
       "timestamp": null,
       "date": "2024-09",
       "time": null,
@@ -4598,7 +4727,7 @@
       "notes": "Mesma situação da mensagem anterior. 'Kassio' e 'André' não identificados no trecho."
     },
     {
-      "id": 284,
+      "id": 292,
       "timestamp": null,
       "date": "2024-09",
       "time": null,
@@ -4614,7 +4743,7 @@
       "notes": "Mesma situação da mensagem anterior. Última das seis mensagens seguidas de Faria."
     },
     {
-      "id": 285,
+      "id": 293,
       "timestamp": "2024-10-03T13:32:31-03:00",
       "date": "2024-10-03",
       "time": "13:32:31",
@@ -4630,7 +4759,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 286,
+      "id": 294,
       "timestamp": "2024-10-03T13:32:38-03:00",
       "date": "2024-10-03",
       "time": "13:32:38",
@@ -4646,7 +4775,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 287,
+      "id": 295,
       "timestamp": "2024-10-03T13:32:42-03:00",
       "date": "2024-10-03",
       "time": "13:32:42",
@@ -4662,7 +4791,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 288,
+      "id": 296,
       "timestamp": "2024-10-03T13:32:50-03:00",
       "date": "2024-10-03",
       "time": "13:32:50",
@@ -4678,7 +4807,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00). Grafia conforme a captura ('entrsr')."
     },
     {
-      "id": 289,
+      "id": 297,
       "timestamp": "2024-10-03T13:39:47-03:00",
       "date": "2024-10-03",
       "time": "13:39:47",
@@ -4694,7 +4823,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 290,
+      "id": 298,
       "timestamp": "2024-10-03T13:40:05-03:00",
       "date": "2024-10-03",
       "time": "13:40:05",
@@ -4710,7 +4839,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 291,
+      "id": 299,
       "timestamp": "2024-10-03T13:40:10-03:00",
       "date": "2024-10-03",
       "time": "13:40:10",
@@ -4726,7 +4855,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 292,
+      "id": 300,
       "timestamp": "2024-10-03T13:40:53-03:00",
       "date": "2024-10-03",
       "time": "13:40:53",
@@ -4742,7 +4871,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 293,
+      "id": 301,
       "timestamp": "2024-10-03T13:41:05-03:00",
       "date": "2024-10-03",
       "time": "13:41:05",
@@ -4758,7 +4887,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 294,
+      "id": 302,
       "timestamp": "2024-10-03T13:41:38-03:00",
       "date": "2024-10-03",
       "time": "13:41:38",
@@ -4774,7 +4903,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 295,
+      "id": 303,
       "timestamp": "2024-10-03T13:42:04-03:00",
       "date": "2024-10-03",
       "time": "13:42:04",
@@ -4790,7 +4919,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 296,
+      "id": 304,
       "timestamp": "2024-10-03T13:42:10-03:00",
       "date": "2024-10-03",
       "time": "13:42:10",
@@ -4806,7 +4935,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00). Mesmo horário da mensagem seguinte; ordem conforme a captura."
     },
     {
-      "id": 297,
+      "id": 305,
       "timestamp": "2024-10-03T13:42:10-03:00",
       "date": "2024-10-03",
       "time": "13:42:10",
@@ -4822,7 +4951,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 298,
+      "id": 306,
       "timestamp": "2024-10-03T13:42:16-03:00",
       "date": "2024-10-03",
       "time": "13:42:16",
@@ -4838,7 +4967,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 299,
+      "id": 307,
       "timestamp": "2024-10-03T13:42:44-03:00",
       "date": "2024-10-03",
       "time": "13:42:44",
@@ -4854,7 +4983,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 300,
+      "id": 308,
       "timestamp": "2024-10-03T13:42:59-03:00",
       "date": "2024-10-03",
       "time": "13:42:59",
@@ -4870,7 +4999,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 301,
+      "id": 309,
       "timestamp": "2024-10-03T13:43:11-03:00",
       "date": "2024-10-03",
       "time": "13:43:11",
@@ -4886,7 +5015,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 302,
+      "id": 310,
       "timestamp": "2024-10-03T14:13:34-03:00",
       "date": "2024-10-03",
       "time": "14:13:34",
@@ -4902,7 +5031,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 303,
+      "id": 311,
       "timestamp": "2024-10-03T14:13:41-03:00",
       "date": "2024-10-03",
       "time": "14:13:41",
@@ -4918,7 +5047,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 304,
+      "id": 312,
       "timestamp": "2024-10-03T14:16:13-03:00",
       "date": "2024-10-03",
       "time": "14:16:13",
@@ -4934,7 +5063,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00). Antes registrada sem data (reportagem colada em 15/12/2026); data e horário agora confirmados pela captura de tela."
     },
     {
-      "id": 305,
+      "id": 313,
       "timestamp": "2024-10-03T14:16:21-03:00",
       "date": "2024-10-03",
       "time": "14:16:21",
@@ -4950,7 +5079,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00). Antes registrada sem data; data e horário agora confirmados pela captura de tela."
     },
     {
-      "id": 306,
+      "id": 314,
       "timestamp": "2024-10-03T14:29:49-03:00",
       "date": "2024-10-03",
       "time": "14:29:49",
@@ -4966,7 +5095,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00). Grafia conforme a captura."
     },
     {
-      "id": 307,
+      "id": 315,
       "timestamp": "2024-10-03T14:29:51-03:00",
       "date": "2024-10-03",
       "time": "14:29:51",
@@ -4982,7 +5111,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 308,
+      "id": 316,
       "timestamp": "2024-10-03T14:39:47-03:00",
       "date": "2024-10-03",
       "time": "14:39:47",
@@ -4998,7 +5127,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00). Grafia conforme a captura ('relaxao')."
     },
     {
-      "id": 309,
+      "id": 317,
       "timestamp": "2024-10-03T14:40:29-03:00",
       "date": "2024-10-03",
       "time": "14:40:29",
@@ -5014,7 +5143,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 310,
+      "id": 318,
       "timestamp": "2024-10-03T14:40:38-03:00",
       "date": "2024-10-03",
       "time": "14:40:38",
@@ -5030,7 +5159,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 311,
+      "id": 319,
       "timestamp": "2024-10-03T14:40:50-03:00",
       "date": "2024-10-03",
       "time": "14:40:50",
@@ -5046,7 +5175,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 312,
+      "id": 320,
       "timestamp": "2024-10-03T14:41:44-03:00",
       "date": "2024-10-03",
       "time": "14:41:44",
@@ -5062,7 +5191,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 313,
+      "id": 321,
       "timestamp": "2024-10-03T14:41:52-03:00",
       "date": "2024-10-03",
       "time": "14:41:52",
@@ -5078,7 +5207,7 @@
       "notes": "Captura de tela do WhatsApp (03/10/2024, fuso -03:00)."
     },
     {
-      "id": 314,
+      "id": 322,
       "timestamp": null,
       "date": "2024-10-03",
       "time": null,
@@ -5277,52 +5406,58 @@
         "last_message_id": 244
       },
       {
-        "date": "2024-06",
-        "message_count": 2,
+        "date": "2024-05-22",
+        "message_count": 8,
         "first_message_id": 245,
-        "last_message_id": 246
-      },
-      {
-        "date": "2024-07-16",
-        "message_count": 6,
-        "first_message_id": 247,
         "last_message_id": 252
       },
       {
-        "date": "2024-07-17",
+        "date": "2024-06",
         "message_count": 2,
         "first_message_id": 253,
         "last_message_id": 254
       },
       {
+        "date": "2024-07-16",
+        "message_count": 6,
+        "first_message_id": 255,
+        "last_message_id": 260
+      },
+      {
+        "date": "2024-07-17",
+        "message_count": 2,
+        "first_message_id": 261,
+        "last_message_id": 262
+      },
+      {
         "date": "2024-07-23",
         "message_count": 15,
-        "first_message_id": 255,
-        "last_message_id": 269
+        "first_message_id": 263,
+        "last_message_id": 277
       },
       {
         "date": "2024-08-14",
         "message_count": 5,
-        "first_message_id": 270,
-        "last_message_id": 274
+        "first_message_id": 278,
+        "last_message_id": 282
       },
       {
         "date": "2024-08-26",
         "message_count": 1,
-        "first_message_id": 275,
-        "last_message_id": 275
+        "first_message_id": 283,
+        "last_message_id": 283
       },
       {
         "date": "2024-09",
         "message_count": 9,
-        "first_message_id": 276,
-        "last_message_id": 284
+        "first_message_id": 284,
+        "last_message_id": 292
       },
       {
         "date": "2024-10-03",
         "message_count": 30,
-        "first_message_id": 285,
-        "last_message_id": 314
+        "first_message_id": 293,
+        "last_message_id": 322
       }
     ]
   }

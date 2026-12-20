@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "participants": [
+      "Fernando Mascarenhas Filho",
+      "DV"
+    ],
+    "phone": null,
+    "date_range": {
+      "start": "2024-07-17",
+      "end": "2024-07-17"
+    },
+    "total_messages": 3,
+    "source": "Mensagens atribuídas à conversa entre Daniel Vorcaro e Fernando Mascarenhas Filho, citadas em reportagem sobre a Operação Compliance Zero.",
+    "note": "Recorte parcial. Contém apenas as três mensagens reproduzidas na reportagem. Horários e demais mensagens da conversa não foram disponibilizados na fonte consultada."
+  },
+  "messages": [
+    {
+      "id": 1,
+      "timestamp": null,
+      "date": "2024-07-17",
+      "time": null,
+      "sender": "Fernando Mascarenhas Filho",
+      "content": "Única coisa que falaram que somos próximos do governo, igual irmãos Batista são. O que é verdade rsrs",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 2,
+      "timestamp": null,
+      "date": "2024-07-17",
+      "time": null,
+      "sender": "DV",
+      "content": "Isso aí é marketing pra nós. Manda pro Lula e pra base aliada",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 3,
+      "timestamp": null,
+      "date": "2024-07-17",
+      "time": null,
+      "sender": "Fernando Mascarenhas Filho",
+      "content": "Vou mandar então pra tio Guiga e Jaques",
+      "type": "text",
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    }
+  ],
+  "index": {
+    "dates": [
+      {
+        "date": "2024-07-17",
+        "message_count": 3,
+        "first_message_id": 1,
+        "last_message_id": 3
+      }
+    ]
+  }
+}
