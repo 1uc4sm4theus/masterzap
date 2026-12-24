@@ -1,0 +1,694 @@
+{
+  "metadata": {
+    "id": "g005",
+    "participants": [
+      "Daniel Vorcaro",
+      "Luiz Rennó",
+      "Kiko Sobrinho Arquiteto",
+      "Rodrigo Carneiro",
+      "Marcelo Cohen"
+    ],
+    "owner": "DV",
+    "contact": "Bora trabalhar",
+    "date_range": {
+      "start": "2024-02-23",
+      "end": "2024-05-07"
+    },
+    "total_messages": 44,
+    "is_group": true,
+    "members": [
+      {
+        "name": "Daniel Vorcaro"
+      },
+      {
+        "name": "Luiz Rennó"
+      },
+      {
+        "name": "Kiko Sobrinho Arquiteto"
+      },
+      {
+        "name": "Rodrigo Carneiro"
+      },
+      {
+        "name": "Marcelo Cohen"
+      }
+    ],
+    "group_creator": null,
+    "group_settings": null,
+    "group_context": "Transcrição parcial a partir de 6 capturas de tela; não é a conversa completa.",
+    "source": "Capturas de tela (veículo não informado)",
+    "group_sources": []
+  },
+  "messages": [
+    {
+      "id": 1,
+      "timestamp": "2024-02-23T15:00:00-03:00",
+      "date": "2024-02-23",
+      "time": "15:00:00",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "",
+      "type": "image",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": {
+        "type": "image",
+        "description": "Imagem não visível no print"
+      },
+      "urls": [],
+      "is_forwarded": true
+    },
+    {
+      "id": 2,
+      "timestamp": "2024-02-23T15:00:07-03:00",
+      "date": "2024-02-23",
+      "time": "15:00:07",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "[trecho borrado] bom pra tirar uruca",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 3,
+      "timestamp": "2024-02-23T15:08:45-03:00",
+      "date": "2024-02-23",
+      "time": "15:08:45",
+      "sender": "Luiz Rennó",
+      "content": "Se o seu negócio está na baixa, perdendo clientes e atrasando boletos! Não tem erro!",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 4,
+      "timestamp": "2024-02-23T15:08:52-03:00",
+      "date": "2024-02-23",
+      "time": "15:08:52",
+      "sender": "Luiz Rennó",
+      "content": "Semana seguinte a chave muda",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 5,
+      "timestamp": "2024-02-23T15:10:32-03:00",
+      "date": "2024-02-23",
+      "time": "15:10:32",
+      "sender": "DV",
+      "content": "Eu gosto disso viu",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 6,
+      "timestamp": "2024-02-23T15:10:36-03:00",
+      "date": "2024-02-23",
+      "time": "15:10:36",
+      "sender": "DV",
+      "content": "Pau derrete",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 7,
+      "timestamp": "2024-02-23T15:10:57-03:00",
+      "date": "2024-02-23",
+      "time": "15:10:57",
+      "sender": "DV",
+      "content": "Negona tatuada ainda",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 8,
+      "timestamp": "2024-02-23T15:11:29-03:00",
+      "date": "2024-02-23",
+      "time": "15:11:29",
+      "sender": "Luiz Rennó",
+      "content": "Diferença de temperatura interna é gritante",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 9,
+      "timestamp": "2024-02-23T15:21:56-03:00",
+      "date": "2024-02-23",
+      "time": "15:21:56",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Colocar bom brill igual antena enfiado no talo do pau e fazer esfrega esfrega",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "reactions": [
+        "😂"
+      ]
+    },
+    {
+      "id": 10,
+      "timestamp": "2024-02-23T15:22:25-03:00",
+      "date": "2024-02-23",
+      "time": "15:22:25",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Hahahahhahaha",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "reply_to": {
+        "sender": "DV",
+        "content": "Passa um tempo nasce ate filho no cabelo 👦🏿"
+      }
+    },
+    {
+      "id": 11,
+      "timestamp": "2024-02-23T15:34:09-03:00",
+      "date": "2024-02-23",
+      "time": "15:34:09",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Vou te dar de chegada pra tirar uruca 🙏🏻",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "reply_to": {
+        "sender": "DV",
+        "content": "Me de papai"
+      }
+    },
+    {
+      "id": 12,
+      "timestamp": "2024-02-23T15:34:35-03:00",
+      "date": "2024-02-23",
+      "time": "15:34:35",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "The pink Valley 🙌",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 13,
+      "timestamp": "2024-02-23T15:36:06-03:00",
+      "date": "2024-02-23",
+      "time": "15:36:06",
+      "sender": "DV",
+      "content": "😍",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 14,
+      "timestamp": "2024-02-23T16:31:05-03:00",
+      "date": "2024-02-23",
+      "time": "16:31:05",
+      "sender": "Marcelo Cohen",
+      "content": "hahaha",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "reply_to": {
+        "sender": "Kiko Sobrinho Arquiteto",
+        "content": "[trecho borrado] bom pra tirar uruca"
+      }
+    },
+    {
+      "id": 15,
+      "timestamp": "2024-02-23T16:31:26-03:00",
+      "date": "2024-02-23",
+      "time": "16:31:26",
+      "sender": "Marcelo Cohen",
+      "content": "que issssoooo",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "reply_to": {
+        "sender": "DV",
+        "content": "Limpar o pau na cabeleira bombril depois"
+      }
+    },
+    {
+      "id": 16,
+      "timestamp": "2024-03-06T11:43:32-03:00",
+      "date": "2024-03-06",
+      "time": "11:43:32",
+      "sender": "DV",
+      "content": "Hoje estarei em brasilia",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 17,
+      "timestamp": "2024-03-06T11:43:45-03:00",
+      "date": "2024-03-06",
+      "time": "11:43:45",
+      "sender": "Rodrigo Carneiro",
+      "content": "Ai kraio",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "reply_to": {
+        "sender": "DV",
+        "content": "Hoje estarei em brasilia"
+      }
+    },
+    {
+      "id": 18,
+      "timestamp": "2024-03-06T11:43:46-03:00",
+      "date": "2024-03-06",
+      "time": "11:43:46",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "É",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "reply_to": {
+        "sender": "DV",
+        "content": "Era 6 de marco meia noite"
+      }
+    },
+    {
+      "id": 19,
+      "timestamp": "2024-03-06T11:43:49-03:00",
+      "date": "2024-03-06",
+      "time": "11:43:49",
+      "sender": "Rodrigo Carneiro",
+      "content": "Quinta ?",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 20,
+      "timestamp": "2024-03-06T11:43:56-03:00",
+      "date": "2024-03-06",
+      "time": "11:43:56",
+      "sender": "DV",
+      "content": "Jantar romantico",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 21,
+      "timestamp": "2024-03-06T11:44:11-03:00",
+      "date": "2024-03-06",
+      "time": "11:44:11",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Tá foda cara tá acabando com a república",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "reply_to": {
+        "sender": "DV",
+        "content": "Hoje estarei em brasilia"
+      }
+    },
+    {
+      "id": 22,
+      "timestamp": "2024-03-06T11:46:28-03:00",
+      "date": "2024-03-06",
+      "time": "11:46:28",
+      "sender": "Rodrigo Carneiro",
+      "content": "Ta pegando a Carmen Lúcia né safado! 😂",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "reply_to": {
+        "sender": "DV",
+        "content": "Jantar romantico"
+      }
+    },
+    {
+      "id": 23,
+      "timestamp": "2024-03-06T11:46:39-03:00",
+      "date": "2024-03-06",
+      "time": "11:46:39",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "",
+      "type": "image",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": {
+        "type": "image",
+        "description": "Imagem não visível no print"
+      },
+      "urls": []
+    },
+    {
+      "id": 24,
+      "timestamp": "2024-03-06T11:46:58-03:00",
+      "date": "2024-03-06",
+      "time": "11:46:58",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Aí a gente tava feito",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 25,
+      "timestamp": "2024-03-06T11:47:12-03:00",
+      "date": "2024-03-06",
+      "time": "11:47:12",
+      "sender": "DV",
+      "content": "Kkkk",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 26,
+      "timestamp": "2024-03-06T11:47:28-03:00",
+      "date": "2024-03-06",
+      "time": "11:47:28",
+      "sender": "DV",
+      "content": "Nao mas pego toda hora que ela quiser",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "reply_to": {
+        "sender": "Rodrigo Carneiro",
+        "content": "Ta pegando a Carmen Lúcia né safado! 😂"
+      },
+      "reactions": [
+        "😂"
+      ]
+    },
+    {
+      "id": 27,
+      "timestamp": "2024-03-06T11:47:30-03:00",
+      "date": "2024-03-06",
+      "time": "11:47:30",
+      "sender": "DV",
+      "content": "Rsrs",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 28,
+      "timestamp": "2024-03-06T11:48:25-03:00",
+      "date": "2024-03-06",
+      "time": "11:48:25",
+      "sender": "Rodrigo Carneiro",
+      "content": "O melhor de tudo que eu sei que vc não tá brincando. 😂😂😂",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": [],
+      "reply_to": {
+        "sender": "DV",
+        "content": "Nao mas pego toda hora que ela quiser"
+      },
+      "reactions": [
+        "😂"
+      ]
+    },
+    {
+      "id": 29,
+      "timestamp": "2024-03-06T11:49:09-03:00",
+      "date": "2024-03-06",
+      "time": "11:49:09",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Cara imagina",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 30,
+      "timestamp": "2024-03-06T11:49:28-03:00",
+      "date": "2024-03-06",
+      "time": "11:49:28",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Ele\nFazendo P E 69",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 31,
+      "timestamp": "2024-03-06T11:50:00-03:00",
+      "date": "2024-03-06",
+      "time": "11:50:00",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Liberação do jogo sexo",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 32,
+      "timestamp": "2024-03-06T11:50:16-03:00",
+      "date": "2024-03-06",
+      "time": "11:50:16",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Daí Brasil ia pra frente",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 33,
+      "timestamp": "2024-03-06T11:51:26-03:00",
+      "date": "2024-03-06",
+      "time": "11:51:26",
+      "sender": "DV",
+      "content": "Kengoparty esta mudando cenario brasil",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 34,
+      "timestamp": "2024-03-06T11:53:14-03:00",
+      "date": "2024-03-06",
+      "time": "11:53:14",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Kkkkkkk",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 35,
+      "timestamp": "2024-03-06T11:53:21-03:00",
+      "date": "2024-03-06",
+      "time": "11:53:21",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Kengo party",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 36,
+      "timestamp": "2024-05-07T16:15:09-03:00",
+      "date": "2024-05-07",
+      "time": "16:15:09",
+      "sender": "Luiz Rennó",
+      "content": "Turma da aeronave, ja mandaram buscar as desabrigadas?",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 37,
+      "timestamp": "2024-05-07T16:15:14-03:00",
+      "date": "2024-05-07",
+      "time": "16:15:14",
+      "sender": "Luiz Rennó",
+      "content": "Brincadeira sem graça né ?",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 38,
+      "timestamp": "2024-05-07T16:15:20-03:00",
+      "date": "2024-05-07",
+      "time": "16:15:20",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Muito né",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 39,
+      "timestamp": "2024-05-07T16:15:23-03:00",
+      "date": "2024-05-07",
+      "time": "16:15:23",
+      "sender": "Luiz Rennó",
+      "content": "O último que fez isso perdeu o mandato",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 40,
+      "timestamp": "2024-05-07T16:15:25-03:00",
+      "date": "2024-05-07",
+      "time": "16:15:25",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Kkkkk",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 41,
+      "timestamp": "2024-05-07T16:15:36-03:00",
+      "date": "2024-05-07",
+      "time": "16:15:36",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Justo vc",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 42,
+      "timestamp": "2024-05-07T16:15:37-03:00",
+      "date": "2024-05-07",
+      "time": "16:15:37",
+      "sender": "Luiz Rennó",
+      "content": "Rs",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 43,
+      "timestamp": "2024-05-07T16:15:48-03:00",
+      "date": "2024-05-07",
+      "time": "16:15:48",
+      "sender": "Kiko Sobrinho Arquiteto",
+      "content": "Tá chegando ?",
+      "type": "text",
+      "timestamp_unknown": false,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    },
+    {
+      "id": 44,
+      "timestamp": "2024-05-07",
+      "date": "2024-05-07",
+      "time": "",
+      "sender": "Luiz Rennó",
+      "content": "Queria hoje.",
+      "type": "text",
+      "timestamp_unknown": true,
+      "is_edited": false,
+      "attachment": null,
+      "urls": []
+    }
+  ],
+  "index": {
+    "dates": [
+      {
+        "date": "2024-02-23",
+        "message_count": 15,
+        "first_message_id": 1,
+        "last_message_id": 15
+      },
+      {
+        "date": "2024-03-06",
+        "message_count": 20,
+        "first_message_id": 16,
+        "last_message_id": 35
+      },
+      {
+        "date": "2024-05-07",
+        "message_count": 9,
+        "first_message_id": 36,
+        "last_message_id": 44
+      }
+    ]
+  }
+}
